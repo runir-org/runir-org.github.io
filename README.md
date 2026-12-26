@@ -1,0 +1,26 @@
+# Runir
+
+Runestones and the places they name, starting with the Frisian guild stones in Sigtuna.
+The site is published at [runir.org](https://runir.org).
+
+## How it fits together
+
+- `data/export.txt`: inscriptions exported from the Scandinavian Runic-text Database
+- `data/stones.csv`: coordinates, place, carvers and database URI for each stone
+- `runparse/`: a small Rust program that merges the two into JSON
+- `site/`: the web page, which reads `frisia.json`
+- `.github/workflows/pages.yml`: on every push to `main`, runs the parser and publishes `site/`
+
+To build the data locally:
+
+```
+cargo run --manifest-path runparse/Cargo.toml -- data/export.txt data/stones.csv frisa > site/frisia.json
+cd site && python3 -m http.server
+```
+
+## Licences
+
+- Code (`runparse/`, `site/`): MIT, see `LICENSE`.
+- Runic data (`data/` and the generated JSON): derived from Samnordisk runtextdatabas
+  (2020 edition), Institutionen för nordiska språk, Uppsala universitet, under the
+  Open Database License (ODbL). See `data/LICENSE.md`.
