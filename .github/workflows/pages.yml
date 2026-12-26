@@ -22,10 +22,10 @@ jobs:
       - uses: actions/checkout@v4
 
       # Rust is preinstalled on GitHub's Ubuntu runners.
-      - name: Build frisia.json
+      - name: Build frisia/frisia.json
         run: >
           cargo run --release --manifest-path runparse/Cargo.toml --
-          data/export.txt data/stones.csv frisa > site/frisia.json
+          data/export.txt data/stones.csv frisa > site/frisia/frisia.json
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
