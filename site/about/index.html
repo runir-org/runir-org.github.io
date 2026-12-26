@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Runir</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../runir.css">
+<style>
+  article { padding: 2rem 0 0; }
+  article h1 { font-size: 1.9rem; margin: 0.2rem 0 1rem; }
+  article h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+  article li { margin: 0.35rem 0; }
+  .cite-form {
+    background: var(--card); border: 1px solid #e2d8c6; border-radius: 4px;
+    padding: 0.7rem 1rem; font-size: 0.92rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../"><img src="../owl.jpg" alt="">Runir</a>
+  <nav>
+    <a href="../#chapters">Chapters</a>
+    <a href="./" aria-current="page">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <article class="prose">
+    <div class="kicker">About</div>
+    <h1>What Runir is</h1>
+    <p>Runir is a hobby site about Viking-Age runestones and the places they name. The stones are the way in:
+      each place named on them becomes a chapter, starting with Frisia and the Low Countries.</p>
+    <p>It is made by a Swede living in the Netherlands who is learning Old Norse and the Rust
+      programming language through it. More at <a href="https://nattuglan.com">nattuglan.com</a>.</p>
+
+    <h2>How the chapters are written</h2>
+    <ul>
+      <li><strong>Three kinds of evidence, kept apart.</strong> What the stones say, what archaeology shows,
+        and what is inferred from them are labelled separately.</li>
+      <li><strong>Disagreements are shown, not settled quietly.</strong> Where scholars read a word or a stone
+        differently, as with <i>frisa</i> (Frisians or merchants?), the chapter says so.</li>
+      <li><strong>Runes appear as inscriptions in their context</strong>, with the stone they come from,
+        never as decoration or emblems.</li>
+      <li><strong>The story is one of contact.</strong> The stones record trade, travel, service and loss
+        across a wide world, and the chapters follow those connections.</li>
+    </ul>
+
+    <h2>Sources and licences</h2>
+    <p>Runic texts, normalisations, translations, coordinates and identifiers come from the Scandinavian
+      Runic-text Database, used under the
+      <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>.
+      Runir’s data files are a modified version and are not the database itself. Each inscription is cited
+      in the form Uppsala asks for, with a link to its record:</p>
+    <p class="cite-form">Runic inscription U 379 in the latest (2020) edition of Samnordisk runtextdatabas,
+      Institutionen för nordiska språk, Uppsala universitet.
+      <a href="http://kulturarvsdata.se/uu/srdb/12e14f28-e006-40b3-90e4-8f28a21d7376">http://kulturarvsdata.se/uu/srdb/12e14f28-e006-40b3-90e4-8f28a21d7376</a></p>
+    <ul>
+      <li>Base maps: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain,
+        drawn with coastlines only and without modern borders.</li>
+      <li>Images and other sources are credited where they appear, with their licence.</li>
+      <li>The site’s code is MIT-licensed and open on
+        <a href="https://github.com/runir-org/runir-org.github.io">GitHub</a>, including the Rust program that
+        prepares the runic data.</li>
+    </ul>
+
+    <h2>The owl</h2>
+    <p>The owl is Runir’s mark: a neutral sign chosen instead of runes or Norse symbols.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../">Runir</a> · runestones and the places they name</p>
+</footer>
+</body>
+</html>

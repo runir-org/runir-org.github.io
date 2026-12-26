@@ -3,437 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runir · Stones that point to Frisia</title>
+<title>Runir · Runestones and the places they name</title>
+<meta name="description" content="Viking-Age runestones and the places they name: Frisia, Greece, Serkland, England and the eastern Baltic.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="runir.css">
 <style>
-  :root {
-    --sea: #1d2b36;
-    --sea-line: #2a3c49;
-    --land: #c9bfa8;
-    --land-edge: #a99f88;
-    --ink: #2b2622;
-    --paper: #f4efe4;
-    --card: #fffdf8;
-    --muted: #6f665c;
-    --accent: #a6402b;      /* the red of painted runes */
-    --accent-soft: #e9d3c9;
-    --link: #3d6b85;
+  /* Intro */
+  .intro { padding-top: 2.2rem; padding-bottom: 1.6rem; }
+  .intro h1 { font-size: 2rem; margin: 0.2rem 0 0.8rem; line-height: 1.2; }
+  .intro p { margin: 0 0 0.8rem; }
+  .quote {
+    margin: 1.4rem 0 0; padding: 0.9rem 1.1rem;
+    background: var(--card); border: 1px solid #e2d8c6; border-left: 4px solid var(--accent); border-radius: 4px;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-    color: var(--ink);
-    background: var(--paper);
-    line-height: 1.5;
-  }
-  header {
-    padding: 1.2rem 1.5rem 0.8rem;
-    border-bottom: 1px solid #ddd3c2;
-  }
-  header .site { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  header h1 { margin: 0.2rem 0 0.3rem; font-size: 1.7rem; font-weight: normal; }
-  header p { margin: 0; color: var(--muted); max-width: 46rem; }
+  .quote .runes { font-family: "Courier New", monospace; font-size: 0.95rem; }
+  .quote .gloss { font-style: italic; margin-top: 0.3rem; }
+  .quote .src { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
 
-  main {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
-    gap: 0;
-    min-height: calc(100vh - 120px);
-  }
-  @media (max-width: 860px) {
-    main { grid-template-columns: 1fr; }
-    #map-wrap { height: 60vh; }
-  }
+  /* Overview map */
+  .map-section { background: var(--sea); }
+  /* On narrow screens 75vw keeps the map from being mostly empty sea. */
+  #overview { display: block; width: 100%; height: min(62vh, 560px, 75vw); min-height: 260px; }
+  .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; }
+  .graticule { fill: none; stroke: var(--sea-line); stroke-width: 0.6; }
+  .place .dot { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+  .place.live .dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+  .place.live { cursor: pointer; }
+  /* Labels get a pale halo so they read on both land and sea. */
+  .place text { font: italic 15px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+  .place .soon { font-style: normal; font-size: 11px; letter-spacing: 0.06em; }
+  .sigtuna circle { fill: var(--ink); stroke: var(--card); stroke-width: 1; }
+  .sigtuna text { font: 12px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+  .map-note { color: #cfd8de; font-size: 0.82rem; padding: 0.6rem 1.5rem 0.9rem; margin: 0 auto; max-width: 64rem; }
 
-  #map-wrap { position: relative; background: var(--sea); overflow: hidden; }
-  #map { width: 100%; height: 100%; display: block; cursor: grab; }
-  #map:active { cursor: grabbing; }
-  .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
-  .graticule { fill: none; stroke: var(--sea-line); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
-  .arc { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
-  .region { fill: var(--accent); fill-opacity: 0.12; stroke: var(--accent); stroke-opacity: 0.5; stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .place-label { font: italic 15px Georgia, serif; fill: #4a3f36; paint-order: stroke; stroke: var(--land); stroke-width: 3px; }
-  .stone { cursor: pointer; }
-  .stone circle { fill: var(--accent); stroke: var(--card); stroke-width: 2; vector-effect: non-scaling-stroke; }
-  .stone.active circle { fill: #fff; stroke: var(--accent); stroke-width: 3; }
-  .dorestad { fill: #4a3f36; }
-  .map-note {
-    position: absolute; left: 0.8rem; bottom: 0.8rem; right: 0.8rem;
-    color: #cfd8de; font-size: 0.8rem; pointer-events: none;
+  /* Chapter tiles */
+  .chapters h2 { font-size: 1.4rem; margin: 2rem 0 0.8rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+  .tile {
+    display: block; position: relative;
+    background: var(--card); border: 1px solid #e2d8c6; border-top: 4px solid #d9cfbd; border-radius: 4px;
+    padding: 0.9rem 1rem 1rem; color: var(--ink); text-decoration: none;
   }
-  .map-note b { color: #fff; font-weight: normal; }
-  .zoom-buttons { position: absolute; top: 0.8rem; right: 0.8rem; display: flex; flex-direction: column; gap: 4px; }
-  .zoom-buttons button {
-    width: 34px; height: 34px; font-size: 1.1rem; border: 0; border-radius: 4px;
-    background: var(--card); color: var(--ink); cursor: pointer;
-  }
-
-  aside { padding: 1.2rem 1.4rem 2rem; overflow-y: auto; max-height: calc(100vh - 120px); }
-  @media (max-width: 860px) { aside { max-height: none; } }
-  aside h2 { font-weight: normal; font-size: 1.25rem; margin: 0 0 0.6rem; }
-
-  .card {
-    background: var(--card);
-    border: 1px solid #e2d8c6;
-    border-left: 4px solid transparent;
-    border-radius: 4px;
-    padding: 0.9rem 1rem;
-    margin-bottom: 1rem;
-    cursor: pointer;
-  }
-  .card.active { border-left-color: var(--accent); }
-  .card h3 { margin: 0; font-size: 1.1rem; font-weight: normal; }
-  .card h3 .id { color: var(--accent); margin-right: 0.4rem; }
-  .card .where { color: var(--muted); font-size: 0.9rem; margin: 0.1rem 0 0.6rem; }
-  .layer { margin: 0.45rem 0; }
-  .layer .label { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .layer .text { font-size: 0.98rem; }
-  .layer.translit .text { font-family: "Courier New", monospace; font-size: 0.88rem; word-break: break-word; }
-  .layer.english .text { font-style: italic; }
-  .tabs { display: flex; gap: 4px; margin-top: 0.6rem; flex-wrap: wrap; }
-  .tabs button {
-    font: inherit; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 3px;
-    border: 1px solid #d9cfbd; background: transparent; color: var(--ink); cursor: pointer;
-  }
-  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .facts { font-size: 0.85rem; color: var(--muted); margin-top: 0.7rem; }
-  .facts span { display: inline-block; margin-right: 0.8rem; }
-  .cite { font-size: 0.75rem; color: var(--muted); margin-top: 0.6rem; border-top: 1px dashed #e2d8c6; padding-top: 0.5rem; }
-  .cite a { color: var(--link); word-break: break-all; }
-
-  .evidence {
-    background: var(--accent-soft);
-    border-radius: 4px;
-    padding: 0.8rem 1rem;
-    margin: 1.2rem 0;
-    font-size: 0.93rem;
-  }
-  .evidence h3 { margin: 0 0 0.3rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: normal; color: var(--accent); }
-  .evidence p { margin: 0.35rem 0; }
-
-  footer { padding: 1rem 1.5rem 2rem; font-size: 0.78rem; color: var(--muted); border-top: 1px solid #ddd3c2; }
-  footer a { color: var(--link); }
+  .tile h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+  .tile h3 i { color: var(--ink); }
+  .tile h3 span { color: var(--muted); font-size: 0.95rem; }
+  .tile p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+  .tile .status { display: block; margin-bottom: 0.2rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  a.tile { border-top-color: var(--accent); }
+  a.tile .status { color: var(--accent); }
+  a.tile:hover, a.tile:focus { box-shadow: 0 2px 10px rgba(43,38,34,0.12); }
+  a.tile:hover h3 i { text-decoration: underline; }
+  div.tile { opacity: 0.75; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="site">Runir · Rune routes</div>
-  <h1>Stones that point to Frisia</h1>
-  <p>Two runestones in Sigtuna were raised by a guild of “Frisians”. They are the first thread
-     from Sweden to the Low Countries on this site.</p>
+<header class="site-header">
+  <a class="brand" href="./"><img src="owl.jpg" alt="">Runir</a>
+  <nav>
+    <a href="#chapters">Chapters</a>
+    <a href="about/">About</a>
+  </nav>
 </header>
 
 <main>
-  <div id="map-wrap">
-    <svg id="map" role="img" aria-label="Map of Scandinavia and the North Sea with runestones in Sigtuna and an arc to Frisia"></svg>
-    <div class="zoom-buttons">
-      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+  <section class="intro wrap">
+    <div class="prose">
+      <div class="kicker">Runestones and the places they name</div>
+      <h1>Stones in Scandinavia that speak of places far away</h1>
+      <p>Some Viking-Age runestones name places far from where they stand: Frisia, Greece, England,
+        the eastern Baltic, Serkland. Runir follows those names. Each place is a chapter that sets out what the stones say,
+        what archaeology shows, and what is only inferred.</p>
+      <p>The first chapter starts in Sigtuna, with two stones raised by a guild of “Frisians”.</p>
     </div>
-    <div class="map-note">The dashed line shows a <b>connection named on the stones</b>, not a voyage they describe.
-      Stone positions are the earliest recorded locations.</div>
-  </div>
+    <figure class="quote prose">
+      <div class="runes">+ frisa : kiltar · letu · reisa · s(t)ein …</div>
+      <div class="gloss">“The Frisian guild-brothers had this stone raised …”</div>
+      <figcaption class="src">From runestone <a href="frisia/">U 379</a>, Sigtuna, transliterated into Latin letters.
+        Text and translation: Samnordisk runtextdatabas, Uppsala universitet
+        (<a href="http://kulturarvsdata.se/uu/srdb/12e14f28-e006-40b3-90e4-8f28a21d7376">U 379</a>).</figcaption>
+    </figure>
+  </section>
 
-  <aside>
-    <h2>The stones</h2>
-    <div id="cards"></div>
+  <section class="map-section" aria-label="Map of the places named on the stones">
+    <svg id="overview" role="img"
+         aria-label="Map of Europe and western Asia marking Frisia, England, the eastern Baltic, Byzantium and the Caspian region"></svg>
+    <p class="map-note">Markers show rough regions named on runestones, not exact places or routes.
+      Names are in Old Norse. Only Frisia has a chapter so far.</p>
+  </section>
 
-    <div class="evidence">
-      <h3>Myth or evidence?</h3>
-      <p><strong>Were they really Frisians?</strong> <em>Frísa gildar</em> means “the Frisians’ guild”, but the
-        names on the stones are Scandinavian. Some scholars think that by the late Viking Age
-        <em>frisa</em> could mean merchants in general, so this may simply be a merchants’ guild.</p>
-      <p><strong>Who was the dead man on U 379?</strong> Only the first runes of his name survive.
-        <em>Þorkell</em> is a reconstruction, which is why it appears as <em>Þor[kel]</em>.</p>
+  <section class="chapters wrap" id="chapters">
+    <h2>Chapters</h2>
+    <div class="tiles">
+      <a class="tile" href="frisia/">
+        <span class="status">Read</span>
+        <h3><i>Frísir</i> <span>(the Frisians)</span></h3>
+        <p>Two stones in Sigtuna raised by a guild of “Frisians”, or perhaps simply merchants.</p>
+      </a>
+      <div class="tile">
+        <span class="status">Planned</span>
+        <h3><i>Grikkland</i> <span>(Byzantium)</span></h3>
+        <p>Men who travelled to, served or died among the Greeks.</p>
+      </div>
+      <div class="tile">
+        <span class="status">Planned</span>
+        <h3><i>Serkland</i> <span>(the Caspian and beyond)</span></h3>
+        <p>Ingvar’s expedition and the stones raised for those who did not return.</p>
+      </div>
+      <div class="tile">
+        <span class="status">Planned</span>
+        <h3><i>England</i> <span>(Anglo-Saxon England)</span></h3>
+        <p>Stones that name payments, raids and service in England.</p>
+      </div>
+      <div class="tile">
+        <span class="status">Planned</span>
+        <h3><i>Eistland, Virland</i> <span>(the eastern Baltic)</span></h3>
+        <p>Estonia and Virumaa, across the sea from Uppland.</p>
+      </div>
     </div>
-  </aside>
+  </section>
 </main>
 
-<footer>
-  Runic texts, translations, coordinates and identifiers: Samnordisk runtextdatabas (2020 edition),
-  Institutionen för nordiska språk, Uppsala universitet, used under the
-  <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>.
-  Base map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), coastlines only,
-  without modern borders.
+<footer class="site-footer">
+  <p>Runic text and translation of U 379: Samnordisk runtextdatabas (2020 edition), Institutionen för nordiska språk,
+    Uppsala universitet, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.
+    Base map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), coastlines only.</p>
+  <p><a href="about/">About Runir, sources and licences</a></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script>
-// ---------------------------------------------------------------
-// Data. On the real site the page loads frisia.json (the output of
-// runparse). The copy below is a fallback so the page also works
-// when opened on its own.
-// ---------------------------------------------------------------
-const FALLBACK_STONES = [
-  {
-    "id": "U 379",
-    "marked": false,
-    "transliteration": "+ frisa : kiltar · letu · reisa · s(t)ein : þensa : ef(t)iʀ · (þ)(u)(r)--- ----a · sin : kuþ : hialbi : ant · hans : þurbiurn : risti",
-    "runic_swedish": "Frisa gildaʀ letu ræisa stæin þennsa æftiʀ Þor[kel, gild]a sinn. Guð hialpi and hans. Þorbiorn risti.",
-    "old_west_norse": "Frísa gildar létu reisa stein þenna eptir Þor[kel, gild]a sinn. Guð hjalpi ǫnd hans. Þorbjǫrn risti.",
-    "english": "The Frisian guild-brothers had this stone raised in memory of Þorkell, their guild-brother. May God help his spirit. Þorbjǫrn carved.",
-    "lat": 59.6181, "lon": 17.723,
-    "place": "Kyrkogården, Sigtuna",
-    "carvers": ["Torbjörn skald", "Torbjörn 2"],
-    "original_site": false,
-    "uri": "http://kulturarvsdata.se/uu/srdb/12e14f28-e006-40b3-90e4-8f28a21d7376"
-  },
-  {
-    "id": "U 391",
-    "marked": true,
-    "transliteration": "× frisa : ki... ... : þesar : eftʀ : alboþ : felaha : sloþa : kristr : hia : helgi : hinlbi : ant : hans : þurbiun : risti ×",
-    "runic_swedish": "Frisa gi[ldaʀ] ... þessaʀ æftiʀ Alboð, felaga Sloða. Kristr hinn hælgi hialpi and hans. Þorbiorn risti.",
-    "old_west_norse": "Frísa gi[ldar] ... þessar eptir Albóð, félaga Slóða. Kristr hinn helgi hjalpi ǫnd hans. Þorbjǫrn risti.",
-    "english": "The Frisian guild-brothers ... these in memory of Albóð, Slóði's partner. May the holy Christ help his spirit. Þorbjǫrn carved.",
-    "lat": 59.6162, "lon": 17.7176,
-    "place": "Villa Karlsro, Prästgatan, Sigtuna",
-    "carvers": ["Torbjörn 2"],
-    "original_site": true,
-    "uri": "http://kulturarvsdata.se/uu/srdb/bac3d8e5-57d6-48fa-b07c-328c70cb068b"
-  }
+// Places named on the stones. Coordinates are only the rough centre of a
+// region. "dx"/"dy" move the label so labels don't overlap; "anchor" sets
+// which end of the label sits at that point.
+const CHAPTERS = [
+  { name: "Frísir",     at: [5.6, 52.9],   href: "frisia/", dx: 0,   dy: -14, anchor: "middle" },
+  { name: "England",    at: [-1.5, 52.6],  dx: 0,   dy: -14, anchor: "middle",
+    narrow: { dx: -9, dy: 5, anchor: "end" } },
+  { name: "Eistland, Virland", at: [25.8, 58.9], dx: 10, dy: 5, anchor: "start" },
+  { name: "Grikkland",  at: [28.97, 41.01], dx: 0,  dy: 22, anchor: "middle" },
+  { name: "Serkland",   at: [51.5, 37.5],  dx: 0,   dy: 22, anchor: "middle" },
 ];
+const SIGTUNA = [17.72, 59.62];
 
-// The destination named on the stones. Frisia was a coastal region, so it
-// is drawn as a rough zone along the North Sea coast, with Dorestad marked.
-const FRISIA = {
-  label: [5.6, 53.35],
-  zone: [[3.4, 51.5], [4.6, 52.2], [4.9, 53.2], [6.5, 53.6], [8.6, 53.9], [8.9, 53.4],
-         [7.2, 53.2], [5.8, 53.0], [5.3, 52.4], [4.4, 51.7], [3.6, 51.25]],
-  dorestad: { name: "Dorestad", coords: [5.345, 51.97] }
-};
+const svg = d3.select("#overview");
 
-let activeId = null;
-let layerChoice = "old_west_norse";   // which normalisation the cards show
-
-// ---------------------------------------------------------------
-// Map
-// ---------------------------------------------------------------
-const svg = d3.select("#map");
-const root = svg.append("g");
-const gBase = root.append("g");
-const gOverlay = root.append("g");
-let projection, path, zoom, width, height;
-
-function setupProjection() {
-  const box = document.getElementById("map-wrap").getBoundingClientRect();
-  width = box.width; height = box.height;
+function draw(land) {
+  const box = svg.node().getBoundingClientRect();
+  const width = box.width, height = box.height;
   svg.attr("viewBox", [0, 0, width, height]);
-  // Frame Frisia and Sigtuna together.
-  const frame = {
-    type: "MultiPoint",
-    coordinates: [[1.5, 50.6], [20.5, 50.6], [20.5, 61.2], [1.5, 61.2]]
-  };
-  projection = d3.geoConicConformal()
-    .parallels([52, 60])
-    .rotate([-11, 0])
-    .fitExtent([[20, 20], [width - 20, height - 50]], frame);
-  path = d3.geoPath(projection);
-}
+  svg.selectAll("*").remove();
 
-function arcPath(from, to) {
-  // A gentle curve between two projected points.
-  const [x1, y1] = projection(from), [x2, y2] = projection(to);
-  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-  const dx = x2 - x1, dy = y2 - y1;
-  const bend = 0.22;
-  const cx = mx - dy * bend, cy = my + dx * bend;
-  return `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
-}
+  // Frame England to the Caspian, the Mediterranean to central Sweden.
+  const frame = { type: "MultiPoint", coordinates: [[-7, 34], [55, 34], [55, 63], [-7, 63]] };
+  const projection = d3.geoConicConformal()
+    .parallels([40, 60])
+    .rotate([-22, 0])
+    .fitExtent([[16, 24], [width - 16, height - 36]], frame);
+  const path = d3.geoPath(projection);
 
-let landFeature = null;
+  svg.append("path").attr("class", "graticule").attr("d", path(d3.geoGraticule().step([10, 10])()));
+  if (land) svg.append("path").attr("class", "land").attr("d", path(land));
 
-function drawBase() {
-  gBase.selectAll("*").remove();
-  gBase.append("path")
-    .attr("class", "graticule")
-    .attr("d", path(d3.geoGraticule().step([5, 5])()));
-  if (landFeature) {
-    gBase.append("path").attr("class", "land").attr("d", path(landFeature));
-  }
-}
+  // Sigtuna, where the Frisia chapter's stones stand.
+  const [sx, sy] = projection(SIGTUNA);
+  const sig = svg.append("g").attr("class", "sigtuna");
+  sig.append("circle").attr("cx", sx).attr("cy", sy).attr("r", 3);
+  sig.append("text").attr("x", sx - 6).attr("y", sy - 6).attr("text-anchor", "end").text("Sigtuna");
 
-function drawOverlay(stones) {
-  gOverlay.selectAll("*").remove();
+  // On a narrow map, some labels move and the "planned" note is left out
+  // (the caption under the map says the same).
+  const narrow = width < 600;
 
-  gOverlay.append("path")
-    .attr("class", "region")
-    .attr("d", path({ type: "Polygon", coordinates: [[...FRISIA.zone, FRISIA.zone[0]].reverse()] }));
+  for (const c of CHAPTERS) {
+    const [x, y] = projection(c.at);
+    const pos = (narrow && c.narrow) || c;
+    // A live chapter is a link; planned ones are plain groups.
+    const g = c.href
+      ? svg.append("a").attr("href", c.href).attr("class", "place live")
+      : svg.append("g").attr("class", "place");
+    g.append("circle").attr("class", "dot").attr("cx", x).attr("cy", y).attr("r", c.href ? 7 : 5);
+    const label = g.append("text")
+      .attr("x", x + pos.dx).attr("y", y + pos.dy).attr("text-anchor", pos.anchor).text(c.name);
+    if (!c.href && !narrow) label.append("tspan").attr("class", "soon").text(" · planned");
 
-  // One arc from the stones' centre to Frisia.
-  const lon = d3.mean(stones, s => s.lon), lat = d3.mean(stones, s => s.lat);
-  gOverlay.append("path").attr("class", "arc").attr("d", arcPath([lon, lat], FRISIA.label));
-
-  const [dx, dy] = projection(FRISIA.dorestad.coords);
-  gOverlay.append("circle").attr("class", "dorestad").attr("cx", dx).attr("cy", dy).attr("r", 3);
-  gOverlay.append("text").attr("class", "place-label")
-    .attr("x", dx + 6).attr("y", dy + 4).style("font-size", "12px").text(FRISIA.dorestad.name);
-
-  const [fx, fy] = projection(FRISIA.label);
-  gOverlay.append("text").attr("class", "place-label").attr("x", fx - 18).attr("y", fy - 10).text("Frisia");
-
-  const [sx, sy] = projection([lon, lat]);
-  gOverlay.append("text").attr("class", "place-label").attr("x", sx - 22).attr("y", sy + 24).text("Sigtuna");
-
-  const marks = gOverlay.selectAll(".stone")
-    .data(stones, d => d.id)
-    .join("g")
-    .attr("class", d => "stone" + (d.id === activeId ? " active" : ""))
-    .attr("transform", d => `translate(${projection([d.lon, d.lat])})`)
-    .on("click", (event, d) => select(d.id, true));
-  marks.append("circle").attr("r", 6);
-  marks.append("title").text(d => `${d.id} · ${d.place}`);
-  rescaleMarks(d3.zoomTransform(svg.node()).k);
-}
-
-function rescaleMarks(k) {
-  // Keep markers and labels the same size on screen while zooming.
-  gOverlay.selectAll(".stone circle").attr("r", 6 / k);
-  gOverlay.selectAll("text").attr("transform", function () {
-    const x = +this.getAttribute("x"), y = +this.getAttribute("y");
-    return `translate(${x},${y}) scale(${1 / k}) translate(${-x},${-y})`;
-  });
-  gOverlay.select(".dorestad").attr("r", 3 / k);
-}
-
-function setupZoom() {
-  zoom = d3.zoom()
-    .scaleExtent([1, 4000])
-    .on("zoom", (event) => {
-      root.attr("transform", event.transform);
-      rescaleMarks(event.transform.k);
-    });
-  svg.call(zoom);
-  d3.select("#zoom-in").on("click", () => svg.transition().call(zoom.scaleBy, 2));
-  d3.select("#zoom-out").on("click", () => svg.transition().call(zoom.scaleBy, 0.5));
-}
-
-function flyTo(stone) {
-  const [x, y] = projection([stone.lon, stone.lat]);
-  const k = 1500;  // close enough to separate stones a few hundred metres apart
-  const t = d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-x, -y);
-  svg.transition().duration(1200).call(zoom.transform, t);
-}
-
-// ---------------------------------------------------------------
-// Cards
-// ---------------------------------------------------------------
-const LAYERS = {
-  old_west_norse: "Old West Norse",
-  runic_swedish: "Runic Swedish",
-};
-
-function escapeHtml(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-function renderCards(stones) {
-  const html = stones.map(s => `
-    <article class="card${s.id === activeId ? " active" : ""}" data-id="${escapeHtml(s.id)}" tabindex="0">
-      <h3><span class="id">${escapeHtml(s.id)}</span>${escapeHtml(s.place)}</h3>
-      <div class="layer translit">
-        <span class="label">On the stone (transliterated)</span>
-        <span class="text">${escapeHtml(s.transliteration)}</span>
-      </div>
-      <div class="layer">
-        <span class="label">${LAYERS[layerChoice]}</span>
-        <span class="text">${escapeHtml(s[layerChoice])}</span>
-      </div>
-      <div class="layer english">
-        <span class="label">English</span>
-        <span class="text">${escapeHtml(s.english)}</span>
-      </div>
-      <div class="tabs" role="group" aria-label="Normalised form">
-        ${Object.entries(LAYERS).map(([key, name]) =>
-          `<button type="button" data-layer="${key}" aria-pressed="${key === layerChoice}">${name}</button>`).join("")}
-      </div>
-      <div class="facts">
-        <span>Carver: ${escapeHtml(s.carvers.join(" / ") || "unknown")}</span>
-        <span>${s.original_site === true ? "Stands in its original place"
-              : s.original_site === false ? "Moved from its original place" : ""}</span>
-      </div>
-      <div class="cite">
-        Runic inscription ${escapeHtml(s.id)} in the latest (2020) edition of Samnordisk runtextdatabas,
-        Institutionen för nordiska språk, Uppsala universitet.
-        <a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener">${escapeHtml(s.uri)}</a>
-      </div>
-    </article>`).join("");
-  const box = document.getElementById("cards");
-  box.innerHTML = html;
-
-  box.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("button, a")) return;
-      select(card.dataset.id, true);
-    });
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") select(card.dataset.id, true);
-    });
-  });
-  box.querySelectorAll(".tabs button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      layerChoice = btn.dataset.layer;
-      renderCards(stones);
-    });
-  });
-}
-
-let STONES = [];
-
-function select(id, fly) {
-  activeId = id;
-  renderCards(STONES);
-  gOverlay.selectAll(".stone").attr("class", d => "stone" + (d.id === activeId ? " active" : ""));
-  const stone = STONES.find(s => s.id === id);
-  if (fly && stone) flyTo(stone);
-  const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
-  if (card && window.matchMedia("(min-width: 861px)").matches) {
-    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-}
-
-// ---------------------------------------------------------------
-// Start
-// ---------------------------------------------------------------
-async function loadStones() {
-  try {
-    const res = await fetch("frisia.json");
-    if (res.ok) return await res.json();
-  } catch (e) { /* opened without a server: use the fallback */ }
-  return FALLBACK_STONES;
-}
-
-async function loadLand() {
-  try {
-    const topo = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/land-50m.json");
-    return topojson.feature(topo, topo.objects.land);
-  } catch (e) {
-    console.warn("Could not load the coastline; drawing the map without it.", e);
-    return null;
+    // Nudge a label back inside the map if it runs over an edge.
+    const b = label.node().getBBox();
+    const shift = Math.min(0, width - 6 - (b.x + b.width)) + Math.max(0, 6 - b.x);
+    if (shift) label.attr("x", x + pos.dx + shift);
+    g.append("title").text(c.href ? `${c.name}: read the chapter` : `${c.name}: chapter planned`);
   }
 }
 
 async function start() {
-  STONES = (await loadStones()).filter(s => s.lat != null && s.lon != null);
-  setupProjection();
-  setupZoom();
-  drawBase();
-  drawOverlay(STONES);
-  renderCards(STONES);
-
-  landFeature = await loadLand();
-  drawBase();
-
-  window.addEventListener("resize", () => {
-    setupProjection();
-    drawBase();
-    drawOverlay(STONES);
-    svg.call(zoom.transform, d3.zoomIdentity);
-  });
+  draw(null);  // draw markers at once, coastlines when they arrive
+  let land = null;
+  try {
+    const topo = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json");
+    land = topojson.feature(topo, topo.objects.land);
+  } catch (e) {
+    console.warn("Could not load the coastline; drawing the map without it.", e);
+  }
+  draw(land);
+  window.addEventListener("resize", () => draw(land));
 }
-
 start();
 </script>
 </body>
