@@ -19,6 +19,12 @@ cargo run --manifest-path runparse/Cargo.toml -- data/export.txt data/stones.csv
 cd site && python3 -m http.server
 ```
 
+To run the parser's tests:
+
+```
+cargo test --manifest-path runparse/Cargo.toml
+```
+
 ## Licences
 
 - Code (`runparse/`, `site/`): MIT, see `LICENSE`.

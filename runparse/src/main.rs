@@ -246,3 +246,98 @@ fn main() {
     println!("{}", to_json(&selected));
     eprintln!("{} of {} inscriptions", selected.len(), inscriptions.len());
 }
+
+// ---------------------------------------------------------------
+// Tests. Run them with:
+//   cargo test --manifest-path runparse/Cargo.toml
+//
+// #[cfg(test)] means this module is only compiled for `cargo test`,
+// so it adds nothing to the program the workflow runs.
+// ---------------------------------------------------------------
+#[cfg(test)]
+mod tests {
+    // `super` is the file above this module, so this brings
+    // normalize, blocks, split_csv_line and the rest into scope.
+    use super::*;
+
+    #[test]
+    fn normalize_turns_final_r_into_yr() {
+        // From U 379's Runic Swedish text.
+        assert_eq!(normalize("Frisa gildaR letu"), "Frisa gildaʀ letu");
+    }
+
+    #[test]
+    fn normalize_keeps_r_that_starts_a_name() {
+        // An R followed by a lowercase letter begins a name.
+        assert_eq!(normalize("Ragnvaldr"), "Ragnvaldr");
+    }
+
+    #[test]
+    fn normalize_turns_o_circumflex_into_o_ogonek() {
+        assert_eq!(normalize("Þorbjôrn"), "Þorbjǫrn");
+        assert_eq!(normalize("Ônd"), "Ǫnd");
+    }
+
+    #[test]
+    fn normalize_english_leaves_capital_r_alone() {
+        // In English, "R" is just a letter, even at the end of a word.
+        assert_eq!(normalize_english("RUNIR"), "RUNIR");
+        assert_eq!(normalize_english("Þorbjôrn carved."), "Þorbjǫrn carved.");
+    }
+
+    #[test]
+    fn blocks_split_on_blank_lines_and_trim() {
+        let text = "U 379\n  first line  \n\n\nU 391 $\nsecond\n";
+        assert_eq!(
+            blocks(text),
+            vec![vec!["U 379", "first line"], vec!["U 391 $", "second"]]
+        );
+    }
+
+    #[test]
+    fn blocks_of_empty_text_is_empty() {
+        assert!(blocks("").is_empty());
+        assert!(blocks("\n\n   \n").is_empty());
+    }
+
+    #[test]
+    fn csv_comma_inside_quotes_stays_in_the_field() {
+        let line = r#"U 379,59.6181,17.723,"Kyrkogården, Sigtuna",Torbjörn skald; Torbjörn 2,no,http://x"#;
+        let fields = split_csv_line(line);
+        assert_eq!(fields.len(), 7);
+        assert_eq!(fields[3], "Kyrkogården, Sigtuna");
+        assert_eq!(fields[4], "Torbjörn skald; Torbjörn 2");
+    }
+
+    #[test]
+    fn csv_empty_fields_are_kept() {
+        assert_eq!(split_csv_line("a,,c"), vec!["a", "", "c"]);
+    }
+
+    #[test]
+    fn json_string_escapes_quotes_backslashes_and_newlines() {
+        assert_eq!(json_string(r#"say "hi"\"#), r#""say \"hi\"\\""#);
+        assert_eq!(json_string("a\nb"), r#""a\nb""#);
+        assert_eq!(json_string("\t"), r#""\u0009""#);
+        // Letters outside English pass through unchanged.
+        assert_eq!(json_string("Þorbjǫrn"), "\"Þorbjǫrn\"");
+    }
+
+    #[test]
+    fn merge_csv_fills_in_the_matching_inscription() {
+        let mut map = BTreeMap::new();
+        map.insert(
+            "U 391".to_string(),
+            Inscription { id: "U 391".to_string(), ..Default::default() },
+        );
+        let csv = "id,lat,lon,place,carvers,original_site,uri\n\
+                   U 391,59.6162,17.7176,\"Villa Karlsro, Prästgatan, Sigtuna\",Torbjörn 2,yes,http://x\n";
+        merge_csv(csv, &mut map);
+
+        let stone = &map["U 391"];
+        assert_eq!(stone.lat, Some(59.6162));
+        assert_eq!(stone.place.as_deref(), Some("Villa Karlsro, Prästgatan, Sigtuna"));
+        assert_eq!(stone.carvers, vec!["Torbjörn 2"]);
+        assert_eq!(stone.original_site, Some(true));
+    }
+}
