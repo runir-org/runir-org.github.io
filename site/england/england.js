@@ -234,7 +234,7 @@ function cardHtml(s) {
 
 // Cards are grouped by what the inscriptions say (the "group" column in inscriptions.csv).
 // Within each group they are in ID order.
-const GROUPS = { payment: "cards-payment", served: "cards-served", died: "cards-died" };
+const GROUPS = { payment: "cards-payment", served: "cards-served", died: "cards-died", found: "cards-found" };
 
 function renderCards(stones) {
   for (const [group, boxId] of Object.entries(GROUPS)) {
