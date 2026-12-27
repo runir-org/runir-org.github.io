@@ -167,7 +167,7 @@ function flyTo(stone) {
 // ---------------------------------------------------------------
 const LAYERS = {
   old_west_norse: "Old West Norse",
-  runic_swedish: "Runic Swedish",
+  runic_swedish: "Runic Swedish/Danish",
 };
 
 function escapeHtml(s) {
