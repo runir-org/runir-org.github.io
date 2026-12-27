@@ -31,6 +31,7 @@ jobs:
           cargo build --release --manifest-path runparse/Cargo.toml
           P=runparse/target/release/runparse
           $P data/export.txt data/inscriptions.csv --chapter frisia > site/frisia/frisia.json
+          $P data/export.txt data/inscriptions.csv --chapter greece > site/greece/greece.json
           $P data/export.txt data/inscriptions.csv --all > site/inscriptions.json
 
       - uses: actions/configure-pages@v5
