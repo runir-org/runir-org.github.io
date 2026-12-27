@@ -3,6 +3,7 @@ site/frisia/frisia.json
 site/inscriptions.json
 site/greece/greece.json
 site/garthar/garthar.json
+site/england/england.json
 # The runic database text files (downloaded separately; not part of this repository)
 srd2014/
 srd*/
