@@ -55,3 +55,19 @@ GoatCounter (visit counting) is allowed: its script from `gc.zgo.at` (pinned to 
 integrity hash) and its counts sent to `runir.goatcounter.com`. To use anything else from another site, add its address to the policy on
 every page, or the browser will block it. GitHub Pages does not let us set server headers, so
 HSTS, `X-Frame-Options` and `X-Content-Type-Options` cannot be added while the site is hosted there.
+
+## How changes arrive
+
+Changes prepared with Claude come as `.patch` files and are pushed from the owner's computer
+as runir-org:
+
+```
+git switch main
+git pull
+git switch -c BRANCH-NAME
+git am ~/Downloads/FILE.patch   # applies the change as a commit; `git am --abort` undoes it
+git push -u origin BRANCH-NAME  # then open the pull request from the link GitHub prints
+```
+
+Pushing over HTTPS needs a fine-grained personal access token (not the account password) for
+this repository only, with Contents and Workflows set to read and write.
