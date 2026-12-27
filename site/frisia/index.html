@@ -50,7 +50,8 @@
     max-width: 70rem; margin: 0 auto; padding: 1.2rem 1.5rem 2rem;
     align-items: start;
   }
-  .rail { position: sticky; top: 1rem; }
+  .rail { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+  .onpage a[aria-current="true"] { color: var(--ink); font-weight: bold; text-decoration: none; }
   #map-wrap {
     position: relative; height: 22rem;
     background: var(--sea); overflow: hidden; border-radius: 4px;
@@ -60,10 +61,18 @@
 
   /* The enlarged map: the same map, fixed over the page with a dark backdrop. */
   body.map-open { overflow: hidden; }
-  body.map-open #map-wrap {
-    position: fixed; inset: 3vh 3vw; height: auto; z-index: 100; border-radius: 6px;
-    box-shadow: 0 0 0 100vmax rgba(20, 20, 20, 0.6);
+  body.map-open #map-wrap { position: fixed; inset: 3vh 3vw; height: auto; z-index: 100; border-radius: 6px; }
+  .map-backdrop { display: none; position: fixed; inset: 0; z-index: 99; background: rgba(24, 22, 20, 0.8); }
+  body.map-open .map-backdrop { display: block; }
+  .map-note-large { display: none; }
+  body.map-open .map-note-large {
+    display: block; position: absolute; left: 0.8rem; bottom: 0.8rem; max-width: calc(100% - 1.6rem);
+    color: #e6edf1; font-size: 0.85rem; background: rgba(29, 43, 54, 0.85);
+    padding: 0.35rem 0.6rem; border-radius: 3px; pointer-events: none;
   }
+  /* The small map is a locator: a click enlarges it, so show a zoom-in cursor. */
+  body:not(.map-open) #map { cursor: zoom-in; }
+  body:not(.map-open) #map .stone { cursor: pointer; }
 
   @media (pointer: coarse) { .zoom-buttons button { width: 44px; height: 44px; } }
 
@@ -116,7 +125,15 @@
   .card h3 .id { color: var(--accent); margin-right: 0.4rem; }
   .card .where { color: var(--muted); font-size: 0.9rem; margin: 0.1rem 0 0.6rem; }
   .photo { margin: 0.5rem 0 0.7rem; }
-  .photo img { display: block; width: 100%; max-height: 320px; object-fit: contain; background: #e9e2d3; border-radius: 3px; }
+  .photo img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  /* Wider screens: the photo sits beside the text instead of above it. */
+  @media (max-width: 719px) {
+    .photo img { width: auto; max-width: 100%; max-height: 260px; }   /* phones: keep tall photos short */
+  }
+  @media (min-width: 720px) {
+    .photo { float: right; width: 12rem; margin: 0.2rem 0 0.6rem 1.1rem; }
+    .card .cite, .card .facts { clear: right; }
+  }
   .photo figcaption { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
   .photo figcaption a { color: var(--link); }
   .layer { margin: 0.45rem 0; }
@@ -154,7 +171,10 @@
   .onpage { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
   .onpage ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
   .onpage li { margin: 0.2rem 0; }
-  .onpage a { color: var(--link); }
+  .onpage a { color: var(--link); white-space: nowrap; }
+  /* Instructions differ for mouse and touch screens. */
+  .touch { display: none; }
+  @media (pointer: coarse) { .mouse { display: none; } .touch { display: inline; } }
   /* Database links show a short word; the full address appears on hover and when printed. */
   a.uri { white-space: nowrap; }
   @media print {
@@ -204,7 +224,7 @@
   <div class="main-col">
     <section id="stones">
       <h2>The stones</h2>
-      <p class="hint">Click a card to find the stone on the map. Click the map to enlarge it.</p>
+      <p class="hint"><span class="mouse">Select a card to show its stone on the map. Click the map to enlarge it.</span><span class="touch">Tap a card to see its stone on the large map.</span></p>
       <div id="cards"></div>
     </section>
 
@@ -405,9 +425,12 @@
         <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
         <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
       </div>
+      <div class="map-note-large">The dashed line shows a connection named on the stones, not a voyage
+        they describe. Esc or × closes the map.</div>
     </div>
+    <div class="map-backdrop"></div>
     <p class="map-caption">The dashed line shows a <b>connection named on the stones</b>, not a voyage
-      they describe. Zoom with + and −, Ctrl + scroll, or two fingers.</p>
+      they describe. <span class="mouse">Zoom with + and − or Ctrl + scroll.</span><span class="touch">Tap the map to enlarge it; zoom with two fingers.</span></p>
     <nav class="onpage" aria-label="On this page">On this page:
       <ul>
         <li><a href="#stones">The stones</a></li>
@@ -555,7 +578,7 @@ function drawOverlay(stones) {
   gOverlay.append("text").attr("class", "place-label").attr("x", fx - 18).attr("y", fy - 10).text("Frisia");
 
   const [sx, sy] = projection([lon, lat]);
-  gOverlay.append("text").attr("class", "place-label").attr("x", sx - 10).attr("y", sy + 5).attr("text-anchor", "end").text("Sigtuna (2 stones)");
+  gOverlay.append("text").attr("class", "place-label").attr("x", sx - 12).attr("y", sy - 9).attr("text-anchor", "end").text("Sigtuna (2 stones)");
 
   const marks = gOverlay.selectAll(".stone")
     .data(stones, d => d.id)
@@ -584,6 +607,8 @@ function setupZoom() {
     // Let the page scroll normally over the map: the mouse wheel zooms only with Ctrl (or a
     // trackpad pinch, which browsers report as Ctrl + wheel), and touch zooms only with two fingers.
     .filter(event => {
+      // The small map is a locator: dragging it would fight with "click to enlarge".
+      if (!document.body.classList.contains("map-open") && event.type === "mousedown") return false;
       if (event.type === "wheel") return event.ctrlKey || event.metaKey;
       if (event.type.startsWith("touch")) return event.touches.length > 1;
       return !event.button;
@@ -686,6 +711,8 @@ function select(id, fly) {
   renderCards(STONES);
   gOverlay.selectAll(".stone").attr("class", d => "stone" + (d.id === activeId ? " active" : ""));
   const stone = STONES.find(s => s.id === id);
+  // On phones the map has scrolled out of view, so show the stone in the large map.
+  if (fly && window.matchMedia("(max-width: 900px)").matches) setMapOpen(true);
   if (fly && stone) flyTo(stone);
   const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
   if (card && window.matchMedia("(min-width: 861px)").matches) {
@@ -713,6 +740,21 @@ async function loadLand() {
     console.warn("Could not load the coastline; drawing the map without it.", e);
     return null;
   }
+}
+
+// "On this page": mark the section that is currently in view.
+function setupScrollSpy() {
+  const links = [...document.querySelectorAll('.onpage a[href^="#"]')];
+  const byId = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
+    // The first section (in page order) that is in view is the current one.
+    const current = [...byId.keys()].find(id => visible.has(id));
+    links.forEach(a => a.removeAttribute("aria-current"));
+    if (current) byId.get(current).setAttribute("aria-current", "true");
+  }, { rootMargin: "0px 0px -60% 0px" });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
 }
 
 // Redraw the map for its current size (after a window resize, or when it is enlarged).
@@ -744,13 +786,19 @@ async function start() {
   drawBase();
 
   window.addEventListener("resize", redraw);
+  setupScrollSpy();
 
   // Enlarge the map with the ⤢ button, or by clicking the small map (not on a stone).
   const sizeButton = document.getElementById("map-size");
   sizeButton.addEventListener("click", () => setMapOpen(!document.body.classList.contains("map-open")));
+  // A click enlarges the small map, but not after a drag (pointer moved more than 5 px).
+  let downAt = null;
+  svg.on("pointerdown.enlarge", (event) => { downAt = [event.clientX, event.clientY]; });
   svg.on("click.enlarge", (event) => {
-    if (!document.body.classList.contains("map-open") && !event.target.closest(".stone")) setMapOpen(true);
+    const moved = downAt && Math.hypot(event.clientX - downAt[0], event.clientY - downAt[1]) > 5;
+    if (!moved && !document.body.classList.contains("map-open") && !event.target.closest(".stone")) setMapOpen(true);
   });
+  document.querySelector(".map-backdrop").addEventListener("click", () => setMapOpen(false));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && document.body.classList.contains("map-open")) setMapOpen(false);
   });
