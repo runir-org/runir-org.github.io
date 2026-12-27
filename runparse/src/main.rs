@@ -14,6 +14,9 @@
 use std::collections::BTreeMap;
 use std::{env, fs, process};
 
+// The database search lives in its own file, src/srd.rs.
+mod srd;
+
 /// Everything we know about one inscription.
 #[derive(Default)]
 struct Inscription {
@@ -288,8 +291,26 @@ fn to_json(list: &[&Inscription]) -> String {
 
 fn main() {
     let args: Vec<String> = env::args().collect();
+
+    // `runparse search DIR WORD`: search the database text files (see src/srd.rs).
+    if args.get(1).map(String::as_str) == Some("search") {
+        let (Some(dir), Some(word)) = (args.get(2), args.get(3)) else {
+            eprintln!("usage: runparse search <database folder> <word>");
+            process::exit(1);
+        };
+        match srd::search(dir, word) {
+            Ok(n) => eprintln!("{n} inscriptions contain \"{word}\""),
+            Err(e) => {
+                eprintln!("{e}");
+                process::exit(1);
+            }
+        }
+        return;
+    }
+
     if args.len() < 3 {
         eprintln!("usage: runparse <export file> <inscriptions.csv> [--chapter NAME | --all | search word]");
+        eprintln!("   or: runparse search <database folder> <word>");
         process::exit(1);
     }
 
