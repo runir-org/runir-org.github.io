@@ -131,8 +131,12 @@
   <p><a href="about/">About Runir, sources and licences</a></p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<!-- Scripts are pinned to exact versions. "integrity" is a fingerprint of each file:
+     if jsDelivr ever served a different file, the browser would refuse to run it.
+     To upgrade, change the version and take the new fingerprint from
+     https://data.jsdelivr.com/v1/packages/npm/PACKAGE@VERSION?structure=flat ("sha256-" + hash). -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
 <script>
 // Places named on the stones. Coordinates are only the rough centre of a
 // region. "dx"/"dy" move the label so labels don't overlap; "anchor" sets
@@ -200,7 +204,8 @@ async function start() {
   draw(null);  // draw markers at once, coastlines when they arrive
   let land = null;
   try {
-    const topo = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json");
+    const topo = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json",
+      { integrity: "sha256-6tX2gRnEmpJQkC59owO8sgk0G7uP7+c2mkObSLcEZYo=" });
     land = topojson.feature(topo, topo.objects.land);
   } catch (e) {
     console.warn("Could not load the coastline; drawing the map without it.", e);
