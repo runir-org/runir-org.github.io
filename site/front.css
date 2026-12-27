@@ -2,13 +2,6 @@
   .intro { padding-top: 2.2rem; padding-bottom: 1.6rem; }
   .intro h1 { font-size: 2rem; margin: 0.2rem 0 0.8rem; line-height: 1.2; }
   .intro p { margin: 0 0 0.8rem; }
-  .quote {
-    margin: 1.4rem 0 0; padding: 0.9rem 1.1rem;
-    background: var(--card); border: 1px solid #e2d8c6; border-left: 4px solid var(--accent); border-radius: 4px;
-  }
-  .quote .runes { font-family: "Courier New", monospace; font-size: 0.95rem; }
-  .quote .gloss { font-style: italic; margin-top: 0.3rem; }
-  .quote .src { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
 
   /* Overview map */
   .map-section { background: var(--sea); }
