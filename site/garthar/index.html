@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: only this site's own files, plus D3 and map data from jsDelivr, and GoatCounter may load.
+     See README "Security" before adding anything from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at; connect-src 'self' https://cdn.jsdelivr.net https://runir.goatcounter.com; img-src 'self' https://runir.goatcounter.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../textsize.js"></script>
+<link rel="icon" href="../favicon.png">
+<title>Runir · The eastern route: Garðar</title>
+<link rel="stylesheet" href="../header.css">
+<link rel="stylesheet" href="garthar.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../"><img src="../owl.jpg" alt="">Runir</a>
+  <nav>
+    <a href="../#chapters">Chapters</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<div class="chapter-head">
+  <div class="site"><a href="../">Runir</a> · <a href="../#chapters">Chapters</a> · Garðar</div>
+  <p class="kicker"><i>Garðar</i> · the lands of the Rus’, today parts of Russia, Ukraine and Belarus</p>
+  <h1>The eastern thread</h1>
+  <p>Twelve runic inscriptions name <i>Garðar</i>, the land of the Rus’, or <i>Hólmgarðr</i>, Novgorod: men earned
+     wealth there, lived there, led a retinue there, or died there. Most say only that a man went there or died there.
+     One stone on Gotland names <i>Eifor</i>, a rapid on the Dnieper on the way to Greece. Runes have also been found in
+     the region itself, from Staraya Ladoga in the north to Berezan on the Black Sea.</p>
+  <p class="status-note">The cards are ready; the chapter text (written sources, archaeology and open questions) is in progress.</p>
+</div>
+
+<main class="chapter">
+  <div class="main-col">
+    <section id="gardar" class="group">
+      <h2>Garðar <span class="count" data-count="gardar"></span></h2>
+      <p class="hint"><span class="mouse">Select a card to show its stone on the map. Click the map to enlarge it.</span><span class="touch">Tap a card to see its stone on the large map.</span>
+        The texts follow the database’s notation: §A and §B mark the sides of a stone, §P and §Q two readings,
+        [brackets] text restored or known from older records, (?) an uncertain reading, and … runes that cannot be read.</p>
+      <p class="hint">Stones that name <i>Garðar</i>. The database’s English translates it “Garðar (Russia)”; here it is
+        called the land of the Rus’, which is not the same as modern Russia. Two of these readings are uncertain (Sö 130, Vs 1).</p>
+      <div id="cards-gardar"></div>
+    </section>
+
+    <section id="holmgardr" class="group">
+      <h2>Hólmgarðr <span class="count" data-count="holmgardr"></span></h2>
+      <p class="hint">Stones that name <i>Hólmgarðr</i>, usually identified with Novgorod. All four men died there.</p>
+      <div id="cards-holmgardr"></div>
+    </section>
+
+    <section id="route" class="group">
+      <h2>On the way south <span class="count" data-count="route"></span></h2>
+      <p class="hint">A Gotland stone that names <i>Eifor</i>, one of the rapids on the Dnieper, the river route
+        towards the Black Sea and Greece.</p>
+      <div id="cards-route"></div>
+    </section>
+
+    <section id="found" class="group">
+      <h2>Found in the east <span class="count" data-count="found"></span></h2>
+      <p class="hint">Runes found in what is now Russia and Ukraine. Two more bronze amulets with cipher runes from near
+        Novgorod (RU Melnikova2001;181 and ;189) cannot be read at all and are not shown.</p>
+      <div id="cards-found"></div>
+    </section>
+  </div>
+
+  <aside class="rail" aria-label="Map and contents">
+    <div id="map-wrap">
+      <svg id="map" role="img" aria-label="Map of the places where inscriptions naming Garðar were found, with dashed lines to the places they name"></svg>
+      <div class="zoom-buttons">
+        <button type="button" id="map-size" aria-label="Enlarge map" aria-expanded="false">⤢</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      </div>
+      <div class="map-note-large">The dashed lines show a connection named on the inscriptions, not routes
+        they describe. Esc or × closes the map.</div>
+    </div>
+    <div class="map-backdrop"></div>
+    <p class="map-caption">The dashed lines show a <b>connection named on the inscriptions</b>, not routes they describe.
+      <i>Garðar</i> was the whole land of the Rus’, so its marker stands roughly between Novgorod and Kyiv only to give the lines an end.
+      Places in Russia and Ukraine are found spots. <span class="mouse">Zoom with + and − or Ctrl + scroll.</span><span class="touch">Tap the map to enlarge it; zoom with two fingers.</span></p>
+    <nav class="onpage" aria-label="On this page">On this page:
+      <ul>
+        <li><a href="#gardar">Garðar</a></li>
+        <li><a href="#holmgardr">Hólmgarðr</a></li>
+        <li><a href="#route">On the way south</a></li>
+        <li><a href="#found">Found in the east</a></li>
+      </ul>
+    </nav>
+  </aside>
+</main>
+
+<footer>
+  Runic texts, translations, coordinates and identifiers: Samnordisk runtextdatabas (2020 edition),
+  Institutionen för nordiska språk, Uppsala universitet, used under the
+  <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>.
+  Base map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), coastlines only,
+  without modern borders.
+  <a href="../about/">About Runir</a>
+</footer>
+
+<!-- Scripts are pinned to exact versions. "integrity" is a fingerprint of each file:
+     if jsDelivr ever served a different file, the browser would refuse to run it.
+     To upgrade, change the version and take the new fingerprint from
+     https://data.jsdelivr.com/v1/packages/npm/PACKAGE@VERSION?structure=flat ("sha256-" + hash). -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
+<script src="garthar.js"></script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data. -->
+<script data-goatcounter="https://runir.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>

@@ -286,7 +286,7 @@ async function loadStones() {
     const res = await fetch("greece.json");
     if (res.ok) return await res.json();
   } catch (e) { /* opened as a file, without a web server */ }
-  document.getElementById("cards").innerHTML =
+  document.getElementById("cards-served").innerHTML =
     "<p>The inscriptions could not be loaded. If you opened this page as a file, start a local web server " +
     "(see the README).</p>";
   return [];
