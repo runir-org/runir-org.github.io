@@ -2,3 +2,6 @@ target/
 site/frisia/frisia.json
 site/inscriptions.json
 site/greece/greece.json
+# The runic database text files (downloaded separately; not part of this repository)
+srd2014/
+srd*/
