@@ -155,6 +155,14 @@ fn merge_csv(text: &str, inscriptions: &mut BTreeMap<String, Inscription>) {
             continue;
         }
         let f = split_csv_line(line);
+        // More fields than columns almost always means a comma in a text that is
+        // not in "double quotes": the fields after it have moved one column right.
+        if f.len() > header.len() {
+            eprintln!(
+                "warning: line {}: {} fields but only {} columns; put text containing commas in \"double quotes\"",
+                n + 1, f.len(), header.len()
+            );
+        }
         // `get("place")` finds the column called "place" in the header and returns
         // that field of this row: None if there is no such column, the row is
         // shorter, or the field is empty. The `?` returns None early if
