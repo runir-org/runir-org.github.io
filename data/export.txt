@@ -354,3 +354,180 @@ Arni
 
 By NOR1999;26
 Árni
+
+
+U 209 $
+þurtsain × kiarþi| |if×tiʀ irinmunt × sun sin auk| |kaubti þinsa bu × auk × aflaþi × austr i karþum
+Þorstæinn gærði æftiʀ Ærinmund, sun sinn, ok køypti þennsa by ok aflaði austr i Garðum.
+Þorsteinn gerði eptir Erinmund, son sinn, ok keypti þenna bý ok aflaði austr í Gǫrðum.
+
+U 209 $
+Þorsteinn made (the stone) in memory of Erinmundr, his son, and bought this estate and earned (wealth) in the east in Garðar (Russia).
+
+
+U 636
+alui · lit · risa · stn · þtin · at · arfast · sun sin · hn · fur · ausʀ · i karþa
+Alvi let ræisa stæin þenna at Arnfast, sun sinn. Hann for austr i Garða.
+Ǫlvé lét reisa stein þenna at Arnfast, son sinn. Hann fór austr í Garða.
+
+U 636
+Ǫlvé had this stone raised in memory of Arnfastr, his son. He travelled to the east to Garðar (Russia).
+
+
+Sö 148
+þiuþulfʀ : bui : þaiʀ : raisþu : stain þansi : at : farulf : faþur : sin : han uas antaþ austr i kaþ(u)(m)
+Þiuðulfʀ, Boi, þæiʀ ræisþu stæin þannsi at Farulf, faður sinn. Hann vas ændaðr austr i Garðum.
+Þjóðulfr, Búi, þeir reistu stein þenna at Farulf, fǫður sinn. Hann var endaðr austr í Gǫrðum.
+
+Sö 148
+Þjóðulfr (and) Búi, they raised this stone in memory of Farulfr, their father. He met his end in the east in Garðar (Russia).
+
+
+Sö 338
+§A · ketil : auk + biorn + þaiʀ + raistu + stain + þin[a] + at + þourstain : faþur + sin + anuntr + at + bruþur + sin + auk : hu[skar]laʀ + hifiʀ + iafna + ketilau at + buanta sin · ¶ bruþr uaʀu þaʀ bistra mana : a : lanti auk : i liþi : uti : h(i)(l)(t)u sini huska(r)la : ui- +
+§B han + fial + i + urustu + austr + i + garþum + lis + furugi + lanmana + bestr
+§A Kætill ok Biorn þæiʀ ræistu stæin þenna at Þorstæin, faður sinn, Anundr at broður sinn ok huskarlaʀ æftiʀ(?) iafna, Kætiløy at boanda sinn. Brøðr vaʀu þæiʀ bæztra manna, a landi ok i liði uti, heldu sina huskarla ve[l].
+§B Hann fioll i orrustu austr i Garðum, liðs forungi, landmanna bæztr.
+§A Ketill ok Bjǫrn þeir reistu stein þenna at Þorstein, fǫður sinn, Ǫnundr at bróður sinn ok húskarlar eptir(?) jafna, Ketiley at bónda sinn. Brœðr váru þeir beztra manna, á landi ok í liði úti, heldu sína húskarla ve[l].
+§B Hann fell í orrostu austr í Gǫrðum, liðs forungi, landmanna beztr.
+
+Sö 338
+§A Ketill and Bjǫrn, they raised this stone in memory of Þorsteinn, their father; Ǫnundr in memory of his brother and the housecarls in memory of the just(?) (and) Ketiley in memory of her husbandman. These brothers were the best of men in the land and abroad in the retinue, held their housecarls well. §B He fell in battle in the east in Garðar (Russia), commander of the retinue, the best of landholders.
+
+
+Sö 130 $
+§A fiuriʀ : kirþu : at : faþur : kuþan : tyrþ : trikela : at : tumara : miltan : urþa uk : mataʀ kuþan : þat · (u)-(h)---(u)--(u)(k)(þ)
+§B h^a l^f kirþu <o>
+§A Fiuriʀ gærðu at faður goðan dyrð drængila at Domara/domara, mildan orða ok mataʀ goðan, þat …
+§B Hann(?) fiall(?) [i(?)] Garðum(?) …
+§A Fjórir gerðu at fǫður góðan dýrð drengila at Dómara/dómara, mildan orða ok matar góðan, þat …
+§B Hann(?) fell(?) [í(?)] Gǫrðum(?) …
+
+Sö 130 $
+§A Four (sons) made the magnificence in memory of (their) good father, valiantly in memory of Dómari/the judge, gentle in speech and free with food … §B He(?) fell(?) in(?) Garðar(?) (Russia) …
+
+
+Öl 28 $
+§P harþruþr + raisti + stain + þinsa + aiftiʀ + sun + sin + s(m)iþ + trak + kuþan + halfburin + bruþiʀ ans + sitr + kar¶þum ¶ brantr + rit - × iak þu raþa + khn
+§Q harþruþr + raisti + stain + þinsa + aiftiʀ + sun + sin + s(m)iþ + trak + kuþan + halfburin + bruþiʀ ans + sitr + kar¶þum ¶ brantr + rit - × iak þu raþa + khn
+§P Hærþruðr ræisti stæin þennsa æftiʀ sun sinn Smið, dræng goðan. Halfborinn, broðiʀ hans, sitr Garðum. Brandr rett [i] hiogg, þy raða kann.
+§Q Hærþruðr ræisti stæin þennsa æftiʀ sun sinn Smið, dræng goðan. Halfborinn broðiʀ hans, sitr Garðum Brandr. Rett [i] hiogg, þy raða kann.
+§P Herþrúðr reisti stein þenna eptir son sinn Smið, dreng góðan. Halfborinn, bróðir hans, sitr Gǫrðum. Brandr rétt [í] hjó, því ráða kann.
+§Q Herþrúðr reisti stein þenna eptir son sinn Smið, dreng góðan. Halfborinn bróðir hans, sitr Gǫrðum Brandr. Rétt [í] hjó, því ráða kann.
+
+Öl 28 $
+§P Herþrúðr raised this stone in memory of her son Smiðr, a good valiant man. Halfborinn, his brother, sits in Garðar (Russia). Brandr cut rightly, therefore (one) can interpret (the runes). §Q Herþrúðr raised this stone in memory of her son Smiðr, a good valiant man. His halfbrother Brandr sits in Garðir. Cut rightly into, therefore (one) can interpret (the runes).
+
+
+N 62 $
+× ikli × reisti stein þana eftir × þoral(t) sun sin is uarþ tauþr × i uitahol(m)(i) miþli ustaulms auk karþa ×
+Engli reisti stein þenna eptir Þórald, son sinn, er varð dauðr í Vitaholmi, miðli Ustaholms ok Garða.
+Engli reisti stein þenna eptir Þórald, son sinn, er varð dauðr í Vitaholmi, miðli Ustaholms ok Garða.
+
+N 62 $
+Engli raised this stone in memory of Þóraldr, his son, who died in Vitaholmr - between Ustaholmr and Garðar (Russia).
+
+
+Vs 1
++ kuþlefʀ + seti : stff : auk : sena : þasi : uftiʀ slakua : sun : sia : etaþr : austr · i · karusm ·
+Guðlæifʀ satti staf ok stæina þasi æftiʀ Slagva, sun sinn, ændaðr austr i Garðum(?)/Chorezm(?).
+Guðleifr setti staf ok steina þessa eptir Slagva, son sinn, endaðr austr í Gǫrðum(?)/Chorezm(?).
+
+Vs 1
+Guðleifr placed the staff and these stones in memory of Slagvi, his son, (who) met his end in the east in Garðar(?)/Chorezm(?).
+
+
+Sö 171
+(i)nk(i)f(a)[s]tr · l[i](t) (h)(a)ku… st(a)…n · eftiʀ · sihuiþ · faþ-r · si[n · han · fial · i h]ul(m)[karþi · skaiþaʀ · uisi mi]þ · ski…ra
+Ingifastr let haggv[a] stæ[i]n æftiʀ Sigvið, fað[u]r sinn. Hann fioll i Holmgarði, skæiðaʀ visi með ski[pa]ra.
+Ingifastr lét hǫggv[a] ste[i]n eptir Sigvið, fǫð[u]r sinn. Hann fell í Holmgarði, skeiðar vísi með ski[pa]ra.
+
+Sö 171
+Ingifastr had the stone cut in memory of Sigviðr, his father. He fell in Holmgarðr, the ship's leader with the seamen.
+
+
+U 687
+runa ' lit kiara ' mirki at ' sbialbuþa ' uk ' at ' suain ' uk ' at · antuit ' uk at ' raknaʀ ' suni ' sin ' uk ' ekla ' uk ' siri(þ) ' at ' sbialbuþa ' bonta sin an uaʀ ' tauþr ' i hulmkarþi ' i olafs · kriki ' ubiʀ · risti ' ru
+Runa let gæra mærki at Spiallbuða ok at Svæin ok at Andvett ok at Ragnar, syni sina ok Hælga/Ægla/Ængla, ok Sigrið at Spiallbuða, bonda sinn. Hann vaʀ dauðr i Holmgarði i Olafs kirkiu. Øpiʀ risti runaʀ.
+Rúna lét gera merki at Spjallboða ok at Svein ok at Andvétt ok at Ragnar, sonu sína ok Helga/Egla/Engla, ok Sigríðr at Spjallboða, bónda sinn. Hann var dauðr í Holmgarði í Ólafs kirkju. Œpir risti rúnar.
+
+U 687
+Rúna had the landmark made in memory of Spjallboði and in memory of Sveinn and in memory of Andvéttr and in memory of Ragnarr, sons of her and Helgi/Egli/Engli; and Sigríðr in memory of Spjallboði, her husbandman. He died in Holmgarðr in Ólafr's church. Œpir carved the runes.
+
+
+U 1003 $
+[× runfast lit rita stin þino · a]btiʀ r[uia faþur sin uk hilþintis at buanta sin hon uarþ tau]þr i hu[l(m)karþi (k)uþ hialbi ant · suni kuþilfa]
+Runfastr let retta stæin þenna æftiʀ Runa(?), faður sinn, ok Heðindis at boanda sinn. Hann varð dauðr i Holmgarði. Guð hialpi and sunaʀ/syni Guðælfaʀ.
+Rúnfastr lét rétta stein þenna eptir Rúna(?), fǫður sinn, ok Heðindís at bónda sinn. Hann varð dauðr í Holmgarði. Guð hjalpi ǫnd sonar/syni Guðelfar.
+
+U 1003 $
+Rúnfastr had this stone erected in memory of Rúni(?), his father, and Heðindís in memory of her husbandman. He died in Holmgarðr. May God help the spirit of Guðelfr's son.
+
+
+G 220 $
+… …tkaiʀ : aʀ : to i : hulmka-… …iþ(i) : -…
+… [U]ddgæiʀ/[Bo]tgæiʀ. Eʀ do i Holmga[rði] … …
+… [O]ddgeir/[Bó]tgeir. Er dó í Holmga[rði] … …
+
+G 220 $
+… Oddgeirr/Bótgeirr. He died in Holmgarðir …
+
+
+G 280
+biarfaa : statu : sis[o] stain ¶ hakbiarn : bruþr ¶ ruþuisl : austain : imuar ¶ is af[a] : st[ai]n[a] : stata : aft : raf[a] ¶ su[þ] furi : ru[f]staini : kuamu ¶ uit i aifur : uifil ¶ [ba]uþ [u^m]
+Biartfann staddu þis[o](?) stæin Hægbiorn [ok] brøðr [hans] Roðvisl, Øystæinn, <-muar>, es hafa stæin[a] stadda aft Rafn suðr fyriʀ Ru[f]stæini. Kvamu vitt i Æifur. Vifill bauð …
+Bjartfánn staddu þenna(?) stein Hegbjǫrn [ok] brœðr [hans] Hróðvísl, Eysteinn, <-muar>, er hafa stein[a] stadda ept Hrafn suðr fyrir Ro[f]steini. Kvámu vítt í Eifor. Vífill bauð …
+
+G 280
+Hegbjǫrn raised this stone glaring (and his) brothers Hróðvísl, Eysteinn, <-muar>, who have had stones raised in memory of Hrafn south of Rofstein. They came far and wide in Eifor. Vífill bade …
+
+
+UA Fv1914;47 $
+krani : kerþi : (h)alf : þisi : iftir : kal : fi:laka : si(n)
+Grani gærði hvalf þessi æftiʀ Karl/Kal, felaga sinn.
+Grani gerði hvalf þessa eptir Karl/Kál, félaga sinn.
+
+UA Fv1914;47 $
+Grani made this vault in memory of Karl/Káll, his partner.
+
+
+UA Fridell2004;15
+§A si{X}riþ
+§B f f
+§A Sigrið
+§B … …
+§A Sigríðr
+§B … …
+
+UA Fridell2004;15
+§A Sigríðr §B …
+
+
+RU NLT2004;5
+… …(t) ufir uf uaʀiþʀ hali ual-(ʀ) ri-s fron(m)ona -rot fibulsini bluka
+… [hel]t yfiʀ, of vaʀiðr halli vall[a]ʀ ri[f]s, fran-manna [g]rænd fimbul-sinni ploga.
+… [hel]t yfir, of variðr halli vall[a]r rí[f]s, frán-manna [g]rend fimbul-sinni plóga.
+
+RU NLT2004;5
+… (and) steered - surrounded by the slope - down to the fertile pastureground - across the valiant men's neigbourhood a great following of plows.
+
+
+RU Melnikova2001;196
+§A þamuþ runaʀ is ¶ (o)(m)(u)þalþm(k)fa
+§B unþʀuþi(o)þa(t) ¶ haþaʀnaki(f)a(k)
+§A … runaʀ(?) … …
+§B … …
+§A … rúnar(?) … …
+§B … …
+
+RU Melnikova2001;196
+§A … runes(?) … §B …
+
+
+RU Melnikova2001;251
+…khniastbmlʀ
+<[fuþor]khniastbmlʀ>
+<[fuþor]khniastbmlʀ>
+
+RU Melnikova2001;251
+<fuþorkhniastbmlʀ>

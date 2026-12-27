@@ -7,6 +7,8 @@ const CHAPTERS = [
     narrow: { dx: -9, dy: 5, anchor: "end" } },
   { name: "Eistland, Virland", at: [25.8, 58.9], dx: 10, dy: 5, anchor: "start" },
   { name: "Grikkland",  at: [28.97, 41.01], href: "greece/", chapter: "greece", dx: 0, dy: 22, anchor: "middle" },
+  // Garðar was the whole land of the Rus'; the marker stands roughly between Novgorod and Kyiv.
+  { name: "Garðar",     at: [31.0, 55.0],  href: "garthar/", chapter: "garthar", dx: 10, dy: 5, anchor: "start" },
   { name: "Serkland",   at: [52, 35.5],   dx: 0,   dy: 22, anchor: "middle" },  // south of the Caspian, on land
 ];
 // Where the inscriptions of the written chapters were found. inscriptions.json is
@@ -16,12 +18,15 @@ let FINDS = [];
 
 const svg = d3.select("#overview");
 
-// Group the find spots of live chapters by place, e.g. the two Sigtuna stones.
+// Group the find spots of live chapters by place and chapter, e.g. the two Sigtuna stones.
+// A province with stones for two chapters (Uppland: Greece and Garðar) gets one dot per chapter,
+// so that each dot links to the chapter its stones belong to.
 function findSpots() {
   const live = CHAPTERS.filter(c => c.chapter).map(c => c.chapter);
   const finds = FINDS.filter(f => f.lat != null && f.lon != null && f.chapters.some(c => live.includes(c)));
-  return d3.groups(finds, f => f.map_label || f.place).map(([label, list]) => ({
-    label, list, chapter: CHAPTERS.find(c => list[0].chapters.includes(c.chapter)),
+  const chapterOf = f => f.chapters.find(c => live.includes(c));
+  return d3.groups(finds, f => `${f.map_label || f.place}|${chapterOf(f)}`).map(([key, list]) => ({
+    label: key.split("|")[0], list, chapter: CHAPTERS.find(c => c.chapter === chapterOf(list[0])),
     at: [d3.mean(list, f => f.lon), d3.mean(list, f => f.lat)],
   }));
 }
@@ -46,22 +51,13 @@ function draw(land) {
   svg.append("path").attr("class", "graticule").attr("d", path(d3.geoGraticule().step([10, 10])()));
   if (land) svg.append("path").attr("class", "land").attr("d", path(land));
 
-  // Find spots: small dots where inscriptions naming a place were found.
-  // Each links to its chapter. The label goes on the side facing away from the middle
-  // of the map, where it is less likely to run into a chapter's label.
-  // Spots with the most inscriptions are labelled first; a label that would overlap one
-  // already drawn is left out (the dot stays, and its name shows on hover).
-  const placed = [];
-  const overlaps = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-  for (const spot of [...spots].sort((a, b) => b.list.length - a.list.length)) {
+  // Find spots: small dots where inscriptions naming a place were found. Each links to its
+  // chapter. They have no labels: with three chapters the labels crowded the chapter names.
+  // The place and its inscriptions show on hover (and to screen readers) through the title.
+  for (const spot of spots) {
     const [x, y] = projection(spot.at);
     const g = svg.append("a").attr("href", spot.chapter.href).attr("class", "find");
     g.append("circle").attr("cx", x).attr("cy", y).attr("r", 3);
-    const right = x >= width / 2;
-    const label = g.append("text").attr("x", right ? x + 6 : x - 6).attr("y", y - 6)
-      .attr("text-anchor", right ? "start" : "end").text(spot.label);
-    const box = label.node().getBBox();
-    if (placed.some(b => overlaps(box, b))) label.remove(); else placed.push(box);
     g.append("title").text(`${spot.label}: ${spot.list.map(f => `${f.id} (${f.object})`).join(", ")} · names ${spot.chapter.name}`);
   }
 
