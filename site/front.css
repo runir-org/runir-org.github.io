@@ -25,7 +25,7 @@
   .find circle { fill: var(--ink); stroke: var(--card); stroke-width: 1; }
   .find text { font: 12px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
   /* Footer text in the same centred column as the chapter tiles (.wrap: 64rem less 2 × 1.5rem padding). */
-  .site-footer p { max-width: 61rem; margin: 0.3rem auto; }
+  footer.site-footer p { max-width: 61rem; margin: 0.3rem auto; }
   .map-note { color: #cfd8de; font-size: 0.82rem; padding: 0.6rem 1.5rem 0.9rem; margin: 0 auto; max-width: 64rem; }
 
   /* Chapter tiles */
