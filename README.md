@@ -6,7 +6,7 @@ The site is published at [runir.org](https://runir.org).
 ## How it fits together
 
 - `data/export.txt`: inscriptions exported from the Scandinavian Runic-text Database
-- `data/stones.csv`: coordinates, place, carvers and database URI for each stone
+- `data/stones.csv`: coordinates, place, carvers and database URI for each stone, plus an optional photo (path, credit, source link). Photos live in `site/frisia/img/`.
 - `runparse/`: a small Rust program that merges the two into JSON
 - `site/`: the website: front page (`index.html`), the Frisia map (`frisia/`, which reads
   `frisia/frisia.json`) and the About page (`about/`). `runir.css` holds the shared styles.

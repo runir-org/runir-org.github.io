@@ -28,6 +28,10 @@ struct Inscription {
     carvers: Vec<String>,
     original_site: Option<bool>,
     uri: Option<String>,
+    // Optional photo, also from stones.csv (columns 8–10):
+    photo: Option<String>,        // path on the site, e.g. "img/u379-ojan-2009.jpg"
+    photo_credit: Option<String>, // who made it and under what licence
+    photo_source: Option<String>, // link to where the photo comes from
 }
 
 /// Convert the older export conventions to the ones Runor uses:
@@ -100,8 +104,10 @@ fn merge_csv(text: &str, inscriptions: &mut BTreeMap<String, Inscription>) {
             continue;
         }
         let f = split_csv_line(line);
-        if f.len() != 7 {
-            eprintln!("warning: stones.csv line {}: expected 7 fields, found {}", n + 1, f.len());
+        // 7 fields are required; the 3 photo fields after them are optional,
+        // so a stone without a photo can simply leave them out.
+        if f.len() != 7 && f.len() != 10 {
+            eprintln!("warning: stones.csv line {}: expected 7 or 10 fields, found {}", n + 1, f.len());
             continue;
         }
         let Some(entry) = inscriptions.get_mut(&f[0]) else {
@@ -124,7 +130,17 @@ fn merge_csv(text: &str, inscriptions: &mut BTreeMap<String, Inscription>) {
             _ => None,
         };
         entry.uri = Some(f[6].clone()).filter(|s| !s.is_empty());
+        entry.photo = optional_field(&f, 7);
+        entry.photo_credit = optional_field(&f, 8);
+        entry.photo_source = optional_field(&f, 9);
     }
+}
+
+/// Field number `i` of a CSV row, or None if the row is shorter or the field is empty.
+/// `f.get(i)` is the safe version of `f[i]`: it gives None instead of crashing
+/// when `i` is past the end of the row.
+fn optional_field(f: &[String], i: usize) -> Option<String> {
+    f.get(i).filter(|s| !s.is_empty()).cloned()
 }
 
 /// Put a string in quotes for JSON, escaping the characters that need it.
@@ -173,6 +189,9 @@ fn to_json(list: &[&Inscription]) -> String {
                     i.original_site.map_or("null".into(), |v| v.to_string())
                 ),
                 json_field("uri", &i.uri),
+                json_field("photo", &i.photo),
+                json_field("photo_credit", &i.photo_credit),
+                json_field("photo_source", &i.photo_source),
             ];
             format!("  {{\n{}\n  }}", fields.join(",\n"))
         })
@@ -339,5 +358,34 @@ mod tests {
         assert_eq!(stone.place.as_deref(), Some("Villa Karlsro, Prästgatan, Sigtuna"));
         assert_eq!(stone.carvers, vec!["Torbjörn 2"]);
         assert_eq!(stone.original_site, Some(true));
+        // This row has no photo columns, so the photo fields stay empty.
+        assert_eq!(stone.photo, None);
+    }
+
+    #[test]
+    fn merge_csv_reads_the_optional_photo_columns() {
+        let mut map = BTreeMap::new();
+        map.insert(
+            "U 379".to_string(),
+            Inscription { id: "U 379".to_string(), ..Default::default() },
+        );
+        let csv = "id,lat,lon,place,carvers,original_site,uri,photo,photo_credit,photo_source\n\
+                   U 379,59.6181,17.723,Kyrkogården,Torbjörn 2,no,http://x,\
+                   img/u379.jpg,\"Photo: Ojan, public domain\",https://example.org\n";
+        merge_csv(csv, &mut map);
+
+        let stone = &map["U 379"];
+        assert_eq!(stone.photo.as_deref(), Some("img/u379.jpg"));
+        // The comma inside the quotes belongs to the credit, not a new column.
+        assert_eq!(stone.photo_credit.as_deref(), Some("Photo: Ojan, public domain"));
+        assert_eq!(stone.photo_source.as_deref(), Some("https://example.org"));
+    }
+
+    #[test]
+    fn optional_field_handles_missing_and_empty() {
+        let row = vec!["a".to_string(), "".to_string()];
+        assert_eq!(optional_field(&row, 0), Some("a".to_string()));
+        assert_eq!(optional_field(&row, 1), None); // empty field
+        assert_eq!(optional_field(&row, 5), None); // past the end: no crash
     }
 }
