@@ -31,7 +31,7 @@
     padding: 1.2rem 1.5rem 0.8rem;
     border-bottom: 1px solid #ddd3c2;
   }
-  header .site a { color: inherit; text-decoration: none; }
+  header .site a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   header .site a:hover { color: var(--ink); text-decoration: underline; }
   header .site { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   header h1 { margin: 0.2rem 0 0.3rem; font-size: 1.7rem; font-weight: normal; }
@@ -54,7 +54,8 @@
     main { grid-template-columns: 1fr; }
     #map-wrap { position: relative; height: 50vh; }
   }
-  #map { width: 100%; height: 100%; display: block; cursor: grab; }
+  /* pan-y: a one-finger swipe over the map scrolls the page; the map zooms with two fingers. */
+  #map { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
   #map:active { cursor: grabbing; }
   .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
   .graticule { fill: none; stroke: var(--sea-line); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
@@ -66,13 +67,14 @@
   .stone.active circle { fill: #fff; stroke: var(--accent); stroke-width: 3; }
   .dorestad { fill: #4a3f36; }
   .map-note {
-    position: absolute; left: 0.8rem; bottom: 0.8rem; right: 0.8rem;
-    color: #cfd8de; font-size: 0.8rem; pointer-events: none;
+    position: absolute; left: 0.8rem; bottom: 0.8rem; max-width: 34rem; margin-right: 0.8rem;
+    color: #e6edf1; font-size: 0.8rem; pointer-events: none;
+    background: rgba(29, 43, 54, 0.85); padding: 0.35rem 0.6rem; border-radius: 3px;
   }
   .map-note b { color: #fff; font-weight: normal; }
   .zoom-buttons { position: absolute; top: 0.8rem; right: 0.8rem; display: flex; flex-direction: column; gap: 4px; }
   .zoom-buttons button {
-    width: 34px; height: 34px; font-size: 1.1rem; border: 0; border-radius: 4px;
+    width: 44px; height: 44px; font-size: 1.1rem; border: 0; border-radius: 4px;
     background: var(--card); color: var(--ink); cursor: pointer;
   }
 
@@ -95,14 +97,16 @@
   .layer { margin: 0.45rem 0; }
   .layer .label { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .layer .text { font-size: 0.98rem; }
-  .layer.translit .text { font-family: "Courier New", monospace; font-size: 0.88rem; word-break: break-word; }
-  .layer.english .text { font-style: italic; }
-  .tabs { display: flex; gap: 4px; margin-top: 0.6rem; flex-wrap: wrap; }
+  .layer.translit .text { font-family: "Courier New", monospace; font-size: 0.85rem; overflow-wrap: break-word; }
+  .layer.translit .tok { white-space: nowrap; }   /* lines break between words, never inside one */
+  .layer.english .text { font-style: italic; font-size: 1.05rem; }
+  .tabs { display: inline-flex; gap: 4px; margin-left: 0.4rem; vertical-align: middle; flex-wrap: wrap; }
   .tabs button {
     font: inherit; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 3px;
     border: 1px solid #d9cfbd; background: transparent; color: var(--ink); cursor: pointer;
   }
-  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tabs button { font-size: 0.72rem; padding: 0.1rem 0.45rem; letter-spacing: normal; text-transform: none; }
+  .tabs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); border-color: #cfb5a9; }
   .facts { font-size: 0.85rem; color: var(--muted); margin-top: 0.7rem; }
   .facts span { display: inline-block; margin-right: 0.8rem; }
   .cite { font-size: 0.75rem; color: var(--muted); margin-top: 0.6rem; border-top: 1px dashed #e2d8c6; padding-top: 0.5rem; }
@@ -120,21 +124,28 @@
 
   .reading { max-width: 46rem; margin: 0 auto; padding: 0.5rem 1.5rem 2rem; }
   .reading h2 { font-weight: normal; font-size: 1.4rem; }
-  .reading .context p, .reading .evidence p { font-size: 1rem; }
+  .reading .context section p, .reading .evidence p, .reading .inscriptions .note { font-size: 1rem; }
+  .reading .legend { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
+  .onpage { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .onpage a { color: var(--link); }
+  [id] { scroll-margin-top: 1rem; }
+  .hint { font-size: 0.85rem; color: var(--muted); margin: -0.3rem 0 0.8rem; }
+  button:focus-visible, a:focus-visible, .card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
   /* Background section: each block is labelled by the kind of evidence it rests on. */
   .context { margin-top: 1.8rem; }
   .context h2 { margin-bottom: 0.3rem; }
   .context .intro { font-size: 0.93rem; color: var(--muted); margin: 0 0 0.8rem; }
   .context section { margin: 0 0 1rem; padding-left: 0.8rem; border-left: 3px solid #d9cfbd; }
-  .context section.inferred { border-left-color: var(--accent); }
+  /* Interpretation is shaded, so it stands apart from the evidence blocks. */
+  .context section.inferred { border-left-color: var(--accent); background: rgba(166, 64, 43, 0.06); padding: 0.6rem 0.9rem; }
   .context h3 { margin: 0 0 0.25rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: normal; color: var(--muted); }
   .context p { margin: 0.35rem 0; font-size: 0.93rem; }
   .context .refs { font-size: 0.78rem; color: var(--muted); }
   .context .refs li { margin: 0.25rem 0; }
   .context .refs a { color: var(--link); }
 
-  .inscriptions article { margin: 0 0 1.1rem; padding-left: 0.8rem; border-left: 3px solid #d9cfbd; }
+  .inscriptions article { margin: 0 0 1.1rem; padding-top: 0.9rem; border-top: 1px solid #ddd3c2; }
   .inscriptions h3 { margin: 0 0 0.2rem; font-size: 1rem; font-weight: normal; text-transform: none; letter-spacing: normal; color: var(--ink); }
   .inscriptions h3 .id { color: var(--accent); margin-right: 0.35rem; }
   .inscriptions .meta { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.35rem; }
@@ -151,8 +162,12 @@
 <header>
   <div class="site"><a href="../">Runir</a> · <a href="../#chapters">Chapters</a> · Frisia</div>
   <h1>Stones that point to Frisia</h1>
-  <p>Two runestones in Sigtuna were raised by a guild of “Frisians”. They are the first thread
+  <p>Two runestones in Sigtuna name a guild of “Frisians”. They are the first thread
      from Sweden to the Low Countries on this site.</p>
+  <nav class="onpage" aria-label="On this page">On this page:
+    <a href="#stones">The stones</a> · <a href="#myth">Myth or evidence?</a> ·
+    <a href="#other-inscriptions">Other inscriptions</a> · <a href="#baltic">Frisia and the Baltic</a> ·
+    <a href="#northmen">Frisia’s own sources</a></nav>
 </header>
 
 <main>
@@ -166,15 +181,18 @@
       Stone positions are the earliest recorded locations.</div>
   </div>
 
-  <aside>
+  <aside id="stones">
     <h2>The stones</h2>
+    <p class="hint">Click a card to find the stone on the map. Zoom with + and −, Ctrl + scroll, or two fingers.</p>
     <div id="cards"></div>
 
   </aside>
 </main>
 
 <div class="reading">
-    <div class="evidence">
+    <p class="legend">The sections below label each block by the kind of evidence it rests on: the stones,
+      written sources or archaeology. Shaded blocks are interpretation.</p>
+    <div class="evidence" id="myth">
       <h3>Myth or evidence?</h3>
       <p><strong>Were they really Frisians?</strong> <em>Frísa gildar</em> means “the Frisians’ guild”, but the
         names on the stones are Scandinavian. Some scholars think that by the late Viking Age
@@ -183,7 +201,7 @@
         <em>Þorkell</em> is a reconstruction, which is why it appears as <em>Þor[kel]</em>.</p>
     </div>
 
-    <div class="context inscriptions">
+    <div class="context inscriptions" id="other-inscriptions">
       <h2>Other runic inscriptions that name Frisians</h2>
       <p class="intro">Besides the two Sigtuna stones, a search of the runic database finds three more
         inscriptions that name Frisians, all on other objects: from northern Norway, Viking-Age Dublin
@@ -194,7 +212,7 @@
         <p class="meta">Silver neck ring · 1000–1100 · Tromsø Museum</p>
         <p class="runes">furu- trikia frislats a · uit auk uiks fotum uir skiftum</p>
         <p class="tr">“We travelled to meet the valiant men of Frisia (and) we divided the spoils of the fight.”</p>
-        <p>The opposite of the Sigtuna guild: Frisians met in a fight, not a trade. The ring was long read as a record
+        <p class="note">The opposite of the Sigtuna guild: Frisians met in a fight, not a trade. The ring was long read as a record
           of a raid on Frisia, but Judith Jesch and Kees Samplonius have suggested it may reflect more peaceful contact.</p>
         <p class="cite">Runic inscription N 540 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a href="http://kulturarvsdata.se/uu/srdb/8a1a72c3-08c4-4fa9-a4b8-ee3096789796">http://kulturarvsdata.se/uu/srdb/8a1a72c3-08c4-4fa9-a4b8-ee3096789796</a></p>
       </article>
@@ -204,7 +222,7 @@
         <p class="meta">Wooden plane · 725–1100 · National Museum of Ireland</p>
         <p class="runes">so[þ]r miþ [f]ris… · …u(m)-oþ · sis : is-m--…</p>
         <p class="tr">“A truthful man among the Frisians. …”</p>
-        <p>A carpenter’s tool from Viking-Age Dublin. The database marks all three words of the reading
+        <p class="note">A carpenter’s tool from Viking-Age Dublin. The database marks all three words of the reading
           <em>Saðr(?) með(?) frís[um](?)</em> as uncertain, so it may not name the Frisians at all; the rest is unread.</p>
         <p class="cite">Runic inscription IR 6 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a href="http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e">http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e</a></p>
       </article>
@@ -214,7 +232,7 @@
         <p class="meta">Granite baptismal font · 1250–1275 · still in the church</p>
         <p class="runes">BONDO FRISO ME FECIT · ESGERVS RØTH ME FECIT FIERI · fuþorkhniastblmʀ …</p>
         <p class="tr">“Bondo (the) Frisian made me, Esgervs Red had me made.”</p>
-        <p>Medieval, long after the Viking Age, and in Latin, carved in Latin capitals: the stonemason Bondo,
+        <p class="note">Medieval, long after the Viking Age, and in Latin, carved in Latin capitals: the stonemason Bondo,
           probably called “the Frisian” for where he came from, and the donor Esger Rød. Bondo signed two more fonts
           in southern Zealand, at Kastrup and Lundby. Below the Latin come the runic alphabet and three extra signs,
           used together as a calendar for working out the date of Easter.</p>
@@ -232,7 +250,7 @@
       </ul>
     </div>
 
-    <div class="context">
+    <div class="context" id="baltic">
       <h2>Frisia and the Baltic</h2>
       <p class="intro">Why would a guild in Sigtuna call itself Frisian? The evidence comes in different kinds, kept apart below.</p>
 
@@ -291,7 +309,7 @@
       </ul>
     </div>
 
-    <div class="context">
+    <div class="context" id="northmen">
       <h2>What Frisia’s sources say about the Northmen</h2>
       <p class="intro">The stones speak from Scandinavia. Here is the other side: what was written in and about
         Frisia. No Frisian wrote about the Vikings at the time, so the contemporary voices are Frankish,
@@ -487,7 +505,7 @@ function drawOverlay(stones) {
   gOverlay.append("text").attr("class", "place-label").attr("x", fx - 18).attr("y", fy - 10).text("Frisia");
 
   const [sx, sy] = projection([lon, lat]);
-  gOverlay.append("text").attr("class", "place-label").attr("x", sx - 22).attr("y", sy + 24).text("Sigtuna");
+  gOverlay.append("text").attr("class", "place-label").attr("x", sx - 22).attr("y", sy + 24).text("Sigtuna (2 stones)");
 
   const marks = gOverlay.selectAll(".stone")
     .data(stones, d => d.id)
@@ -513,6 +531,17 @@ function rescaleMarks(k) {
 function setupZoom() {
   zoom = d3.zoom()
     .scaleExtent([1, 4000])
+    // Let the page scroll normally over the map: the mouse wheel zooms only with Ctrl (or a
+    // trackpad pinch, which browsers report as Ctrl + wheel), and touch zooms only with two fingers.
+    .filter(event => {
+      if (event.type === "wheel") return event.ctrlKey || event.metaKey;
+      if (event.type.startsWith("touch")) return event.touches.length > 1;
+      return !event.button;
+    })
+    // d3 speeds up Ctrl + wheel tenfold for pinches; keep that for small pinch steps only,
+    // so that Ctrl + mouse wheel does not jump.
+    .wheelDelta(event => -event.deltaY * (event.deltaMode === 1 ? 0.05 : event.deltaMode ? 1 : 0.002)
+                         * (Math.abs(event.deltaY) < 20 ? 10 : 1))
     .on("zoom", (event) => {
       root.attr("transform", event.transform);
       rescaleMarks(event.transform.k);
@@ -546,21 +575,22 @@ function renderCards(stones) {
   const html = stones.map(s => `
     <article class="card${s.id === activeId ? " active" : ""}" data-id="${escapeHtml(s.id)}" tabindex="0">
       <h3><span class="id">${escapeHtml(s.id)}</span>${escapeHtml(s.place)}</h3>
-      <div class="layer translit">
-        <span class="label">On the stone (transliterated)</span>
-        <span class="text">${escapeHtml(s.transliteration)}</span>
-      </div>
-      <div class="layer">
-        <span class="label">${LAYERS[layerChoice]}</span>
-        <span class="text">${escapeHtml(s[layerChoice])}</span>
-      </div>
       <div class="layer english">
         <span class="label">English</span>
         <span class="text">${escapeHtml(s.english)}</span>
       </div>
-      <div class="tabs" role="group" aria-label="Normalised form">
-        ${Object.entries(LAYERS).map(([key, name]) =>
-          `<button type="button" data-layer="${key}" aria-pressed="${key === layerChoice}">${name}</button>`).join("")}
+      <div class="layer translit">
+        <span class="label">On the stone (transliterated)</span>
+        <span class="text">${s.transliteration.split(" ").map(t => `<span class="tok">${escapeHtml(t)}</span>`).join(" ")}</span>
+      </div>
+      <div class="layer">
+        <span class="label">Normalised as
+          <span class="tabs" role="group" aria-label="Normalised form">
+            ${Object.entries(LAYERS).map(([key, name]) =>
+              `<button type="button" data-layer="${key}" aria-pressed="${key === layerChoice}">${name}</button>`).join("")}
+          </span>
+        </span>
+        <span class="text">${escapeHtml(s[layerChoice])}</span>
       </div>
       <div class="facts">
         <span>Carver: ${escapeHtml(s.carvers.join(" / ") || "unknown")}</span>
