@@ -193,7 +193,7 @@ function cardHtml(s) {
     <article class="card compact${s.id === activeId ? " active" : ""}" data-id="${escapeHtml(s.id)}" tabindex="0">
       <h3><span class="id">${escapeHtml(s.id)}</span>${escapeHtml(s.place)}</h3>
       ${meta ? `<p class="meta">${escapeHtml(meta[0].toUpperCase() + meta.slice(1))}</p>` : ""}
-      ${s.lost ? `<p class="lost">Lost: the text is known from older drawings and records.</p>` : ""}
+      ${s.lost ? `<p class="lost">Lost: the text is known from older records.</p>` : ""}
       <div class="layer english">
         <span class="text">${escapeHtml(s.english)}</span>
       </div>
