@@ -14,6 +14,13 @@
   .map-section { background: var(--sea); }
   /* On narrow screens 75vw keeps the map from being mostly empty sea. */
   #overview { display: block; width: 100%; height: min(62vh, 560px, 75vw); min-height: 260px; }
+  /* On wide screens: keep the map to the width of the page and let it grow a little taller,
+     so it shows Europe larger instead of more empty ocean. The edges fade into the sea colour. */
+  @media (min-width: 1200px) {
+    #overview { max-width: 72rem; margin: 0 auto; height: min(68vh, 640px);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+              mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+  }
   .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; }
   .graticule { fill: none; stroke: var(--sea-line); stroke-width: 0.6; }
   .place .dot { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
