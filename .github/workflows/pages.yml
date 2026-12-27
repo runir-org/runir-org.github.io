@@ -34,6 +34,7 @@ jobs:
           $P data/export.txt data/inscriptions.csv --chapter greece > site/greece/greece.json
           $P data/export.txt data/inscriptions.csv --chapter garthar > site/garthar/garthar.json
           $P data/export.txt data/inscriptions.csv --chapter england > site/england/england.json
+          $P data/export.txt data/inscriptions.csv --chapter serkland > site/serkland/serkland.json
           $P data/export.txt data/inscriptions.csv --all > site/inscriptions.json
 
       - uses: actions/configure-pages@v5

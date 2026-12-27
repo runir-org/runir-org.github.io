@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: only this site's own files, plus D3 and map data from jsDelivr, and GoatCounter may load.
+     See README "Security" before adding anything from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at; connect-src 'self' https://cdn.jsdelivr.net https://runir.goatcounter.com; img-src 'self' https://runir.goatcounter.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../textsize.js"></script>
+<link rel="icon" href="../favicon.png">
+<title>Runir · Ingvar and Serkland</title>
+<meta name="description" content="Viking-Age runestones that name Serkland or Ingvarr’s expedition to the east, around 1040: who went, who died, and where Serkland may have been.">
+<link rel="canonical" href="https://runir.org/serkland/">
+<link rel="stylesheet" href="../header.css">
+<link rel="stylesheet" href="serkland.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../"><img src="../owl.jpg" alt="">Runir</a>
+  <nav>
+    <a href="../#chapters">Chapters</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<div class="chapter-head">
+  <div class="site"><a href="../">Runir</a> · <a href="../#chapters">Chapters</a> · Serkland</div>
+  <p class="kicker"><i>Serkland</i> · the Caspian and beyond</p>
+  <h1>Ingvar and Serkland</h1>
+  <p>About twenty-five runestones in Sweden were raised in memory of men who went east with Ingvarr.
+     Six name Serkland, one of them uncertainly, and four of those also name Ingvarr. These are the stones; the
+     chapter text, on who Ingvarr was and where Serkland lay, is still being written.</p>
+  <p class="status-note">Draft: the inscriptions are in place; the chapter text is being written.</p>
+</div>
+
+<main class="chapter">
+  <div class="main-col">
+    <section id="serkland" class="group">
+      <h2>Named Serkland <span class="count" data-count="serkland"></span></h2>
+      <p class="hint"><span class="mouse">Select a card to show its stone on the map. Click the map to enlarge it.</span><span class="touch">Tap a card to see its stone on the large map.</span>
+        The texts follow the database’s notation: §A and §B mark the sides of a stone, [brackets] text restored or
+        known from older records, (?) an uncertain reading, and … runes that cannot be read.</p>
+      <p class="hint">Stones that name Serkland. On U 439, which is lost, the last word can be read as Serkland or as Estonia.
+        A whetstone from Gotland (G 216) also names Serkland; it is in the <a href="../greece/">Greece chapter</a>.</p>
+      <div id="cards-serkland"></div>
+    </section>
+
+    <section id="ingvar" class="group">
+      <h2>With Ingvarr <span class="count" data-count="ingvar"></span></h2>
+      <p class="hint">Stones that say a man travelled, sailed or died “with Ingvarr”, or in his retinue, without naming Serkland.</p>
+      <div id="cards-ingvar"></div>
+    </section>
+
+    <section id="uncertain" class="group">
+      <h2>Uncertain <span class="count" data-count="uncertain"></span></h2>
+      <p class="hint">Fragments and lost stones where Ingvarr’s name, or the link to the expedition, is uncertain.
+        They are the reason the number of “Ingvar stones” differs between books.</p>
+      <div id="cards-uncertain"></div>
+    </section>
+
+  </div>
+
+  <aside class="rail" aria-label="Map and contents">
+    <div id="map-wrap">
+      <svg id="map" role="img" aria-label="Map of the places where Ingvar and Serkland stones were found, with dashed lines to Serkland"></svg>
+      <div class="zoom-buttons">
+        <button type="button" id="map-size" aria-label="Enlarge map" aria-expanded="false">⤢</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      </div>
+      <div class="map-note-large">The dashed lines show a connection named on the inscriptions, not routes
+        they describe. Esc or × closes the map.</div>
+    </div>
+    <div class="map-backdrop"></div>
+    <p class="map-caption">The dashed lines show a <b>connection named on the inscriptions</b>. Only the stones that name
+      Serkland have one; the Ingvar stones say only “east”. Where Serkland lay is uncertain: the marker south of the
+      Caspian only gives the lines an end.
+      <span class="mouse">Zoom with + and − or Ctrl + scroll.</span><span class="touch">Tap the map to enlarge it; zoom with two fingers.</span></p>
+    <nav class="onpage" aria-label="On this page">On this page:
+      <ul>
+        <li><a href="#serkland">Named Serkland</a></li>
+        <li><a href="#ingvar">With Ingvarr</a></li>
+        <li><a href="#uncertain">Uncertain</a></li>
+      </ul>
+    </nav>
+  </aside>
+</main>
+
+<footer>
+  Runic texts, translations, coordinates and identifiers: Samnordisk runtextdatabas (2020 edition),
+  Institutionen för nordiska språk, Uppsala universitet, used under the
+  <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>.
+  Base map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), coastlines only,
+  without modern borders.
+  <a href="../about/">About Runir</a>
+</footer>
+
+<!-- Scripts are pinned to exact versions. "integrity" is a fingerprint of each file:
+     if jsDelivr ever served a different file, the browser would refuse to run it.
+     To upgrade, change the version and take the new fingerprint from
+     https://data.jsdelivr.com/v1/packages/npm/PACKAGE@VERSION?structure=flat ("sha256-" + hash). -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
+<script src="serkland.js"></script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data. -->
+<script data-goatcounter="https://runir.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>
