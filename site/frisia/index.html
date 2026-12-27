@@ -94,6 +94,10 @@
   .card h3 { margin: 0; font-size: 1.1rem; font-weight: normal; }
   .card h3 .id { color: var(--accent); margin-right: 0.4rem; }
   .card .where { color: var(--muted); font-size: 0.9rem; margin: 0.1rem 0 0.6rem; }
+  .photo { margin: 0.5rem 0 0.7rem; }
+  .photo img { display: block; width: 100%; max-height: 320px; object-fit: contain; background: #e9e2d3; border-radius: 3px; }
+  .photo figcaption { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+  .photo figcaption a { color: var(--link); }
   .layer { margin: 0.45rem 0; }
   .layer .label { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .layer .text { font-size: 0.98rem; }
@@ -409,7 +413,10 @@ const FALLBACK_STONES = [
     "place": "Kyrkogården, Sigtuna",
     "carvers": ["Torbjörn skald", "Torbjörn 2"],
     "original_site": false,
-    "uri": "http://kulturarvsdata.se/uu/srdb/12e14f28-e006-40b3-90e4-8f28a21d7376"
+    "uri": "http://kulturarvsdata.se/uu/srdb/12e14f28-e006-40b3-90e4-8f28a21d7376",
+    "photo": "img/u379-ojan-2009.jpg",
+    "photo_credit": "Photo: Ojan, 2009, Wikimedia Commons, public domain",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:U379,_Sigtuna.jpg"
   },
   {
     "id": "U 391",
@@ -422,7 +429,10 @@ const FALLBACK_STONES = [
     "place": "Villa Karlsro, Prästgatan, Sigtuna",
     "carvers": ["Torbjörn 2"],
     "original_site": true,
-    "uri": "http://kulturarvsdata.se/uu/srdb/bac3d8e5-57d6-48fa-b07c-328c70cb068b"
+    "uri": "http://kulturarvsdata.se/uu/srdb/bac3d8e5-57d6-48fa-b07c-328c70cb068b",
+    "photo": "img/u391-brate-1915.jpg",
+    "photo_credit": "Photo: Erik Brate, 1915, Swedish National Heritage Board, public domain",
+    "photo_source": "https://pub.raa.se/visa/dokumentation/a8a7d4c1-40f0-4e48-b71e-845d622c6dd0"
   }
 ];
 
@@ -575,6 +585,12 @@ function renderCards(stones) {
   const html = stones.map(s => `
     <article class="card${s.id === activeId ? " active" : ""}" data-id="${escapeHtml(s.id)}" tabindex="0">
       <h3><span class="id">${escapeHtml(s.id)}</span>${escapeHtml(s.place)}</h3>
+      ${s.photo ? `
+      <figure class="photo">
+        <img src="${escapeHtml(s.photo)}" alt="Runestone ${escapeHtml(s.id)}, ${escapeHtml(s.place)}" loading="lazy">
+        <figcaption>${escapeHtml(s.photo_credit)}${s.photo_source
+          ? ` · <a href="${escapeHtml(s.photo_source)}" target="_blank" rel="noopener">source</a>` : ""}</figcaption>
+      </figure>` : ""}
       <div class="layer english">
         <span class="label">English</span>
         <span class="text">${escapeHtml(s.english)}</span>
