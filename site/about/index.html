@@ -2,20 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Security: only this site's own files, plus D3 and map data from jsDelivr, may load.
+     See README "Security" before adding anything from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; img-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Runir</title>
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="../runir.css">
-<style>
-  article { padding: 2rem 0 0; }
-  article h1 { font-size: 1.9rem; margin: 0.2rem 0 1rem; }
-  article h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
-  article li { margin: 0.35rem 0; }
-  .cite-form {
-    background: var(--card); border: 1px solid #e2d8c6; border-radius: 4px;
-    padding: 0.7rem 1rem; font-size: 0.92rem;
-  }
-</style>
+<link rel="stylesheet" href="about.css">
 </head>
 <body>
 

@@ -1,0 +1,46 @@
+  /* Intro */
+  .intro { padding-top: 2.2rem; padding-bottom: 1.6rem; }
+  .intro h1 { font-size: 2rem; margin: 0.2rem 0 0.8rem; line-height: 1.2; }
+  .intro p { margin: 0 0 0.8rem; }
+  .quote {
+    margin: 1.4rem 0 0; padding: 0.9rem 1.1rem;
+    background: var(--card); border: 1px solid #e2d8c6; border-left: 4px solid var(--accent); border-radius: 4px;
+  }
+  .quote .runes { font-family: "Courier New", monospace; font-size: 0.95rem; }
+  .quote .gloss { font-style: italic; margin-top: 0.3rem; }
+  .quote .src { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+
+  /* Overview map */
+  .map-section { background: var(--sea); }
+  /* On narrow screens 75vw keeps the map from being mostly empty sea. */
+  #overview { display: block; width: 100%; height: min(62vh, 560px, 75vw); min-height: 260px; }
+  .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; }
+  .graticule { fill: none; stroke: var(--sea-line); stroke-width: 0.6; }
+  .place .dot { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+  .place.live .dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+  .place.live { cursor: pointer; }
+  /* Labels get a pale halo so they read on both land and sea. */
+  .place text { font: italic 15px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+  .place .soon { font-style: normal; font-size: 11px; letter-spacing: 0.06em; }
+  .find circle { fill: var(--ink); stroke: var(--card); stroke-width: 1; }
+  .find text { font: 12px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+  .map-note { color: #cfd8de; font-size: 0.82rem; padding: 0.6rem 1.5rem 0.9rem; margin: 0 auto; max-width: 64rem; }
+
+  /* Chapter tiles */
+  .chapters h2 { font-size: 1.4rem; margin: 2rem 0 0.8rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+  .tile {
+    display: block; position: relative;
+    background: var(--card); border: 1px solid #e2d8c6; border-top: 4px solid #d9cfbd; border-radius: 4px;
+    padding: 0.9rem 1rem 1rem; color: var(--ink); text-decoration: none;
+  }
+  .tile h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+  .tile h3 i { color: var(--ink); }
+  .tile h3 span { color: var(--muted); font-size: 0.95rem; }
+  .tile p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+  .tile .status { display: block; margin-bottom: 0.2rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  a.tile { border-top-color: var(--accent); }
+  a.tile .status { color: var(--accent); }
+  a.tile:hover, a.tile:focus { box-shadow: 0 2px 10px rgba(43,38,34,0.12); }
+  a.tile:hover h3 i { text-decoration: underline; }
+  div.tile { opacity: 0.75; }

@@ -2,59 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Security: only this site's own files, plus D3 and map data from jsDelivr, may load.
+     See README "Security" before adding anything from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; img-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Runir · Runes and the places they name</title>
 <meta name="description" content="Viking-Age runic inscriptions that name faraway places (Frisia, Greece, Serkland, England, the eastern Baltic) and what those places remember.">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="runir.css">
-<style>
-  /* Intro */
-  .intro { padding-top: 2.2rem; padding-bottom: 1.6rem; }
-  .intro h1 { font-size: 2rem; margin: 0.2rem 0 0.8rem; line-height: 1.2; }
-  .intro p { margin: 0 0 0.8rem; }
-  .quote {
-    margin: 1.4rem 0 0; padding: 0.9rem 1.1rem;
-    background: var(--card); border: 1px solid #e2d8c6; border-left: 4px solid var(--accent); border-radius: 4px;
-  }
-  .quote .runes { font-family: "Courier New", monospace; font-size: 0.95rem; }
-  .quote .gloss { font-style: italic; margin-top: 0.3rem; }
-  .quote .src { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
-
-  /* Overview map */
-  .map-section { background: var(--sea); }
-  /* On narrow screens 75vw keeps the map from being mostly empty sea. */
-  #overview { display: block; width: 100%; height: min(62vh, 560px, 75vw); min-height: 260px; }
-  .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; }
-  .graticule { fill: none; stroke: var(--sea-line); stroke-width: 0.6; }
-  .place .dot { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
-  .place.live .dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
-  .place.live { cursor: pointer; }
-  /* Labels get a pale halo so they read on both land and sea. */
-  .place text { font: italic 15px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
-  .place .soon { font-style: normal; font-size: 11px; letter-spacing: 0.06em; }
-  .find circle { fill: var(--ink); stroke: var(--card); stroke-width: 1; }
-  .find text { font: 12px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
-  .map-note { color: #cfd8de; font-size: 0.82rem; padding: 0.6rem 1.5rem 0.9rem; margin: 0 auto; max-width: 64rem; }
-
-  /* Chapter tiles */
-  .chapters h2 { font-size: 1.4rem; margin: 2rem 0 0.8rem; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
-  .tile {
-    display: block; position: relative;
-    background: var(--card); border: 1px solid #e2d8c6; border-top: 4px solid #d9cfbd; border-radius: 4px;
-    padding: 0.9rem 1rem 1rem; color: var(--ink); text-decoration: none;
-  }
-  .tile h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
-  .tile h3 i { color: var(--ink); }
-  .tile h3 span { color: var(--muted); font-size: 0.95rem; }
-  .tile p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-  .tile .status { display: block; margin-bottom: 0.2rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  a.tile { border-top-color: var(--accent); }
-  a.tile .status { color: var(--accent); }
-  a.tile:hover, a.tile:focus { box-shadow: 0 2px 10px rgba(43,38,34,0.12); }
-  a.tile:hover h3 i { text-decoration: underline; }
-  div.tile { opacity: 0.75; }
-</style>
+<link rel="stylesheet" href="front.css">
 </head>
 <body>
 
@@ -137,110 +94,6 @@
      https://data.jsdelivr.com/v1/packages/npm/PACKAGE@VERSION?structure=flat ("sha256-" + hash). -->
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
-<script>
-// Places named on the stones. Coordinates are only the rough centre of a
-// region. "dx"/"dy" move the label so labels don't overlap; "anchor" sets
-// which end of the label sits at that point.
-const CHAPTERS = [
-  { name: "Frísir",     at: [5.6, 52.9],   href: "frisia/", chapter: "frisia", dx: 0, dy: -14, anchor: "middle" },
-  { name: "England",    at: [-1.5, 52.6],  dx: 0,   dy: -14, anchor: "middle",
-    narrow: { dx: -9, dy: 5, anchor: "end" } },
-  { name: "Eistland, Virland", at: [25.8, 58.9], dx: 10, dy: 5, anchor: "start" },
-  { name: "Grikkland",  at: [28.97, 41.01], dx: 0,  dy: 22, anchor: "middle" },
-  { name: "Serkland",   at: [52, 35.5],   dx: 0,   dy: 22, anchor: "middle" },  // south of the Caspian, on land
-];
-// Where the inscriptions of the written chapters were found. inscriptions.json is
-// written by the Rust parser from data/inscriptions.csv (runparse --all), so a new
-// row there adds a dot here without changing this page.
-let FINDS = [];
-
-const svg = d3.select("#overview");
-
-// Group the find spots of live chapters by place, e.g. the two Sigtuna stones.
-function findSpots() {
-  const live = CHAPTERS.filter(c => c.chapter).map(c => c.chapter);
-  const finds = FINDS.filter(f => f.lat != null && f.lon != null && f.chapters.some(c => live.includes(c)));
-  return d3.groups(finds, f => f.map_label || f.place).map(([label, list]) => ({
-    label, list, chapter: CHAPTERS.find(c => list[0].chapters.includes(c.chapter)),
-    at: [d3.mean(list, f => f.lon), d3.mean(list, f => f.lat)],
-  }));
-}
-
-function draw(land) {
-  const box = svg.node().getBoundingClientRect();
-  const width = box.width, height = box.height;
-  svg.attr("viewBox", [0, 0, width, height]);
-  svg.selectAll("*").remove();
-
-  // Frame England to the Caspian and the Mediterranean to central Sweden, widened
-  // by itself to take in every find spot (Senja in northern Norway, for example).
-  const spots = findSpots();
-  const frame = { type: "MultiPoint",
-    coordinates: [[-7, 34], [55, 34], [55, 63], [-7, 63], ...spots.map(s => s.at)] };
-  const projection = d3.geoConicConformal()
-    .parallels([40, 60])
-    .rotate([-22, 0])
-    .fitExtent([[16, 36], [width - 16, height - 36]], frame);
-  const path = d3.geoPath(projection);
-
-  svg.append("path").attr("class", "graticule").attr("d", path(d3.geoGraticule().step([10, 10])()));
-  if (land) svg.append("path").attr("class", "land").attr("d", path(land));
-
-  // Find spots: small dots where inscriptions naming a place were found.
-  // Each links to its chapter. The label goes on the side facing away from the middle
-  // of the map, where it is less likely to run into a chapter's label.
-  for (const spot of spots) {
-    const [x, y] = projection(spot.at);
-    const g = svg.append("a").attr("href", spot.chapter.href).attr("class", "find");
-    g.append("circle").attr("cx", x).attr("cy", y).attr("r", 3);
-    const right = x >= width / 2;
-    g.append("text").attr("x", right ? x + 6 : x - 6).attr("y", y - 6)
-      .attr("text-anchor", right ? "start" : "end").text(spot.label);
-    g.append("title").text(`${spot.label}: ${spot.list.map(f => `${f.id} (${f.object})`).join(", ")} · names ${spot.chapter.name}`);
-  }
-
-  // On a narrow map, some labels move and the "planned" note is left out
-  // (the caption under the map says the same).
-  const narrow = width < 600;
-
-  for (const c of CHAPTERS) {
-    const [x, y] = projection(c.at);
-    const pos = (narrow && c.narrow) || c;
-    // A live chapter is a link; planned ones are plain groups.
-    const g = c.href
-      ? svg.append("a").attr("href", c.href).attr("class", "place live")
-      : svg.append("g").attr("class", "place");
-    g.append("circle").attr("class", "dot").attr("cx", x).attr("cy", y).attr("r", c.href ? 7 : 5);
-    const label = g.append("text")
-      .attr("x", x + pos.dx).attr("y", y + pos.dy).attr("text-anchor", pos.anchor).text(c.name);
-    if (!c.href && !narrow) label.append("tspan").attr("class", "soon").text(" · planned");
-
-    // Nudge a label back inside the map if it runs over an edge.
-    const b = label.node().getBBox();
-    const shift = Math.min(0, width - 6 - (b.x + b.width)) + Math.max(0, 6 - b.x);
-    if (shift) label.attr("x", x + pos.dx + shift);
-    g.append("title").text(c.href ? `${c.name}: read the chapter` : `${c.name}: chapter planned`);
-  }
-}
-
-async function start() {
-  try {
-    const res = await fetch("inscriptions.json");
-    if (res.ok) FINDS = await res.json();
-  } catch (e) { console.warn("Could not load inscriptions.json; drawing the map without find spots.", e); }
-  draw(null);  // draw markers at once, coastlines when they arrive
-  let land = null;
-  try {
-    const topo = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json",
-      { integrity: "sha256-6tX2gRnEmpJQkC59owO8sgk0G7uP7+c2mkObSLcEZYo=" });
-    land = topojson.feature(topo, topo.objects.land);
-  } catch (e) {
-    console.warn("Could not load the coastline; drawing the map without it.", e);
-  }
-  draw(land);
-  window.addEventListener("resize", () => draw(land));
-}
-start();
-</script>
+<script src="front.js"></script>
 </body>
 </html>
