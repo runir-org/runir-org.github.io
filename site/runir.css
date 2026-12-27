@@ -1,4 +1,4 @@
-/* Shared styles for Runir's text pages (front page, About).
+/* Shared styles for Runir's text pages (front page, About). The site header is in header.css.
    The Frisia map page keeps its own styles; the colours here match it. */
 :root {
   --sea: #1d2b36;
@@ -24,22 +24,6 @@ body {
 }
 a { color: var(--link); }
 
-/* Site header: owl, name, navigation */
-.site-header {
-  display: flex; align-items: center; gap: 0.8rem;
-  padding: 0.8rem 1.5rem;
-  border-bottom: 1px solid var(--rule);
-}
-.site-header .brand {
-  display: flex; align-items: center; gap: 0.6rem;
-  color: var(--ink); text-decoration: none;
-  font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase;
-}
-.site-header .brand img { width: 40px; height: 40px; border-radius: 50%; display: block; }
-.site-header nav { margin-left: auto; display: flex; gap: 1.2rem; font-size: 0.95rem; }
-.site-header nav a { color: var(--muted); text-decoration: none; }
-.site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
-
 .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
 .prose { max-width: 42rem; }
 
@@ -64,7 +48,5 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
 .textsize:hover, .textsize:focus-visible { color: var(--ink); border-color: var(--muted); }
 .textsize .small { font-size: 0.8em; }
 .textsize .big { font-size: 1.15em; }
-/* At large text sizes on a phone, let the header wrap instead of running off the screen. */
-.site-header, .site-header nav { flex-wrap: wrap; align-items: center; row-gap: 0.4rem; }
 /* Long web addresses in the text may break across lines rather than widen the page. */
 p, li { overflow-wrap: break-word; }
