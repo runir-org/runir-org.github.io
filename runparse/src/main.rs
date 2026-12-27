@@ -19,6 +19,7 @@ use std::{env, fs, process};
 struct Inscription {
     id: String,
     marked: bool, // the "$" after the ID in the export
+    lost: bool,   // the "†" after the ID: the object is lost, known from older records
     transliteration: Option<String>,
     runic_swedish: Option<String>,
     old_west_norse: Option<String>,
@@ -41,6 +42,7 @@ struct Inscription {
     kept_at: Option<String>,   // where the object is now, e.g. "Tromsø Museum"
     map_label: Option<String>, // short place name for the map, e.g. "Senja"
     note: Option<String>,      // a short comment shown on the card
+    group: Option<String>,     // which group of cards it belongs to on the chapter page
 }
 
 /// Convert the older export conventions to the ones Runor uses:
@@ -79,6 +81,31 @@ fn normalize_english(s: &str) -> String {
 }
 
 /// Split the file into blocks of non-empty lines, separated by blank lines.
+/// Read an ID line from the export, e.g. "U 446 †$".
+/// Returns the ID without its marks ("U 446"), whether it had "$",
+/// and whether it had "†" (the object is lost).
+fn parse_header(header: &str) -> (String, bool, bool) {
+    let marked = header.ends_with('$');
+    let lost = header.contains('†');
+    let id = header.trim_end_matches('$').replace('†', "").trim().to_string();
+    (id, marked, lost)
+}
+
+/// Join the text lines of a runic block into its three layers.
+/// A short inscription has one line per layer. A long one is split into
+/// sections (§A, §B, §C) or has two readings (§P, §Q), with one line per
+/// section: first all transliteration lines, then all Runic Swedish lines,
+/// then all Old West Norse lines. So 3 lines are 1 section, 6 lines 2, 9 lines 3.
+/// Returns None if the number of lines doesn't divide into three layers.
+fn join_layers(lines: &[&str]) -> Option<(String, String, String)> {
+    if lines.is_empty() || lines.len() % 3 != 0 {
+        return None;
+    }
+    let n = lines.len() / 3; // sections per layer
+    let layer = |i: usize| lines[i * n..(i + 1) * n].join(" ");
+    Some((layer(0), layer(1), layer(2)))
+}
+
 fn blocks(text: &str) -> Vec<Vec<&str>> {
     let mut result = Vec::new();
     let mut current = Vec::new();
@@ -166,6 +193,7 @@ fn merge_csv(text: &str, inscriptions: &mut BTreeMap<String, Inscription>) {
         entry.kept_at = get("kept_at");
         entry.map_label = get("map_label");
         entry.note = get("note");
+        entry.group = get("group");
     }
 }
 
@@ -221,6 +249,7 @@ fn to_json(list: &[&Inscription]) -> String {
             let fields = [
                 format!("    \"id\": {}", json_string(&i.id)),
                 format!("    \"marked\": {}", i.marked),
+                format!("    \"lost\": {}", i.lost),
                 json_field("transliteration", &i.transliteration),
                 json_field("runic_swedish", &i.runic_swedish),
                 json_field("old_west_norse", &i.old_west_norse),
@@ -249,6 +278,7 @@ fn to_json(list: &[&Inscription]) -> String {
                 json_field("kept_at", &i.kept_at),
                 json_field("map_label", &i.map_label),
                 json_field("note", &i.note),
+                json_field("group", &i.group),
             ];
             format!("  {{\n{}\n  }}", fields.join(",\n"))
         })
@@ -273,26 +303,25 @@ fn main() {
     let mut inscriptions: BTreeMap<String, Inscription> = BTreeMap::new();
 
     for block in blocks(&text) {
-        let header = block[0];
-        let marked = header.ends_with('$');
-        let id = header.trim_end_matches('$').trim().to_string();
+        let (id, marked, lost) = parse_header(block[0]);
 
         let entry = inscriptions.entry(id.clone()).or_insert_with(|| Inscription {
             id: id.clone(),
             ..Default::default()
         });
         entry.marked |= marked;
+        entry.lost |= lost;
 
-        match block.len() {
-            // ID + transliteration + Runic Swedish + Old West Norse
-            4 => {
-                entry.transliteration = Some(normalize(block[1]));
-                entry.runic_swedish = Some(normalize(block[2]));
-                entry.old_west_norse = Some(normalize(block[3]));
-            }
-            // ID + English translation
-            2 => entry.english = Some(normalize_english(block[1])),
-            n => eprintln!("warning: {}: skipped a block with {} lines", id, n),
+        // A block with one line after the ID is the English translation;
+        // three or more lines are the runic text in its three layers.
+        if block.len() == 2 {
+            entry.english = Some(normalize_english(block[1]));
+        } else if let Some((translit, swedish, norse)) = join_layers(&block[1..]) {
+            entry.transliteration = Some(normalize(&translit));
+            entry.runic_swedish = Some(normalize(&swedish));
+            entry.old_west_norse = Some(normalize(&norse));
+        } else {
+            eprintln!("warning: {}: skipped a block with {} lines", id, block.len());
         }
     }
 
@@ -367,6 +396,36 @@ mod tests {
             blocks(text),
             vec![vec!["U 379", "first line"], vec!["U 391 $", "second"]]
         );
+    }
+
+    #[test]
+    fn header_marks_are_read_and_removed() {
+        assert_eq!(parse_header("U 379"), ("U 379".to_string(), false, false));
+        assert_eq!(parse_header("Ög 81 $"), ("Ög 81".to_string(), true, false));
+        assert_eq!(parse_header("U 446 †$"), ("U 446".to_string(), true, true));
+        assert_eq!(parse_header("Sm 46 †"), ("Sm 46".to_string(), false, true));
+    }
+
+    #[test]
+    fn one_line_per_layer() {
+        let (t, s, n) = join_layers(&["translit", "swedish", "norse"]).unwrap();
+        assert_eq!((t.as_str(), s.as_str(), n.as_str()), ("translit", "swedish", "norse"));
+    }
+
+    #[test]
+    fn sections_are_joined_within_each_layer() {
+        // Like Ög 81: §A, §B and §C, each in three layers.
+        let lines = ["§A t1", "§B t2", "§C t3", "§A s1", "§B s2", "§C s3", "§A n1", "§B n2", "§C n3"];
+        let (t, s, n) = join_layers(&lines).unwrap();
+        assert_eq!(t, "§A t1 §B t2 §C t3");
+        assert_eq!(s, "§A s1 §B s2 §C s3");
+        assert_eq!(n, "§A n1 §B n2 §C n3");
+    }
+
+    #[test]
+    fn a_block_that_does_not_divide_into_three_is_rejected() {
+        assert!(join_layers(&["a", "b"]).is_none());
+        assert!(join_layers(&["a", "b", "c", "d"]).is_none());
     }
 
     #[test]
