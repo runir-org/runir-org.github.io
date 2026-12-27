@@ -37,22 +37,43 @@
   header h1 { margin: 0.2rem 0 0.3rem; font-size: 1.7rem; font-weight: normal; }
   header p { margin: 0; color: var(--muted); max-width: 46rem; }
 
-  /* Top: map and stone cards side by side. The map is capped in height and stays in view
-     ("sticky") while the cards beside it scroll past. Below: the reading sections, full width. */
-  main {
+  /* One layout for the whole page: a main column (the stones, then the reading) and a narrow
+     rail on the right with a small map that stays in view. The map can be enlarged.
+     The header and footer use the same left edge as the main column. */
+  header, footer { padding-left: max(1.5rem, calc((100% - 70rem) / 2 + 1.5rem));
+                   padding-right: max(1.5rem, calc((100% - 70rem) / 2 + 1.5rem)); }
+  .chapter {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+    grid-template-columns: minmax(0, 44rem) minmax(16rem, 22rem);
+    justify-content: space-between;
+    gap: 2.5rem;
+    max-width: 70rem; margin: 0 auto; padding: 1.2rem 1.5rem 2rem;
     align-items: start;
-    gap: 0;
   }
+  .rail { position: sticky; top: 1rem; }
   #map-wrap {
-    position: sticky; top: 0;
-    height: min(66vh, 560px);
-    background: var(--sea); overflow: hidden;
+    position: relative; height: 22rem;
+    background: var(--sea); overflow: hidden; border-radius: 4px;
   }
-  @media (max-width: 860px) {
-    main { grid-template-columns: 1fr; }
-    #map-wrap { position: relative; height: 50vh; }
+  .map-caption { font-size: 0.78rem; color: var(--muted); margin: 0.4rem 0 0; }
+  .map-caption b { font-weight: normal; color: var(--ink); }
+
+  /* The enlarged map: the same map, fixed over the page with a dark backdrop. */
+  body.map-open { overflow: hidden; }
+  body.map-open #map-wrap {
+    position: fixed; inset: 3vh 3vw; height: auto; z-index: 100; border-radius: 6px;
+    box-shadow: 0 0 0 100vmax rgba(20, 20, 20, 0.6);
+  }
+
+  @media (pointer: coarse) { .zoom-buttons button { width: 44px; height: 44px; } }
+
+  /* Narrow screens: one column, the map (not sticky) first. */
+  @media (max-width: 900px) {
+    .chapter { grid-template-columns: 1fr; gap: 1.2rem; }
+    .rail { position: static; order: -1; }
+    #map-wrap { height: 45vh; }
+    .onpage ul, .onpage li { display: inline; }
+    .onpage li + li::before { content: " · "; }
   }
   /* pan-y: a one-finger swipe over the map scrolls the page; the map zooms with two fingers. */
   #map { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
@@ -72,14 +93,14 @@
     background: rgba(29, 43, 54, 0.85); padding: 0.35rem 0.6rem; border-radius: 3px;
   }
   .map-note b { color: #fff; font-weight: normal; }
-  .zoom-buttons { position: absolute; top: 0.8rem; right: 0.8rem; display: flex; flex-direction: column; gap: 4px; }
+  .zoom-buttons { position: absolute; top: 0.6rem; right: 0.6rem; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
+  /* 36 px with a mouse; 44 px, a comfortable finger size, on touch screens. */
   .zoom-buttons button {
-    width: 44px; height: 44px; font-size: 1.1rem; border: 0; border-radius: 4px;
+    width: 36px; height: 36px; font-size: 1.1rem; border: 0; border-radius: 4px;
     background: var(--card); color: var(--ink); cursor: pointer;
   }
 
-  aside { padding: 1.2rem 1.4rem 0.5rem; }
-  aside h2 { font-weight: normal; font-size: 1.25rem; margin: 0 0 0.6rem; }
+  #stones h2 { font-weight: normal; font-size: 1.4rem; margin: 0 0 0.4rem; }
 
   .card {
     background: var(--card);
@@ -126,12 +147,21 @@
   .evidence h3 { margin: 0 0 0.3rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: normal; color: var(--accent); }
   .evidence p { margin: 0.35rem 0; }
 
-  .reading { max-width: 46rem; margin: 0 auto; padding: 0.5rem 1.5rem 2rem; }
+  .reading { padding-top: 0.5rem; }
   .reading h2 { font-weight: normal; font-size: 1.4rem; }
   .reading .context section p, .reading .evidence p, .reading .inscriptions .note { font-size: 1rem; }
   .reading .legend { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
-  .onpage { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .onpage { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+  .onpage ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
+  .onpage li { margin: 0.2rem 0; }
   .onpage a { color: var(--link); }
+  /* Database links show a short word; the full address appears on hover and when printed. */
+  a.uri { white-space: nowrap; }
+  @media print {
+    a.uri::after { content: " (" attr(href) ")"; white-space: normal; }
+    .rail { display: none; }
+    .chapter { display: block; }
+  }
   [id] { scroll-margin-top: 1rem; }
   .hint { font-size: 0.85rem; color: var(--muted); margin: -0.3rem 0 0.8rem; }
   button:focus-visible, a:focus-visible, .card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
@@ -168,30 +198,15 @@
   <h1>Stones that point to Frisia</h1>
   <p>Two runestones in Sigtuna name a guild of “Frisians”. They are the first thread
      from Sweden to the Low Countries on this site.</p>
-  <nav class="onpage" aria-label="On this page">On this page:
-    <a href="#stones">The stones</a> · <a href="#myth">Myth or evidence?</a> ·
-    <a href="#other-inscriptions">Other inscriptions</a> · <a href="#baltic">Frisia and the Baltic</a> ·
-    <a href="#northmen">Frisia’s own sources</a></nav>
 </header>
 
-<main>
-  <div id="map-wrap">
-    <svg id="map" role="img" aria-label="Map of Scandinavia and the North Sea with runestones in Sigtuna and an arc to Frisia"></svg>
-    <div class="zoom-buttons">
-      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-    </div>
-    <div class="map-note">The dashed line shows a <b>connection named on the stones</b>, not a voyage they describe.
-      Stone positions are the earliest recorded locations.</div>
-  </div>
-
-  <aside id="stones">
-    <h2>The stones</h2>
-    <p class="hint">Click a card to find the stone on the map. Zoom with + and −, Ctrl + scroll, or two fingers.</p>
-    <div id="cards"></div>
-
-  </aside>
-</main>
+<main class="chapter">
+  <div class="main-col">
+    <section id="stones">
+      <h2>The stones</h2>
+      <p class="hint">Click a card to find the stone on the map. Click the map to enlarge it.</p>
+      <div id="cards"></div>
+    </section>
 
 <div class="reading">
     <p class="legend">The sections below label each block by the kind of evidence it rests on: the stones,
@@ -218,7 +233,7 @@
         <p class="tr">“We travelled to meet the valiant men of Frisia (and) we divided the spoils of the fight.”</p>
         <p class="note">The opposite of the Sigtuna guild: Frisians met in a fight, not a trade. The ring was long read as a record
           of a raid on Frisia, but Judith Jesch and Kees Samplonius have suggested it may reflect more peaceful contact.</p>
-        <p class="cite">Runic inscription N 540 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a href="http://kulturarvsdata.se/uu/srdb/8a1a72c3-08c4-4fa9-a4b8-ee3096789796">http://kulturarvsdata.se/uu/srdb/8a1a72c3-08c4-4fa9-a4b8-ee3096789796</a></p>
+        <p class="cite">Runic inscription N 540 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a class="uri" href="http://kulturarvsdata.se/uu/srdb/8a1a72c3-08c4-4fa9-a4b8-ee3096789796" title="http://kulturarvsdata.se/uu/srdb/8a1a72c3-08c4-4fa9-a4b8-ee3096789796">Runor ↗</a></p>
       </article>
 
       <article>
@@ -228,7 +243,7 @@
         <p class="tr">“A truthful man among the Frisians. …”</p>
         <p class="note">A carpenter’s tool from Viking-Age Dublin. The database marks all three words of the reading
           <em>Saðr(?) með(?) frís[um](?)</em> as uncertain, so it may not name the Frisians at all; the rest is unread.</p>
-        <p class="cite">Runic inscription IR 6 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a href="http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e">http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e</a></p>
+        <p class="cite">Runic inscription IR 6 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a class="uri" href="http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e" title="http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e">Runor ↗</a></p>
       </article>
 
       <article>
@@ -240,7 +255,7 @@
           probably called “the Frisian” for where he came from, and the donor Esger Rød. Bondo signed two more fonts
           in southern Zealand, at Kastrup and Lundby. Below the Latin come the runic alphabet and three extra signs,
           used together as a calendar for working out the date of Easter.</p>
-        <p class="cite">Runic inscription DR 224 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a href="http://kulturarvsdata.se/uu/srdb/56b5e7f4-7489-4a8c-affe-855e0084cb99">http://kulturarvsdata.se/uu/srdb/56b5e7f4-7489-4a8c-affe-855e0084cb99</a></p>
+        <p class="cite">Runic inscription DR 224 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a class="uri" href="http://kulturarvsdata.se/uu/srdb/56b5e7f4-7489-4a8c-affe-855e0084cb99" title="http://kulturarvsdata.se/uu/srdb/56b5e7f4-7489-4a8c-affe-855e0084cb99">Runor ↗</a></p>
       </article>
 
       <ul class="refs">
@@ -380,6 +395,31 @@
     </div>
 </div>
 
+  </div>
+
+  <aside class="rail" aria-label="Map and contents">
+    <div id="map-wrap">
+      <svg id="map" role="img" aria-label="Map of Scandinavia and the North Sea with runestones in Sigtuna and an arc to Frisia"></svg>
+      <div class="zoom-buttons">
+        <button type="button" id="map-size" aria-label="Enlarge map" aria-expanded="false">⤢</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      </div>
+    </div>
+    <p class="map-caption">The dashed line shows a <b>connection named on the stones</b>, not a voyage
+      they describe. Zoom with + and −, Ctrl + scroll, or two fingers.</p>
+    <nav class="onpage" aria-label="On this page">On this page:
+      <ul>
+        <li><a href="#stones">The stones</a></li>
+        <li><a href="#myth">Myth or evidence?</a></li>
+        <li><a href="#other-inscriptions">Other inscriptions</a></li>
+        <li><a href="#baltic">Frisia and the Baltic</a></li>
+        <li><a href="#northmen">Frisia’s own sources</a></li>
+      </ul>
+    </nav>
+  </aside>
+</main>
+
 <footer>
   Runic texts, translations, coordinates and identifiers: Samnordisk runtextdatabas (2020 edition),
   Institutionen för nordiska språk, Uppsala universitet, used under the
@@ -515,7 +555,7 @@ function drawOverlay(stones) {
   gOverlay.append("text").attr("class", "place-label").attr("x", fx - 18).attr("y", fy - 10).text("Frisia");
 
   const [sx, sy] = projection([lon, lat]);
-  gOverlay.append("text").attr("class", "place-label").attr("x", sx - 22).attr("y", sy + 24).text("Sigtuna (2 stones)");
+  gOverlay.append("text").attr("class", "place-label").attr("x", sx - 10).attr("y", sy + 5).attr("text-anchor", "end").text("Sigtuna (2 stones)");
 
   const marks = gOverlay.selectAll(".stone")
     .data(stones, d => d.id)
@@ -616,7 +656,7 @@ function renderCards(stones) {
       <div class="cite">
         Runic inscription ${escapeHtml(s.id)} in the latest (2020) edition of Samnordisk runtextdatabas,
         Institutionen för nordiska språk, Uppsala universitet.
-        <a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener">${escapeHtml(s.uri)}</a>
+        <a class="uri" href="${escapeHtml(s.uri)}" title="${escapeHtml(s.uri)}" target="_blank" rel="noopener">Runor ↗</a>
       </div>
     </article>`).join("");
   const box = document.getElementById("cards");
@@ -675,6 +715,23 @@ async function loadLand() {
   }
 }
 
+// Redraw the map for its current size (after a window resize, or when it is enlarged).
+function redraw() {
+  setupProjection();
+  drawBase();
+  drawOverlay(STONES);
+  svg.call(zoom.transform, d3.zoomIdentity);   // start from the overview
+}
+
+function setMapOpen(open) {
+  document.body.classList.toggle("map-open", open);
+  const b = document.getElementById("map-size");
+  b.setAttribute("aria-expanded", String(open));
+  b.setAttribute("aria-label", open ? "Close the large map" : "Enlarge map");
+  b.textContent = open ? "×" : "⤢";
+  redraw();
+}
+
 async function start() {
   STONES = (await loadStones()).filter(s => s.lat != null && s.lon != null);
   setupProjection();
@@ -686,11 +743,16 @@ async function start() {
   landFeature = await loadLand();
   drawBase();
 
-  window.addEventListener("resize", () => {
-    setupProjection();
-    drawBase();
-    drawOverlay(STONES);
-    svg.call(zoom.transform, d3.zoomIdentity);
+  window.addEventListener("resize", redraw);
+
+  // Enlarge the map with the ⤢ button, or by clicking the small map (not on a stone).
+  const sizeButton = document.getElementById("map-size");
+  sizeButton.addEventListener("click", () => setMapOpen(!document.body.classList.contains("map-open")));
+  svg.on("click.enlarge", (event) => {
+    if (!document.body.classList.contains("map-open") && !event.target.closest(".stone")) setMapOpen(true);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("map-open")) setMapOpen(false);
   });
 }
 
