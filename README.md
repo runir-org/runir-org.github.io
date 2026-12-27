@@ -6,7 +6,18 @@ The site is published at [runir.org](https://runir.org).
 ## How it fits together
 
 - `data/export.txt`: inscriptions exported from the Scandinavian Runic-text Database
-- `data/stones.csv`: coordinates, place, carvers and database URI for each stone, plus an optional photo (path, credit, source link). Photos live in `site/frisia/img/`.
+- `data/inscriptions.csv`: one row per inscription. Only `id` is required; the parser finds
+  the other columns by name, in any order: `chapter` (one or more, separated by `;`),
+  `object` (e.g. `runestone`, `silver neck ring`), `lat`, `lon`, `place`, `map_label`
+  (inscriptions with the same label share one label on the map, e.g. "Sigtuna (2 stones)"),
+  `dating`, `kept_at`, `carvers` (`;`-separated), `original_site` (`yes`/`no`), `uri`,
+  `photo`, `photo_credit`, `photo_source` and `note` (a short comment shown on the card).
+  Photos live in `site/frisia/img/`.
+
+  **To add an inscription:** paste its block from the database export into `export.txt`,
+  add a row here with its chapter, and push. The chapter page, its map and the front-page
+  map pick it up by themselves: runestones under "The stones", other objects under
+  "Other runic inscriptions", each with a marker and a dashed line to the place it names.
 - `runparse/`: a small Rust program that merges the two into JSON
 - `site/`: the website: front page (`index.html`), the Frisia map (`frisia/`, which reads
   `frisia/frisia.json`) and the About page (`about/`). `runir.css` holds the shared styles.
@@ -15,7 +26,8 @@ The site is published at [runir.org](https://runir.org).
 To build the data locally:
 
 ```
-cargo run --manifest-path runparse/Cargo.toml -- data/export.txt data/stones.csv frisa > site/frisia/frisia.json
+cargo run --manifest-path runparse/Cargo.toml -- data/export.txt data/inscriptions.csv --chapter frisia > site/frisia/frisia.json
+cargo run --manifest-path runparse/Cargo.toml -- data/export.txt data/inscriptions.csv --all > site/inscriptions.json
 cd site && python3 -m http.server
 ```
 
