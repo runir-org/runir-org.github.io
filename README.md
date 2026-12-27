@@ -71,3 +71,18 @@ git push -u origin BRANCH-NAME  # then open the pull request from the link GitHu
 
 Pushing over HTTPS needs a fine-grained personal access token (not the account password) for
 this repository only, with Contents and Workflows set to read and write.
+
+## Searching the whole database
+
+Uppsala's download "Database only" (text files, here the 2014 edition) can be searched with
+
+```
+cargo run --manifest-path runparse/Cargo.toml -- search ~/srd2014 grikk
+```
+
+It lists every inscription whose runes, Old West Norse, Runic Swedish/Danish or English contain the
+word, one line each: ID, marks ($ = newer reading, † = lost), the layers that matched, and the
+start of the English translation. Use it to find the inscriptions for a chapter; then take their
+texts from a Runor export, because the site uses the newer 2020 edition. Inscriptions found after
+2014 (such as By Futhark2016;103) are only in Runor. The database files are not kept in this
+repository.
