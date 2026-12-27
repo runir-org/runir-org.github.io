@@ -66,7 +66,7 @@
   body.map-open .map-backdrop { display: block; }
   .map-note-large { display: none; }
   body.map-open .map-note-large {
-    display: block; position: absolute; left: 0.8rem; bottom: 0.8rem; max-width: 36rem;
+    display: block; position: absolute; left: 0.8rem; bottom: 0.8rem; max-width: calc(100% - 1.6rem);
     color: #e6edf1; font-size: 0.85rem; background: rgba(29, 43, 54, 0.85);
     padding: 0.35rem 0.6rem; border-radius: 3px; pointer-events: none;
   }
@@ -127,6 +127,9 @@
   .photo { margin: 0.5rem 0 0.7rem; }
   .photo img { display: block; width: 100%; height: auto; border-radius: 3px; }
   /* Wider screens: the photo sits beside the text instead of above it. */
+  @media (max-width: 719px) {
+    .photo img { width: auto; max-width: 100%; max-height: 260px; }   /* phones: keep tall photos short */
+  }
   @media (min-width: 720px) {
     .photo { float: right; width: 12rem; margin: 0.2rem 0 0.6rem 1.1rem; }
     .card .cite, .card .facts { clear: right; }
@@ -168,7 +171,10 @@
   .onpage { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
   .onpage ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
   .onpage li { margin: 0.2rem 0; }
-  .onpage a { color: var(--link); }
+  .onpage a { color: var(--link); white-space: nowrap; }
+  /* Instructions differ for mouse and touch screens. */
+  .touch { display: none; }
+  @media (pointer: coarse) { .mouse { display: none; } .touch { display: inline; } }
   /* Database links show a short word; the full address appears on hover and when printed. */
   a.uri { white-space: nowrap; }
   @media print {
@@ -218,7 +224,7 @@
   <div class="main-col">
     <section id="stones">
       <h2>The stones</h2>
-      <p class="hint">Select a card to show its stone on the map. Select the map to enlarge it.</p>
+      <p class="hint"><span class="mouse">Select a card to show its stone on the map. Click the map to enlarge it.</span><span class="touch">Tap a card to see its stone on the large map.</span></p>
       <div id="cards"></div>
     </section>
 
@@ -424,7 +430,7 @@
     </div>
     <div class="map-backdrop"></div>
     <p class="map-caption">The dashed line shows a <b>connection named on the stones</b>, not a voyage
-      they describe. Zoom with + and −, Ctrl + scroll, or two fingers.</p>
+      they describe. <span class="mouse">Zoom with + and − or Ctrl + scroll.</span><span class="touch">Tap the map to enlarge it; zoom with two fingers.</span></p>
     <nav class="onpage" aria-label="On this page">On this page:
       <ul>
         <li><a href="#stones">The stones</a></li>
