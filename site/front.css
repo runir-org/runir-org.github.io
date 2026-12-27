@@ -8,11 +8,11 @@
   /* On narrow screens 75vw keeps the map from being mostly empty sea. */
   #overview { display: block; width: 100%; height: min(62vh, 560px, 75vw); min-height: 260px; }
   /* On wide screens: keep the map to the width of the page and let it grow a little taller,
-     so it shows Europe larger instead of more empty ocean. The edges fade into the sea colour. */
+     so it shows Europe larger instead of more empty ocean. The edges fade briefly into the sea colour. */
   @media (min-width: 1200px) {
     #overview { max-width: 72rem; margin: 0 auto; height: min(68vh, 640px);
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-              mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent);
+              mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent); }
   }
   .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; }
   .graticule { fill: none; stroke: var(--sea-line); stroke-width: 0.6; }
@@ -24,6 +24,8 @@
   .place .soon { font-style: normal; font-size: 11px; letter-spacing: 0.06em; }
   .find circle { fill: var(--ink); stroke: var(--card); stroke-width: 1; }
   .find text { font: 12px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+  /* Footer text in the same centred column as the chapter tiles (.wrap: 64rem less 2 × 1.5rem padding). */
+  footer.site-footer p { max-width: 61rem; margin: 0.3rem auto; }
   .map-note { color: #cfd8de; font-size: 0.82rem; padding: 0.6rem 1.5rem 0.9rem; margin: 0 auto; max-width: 64rem; }
 
   /* Chapter tiles */
