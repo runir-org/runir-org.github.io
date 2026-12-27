@@ -2,12 +2,14 @@
 // and writes the inscriptions as JSON.
 //
 // Usage:
-//   cargo run -- export.txt stones.csv           all inscriptions
-//   cargo run -- export.txt stones.csv frisa     only those containing "frisa"
+//   runparse export.txt inscriptions.csv                    all inscriptions
+//   runparse export.txt inscriptions.csv --chapter frisia   one chapter's inscriptions
+//   runparse export.txt inscriptions.csv frisa              those whose text contains "frisa"
 //
-// stones.csv adds what the text export lacks: coordinates, place,
-// carvers and the database URI. Its first line is a header:
-//   id,lat,lon,place,carvers,original_site,uri
+// inscriptions.csv adds what the text export lacks: coordinates, place, carvers,
+// database URI, chapter, photo and so on. Its first line names the columns, and
+// the program finds each column by that name, so the order of the columns does not
+// matter and a new column never breaks the old ones. Only "id" is required.
 
 use std::collections::BTreeMap;
 use std::{env, fs, process};
@@ -28,20 +30,38 @@ struct Inscription {
     carvers: Vec<String>,
     original_site: Option<bool>,
     uri: Option<String>,
-    // Optional photo, also from stones.csv (columns 8–10):
+    // Optional photo:
     photo: Option<String>,        // path on the site, e.g. "img/u379-ojan-2009.jpg"
     photo_credit: Option<String>, // who made it and under what licence
     photo_source: Option<String>, // link to where the photo comes from
+    // Where the inscription belongs on the site, and what it is:
+    chapters: Vec<String>,     // e.g. ["frisia"]; several are separated by ";" in the CSV
+    object: Option<String>,    // "runestone", "silver neck ring", ...
+    dating: Option<String>,    // e.g. "1000–1100"
+    kept_at: Option<String>,   // where the object is now, e.g. "Tromsø Museum"
+    map_label: Option<String>, // short place name for the map, e.g. "Senja"
+    note: Option<String>,      // a short comment shown on the card
 }
 
 /// Convert the older export conventions to the ones Runor uses:
 /// R -> ʀ (the yr rune) and ô -> ǫ.
 /// A capital R followed by a lowercase letter starts a name ("Ragnvaldr"),
-/// so it stays an ordinary R.
+/// so it stays an ordinary R. Text between { and } is Latin (the database's
+/// convention), so it is left exactly as it is: "FRISO" must not become "FʀISO".
 fn normalize(s: &str) -> String {
     let mut out = String::new();
+    let mut in_latin = false;
     let mut chars = s.chars().peekable();
     while let Some(c) = chars.next() {
+        match c {
+            '{' => in_latin = true,
+            '}' => in_latin = false,
+            _ => {}
+        }
+        if in_latin {
+            out.push(c);
+            continue;
+        }
         let next_is_lower = chars.peek().is_some_and(|n| n.is_lowercase());
         out.push(match c {
             'R' if !next_is_lower => 'ʀ',
@@ -96,51 +116,79 @@ fn split_csv_line(line: &str) -> Vec<String> {
     fields.into_iter().map(|f| f.trim().to_string()).collect()
 }
 
-/// Read stones.csv and copy its values into the matching inscriptions.
+/// Read inscriptions.csv and copy its values into the matching inscriptions.
 fn merge_csv(text: &str, inscriptions: &mut BTreeMap<String, Inscription>) {
-    // skip(1) skips the header line
-    for (n, line) in text.lines().enumerate().skip(1) {
+    let mut lines = text.lines().enumerate();
+    // The first line names the columns.
+    let Some((_, header_line)) = lines.next() else { return };
+    let header = split_csv_line(header_line);
+
+    for (n, line) in lines {
         if line.trim().is_empty() {
             continue;
         }
         let f = split_csv_line(line);
-        // 7 fields are required; the 3 photo fields after them are optional,
-        // so a stone without a photo can simply leave them out.
-        if f.len() != 7 && f.len() != 10 {
-            eprintln!("warning: stones.csv line {}: expected 7 or 10 fields, found {}", n + 1, f.len());
+        // `get("place")` finds the column called "place" in the header and returns
+        // that field of this row: None if there is no such column, the row is
+        // shorter, or the field is empty. The `?` returns None early if
+        // `position` finds no column with that name.
+        let get = |name: &str| -> Option<String> {
+            let i = header.iter().position(|h| h == name)?;
+            f.get(i).filter(|s| !s.is_empty()).cloned()
+        };
+
+        let Some(id) = get("id") else {
+            eprintln!("warning: inscriptions.csv line {}: no id", n + 1);
             continue;
-        }
-        let Some(entry) = inscriptions.get_mut(&f[0]) else {
-            eprintln!("warning: stones.csv line {}: {} is not in the export", n + 1, f[0]);
+        };
+        let Some(entry) = inscriptions.get_mut(&id) else {
+            eprintln!("warning: inscriptions.csv line {}: {} is not in the export", n + 1, id);
             continue;
         };
         // parse() gives an error for text that isn't a number;
         // .ok() turns that into None instead of stopping the program.
-        entry.lat = f[1].parse().ok();
-        entry.lon = f[2].parse().ok();
-        entry.place = Some(f[3].clone()).filter(|s| !s.is_empty());
-        entry.carvers = f[4]
-            .split(';')
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty())
-            .collect();
-        entry.original_site = match f[5].as_str() {
-            "yes" => Some(true),
-            "no" => Some(false),
+        entry.lat = get("lat").and_then(|v| v.parse().ok());
+        entry.lon = get("lon").and_then(|v| v.parse().ok());
+        entry.place = get("place");
+        entry.carvers = get("carvers").map(|v| split_list(&v)).unwrap_or_default();
+        entry.original_site = match get("original_site").as_deref() {
+            Some("yes") => Some(true),
+            Some("no") => Some(false),
             _ => None,
         };
-        entry.uri = Some(f[6].clone()).filter(|s| !s.is_empty());
-        entry.photo = optional_field(&f, 7);
-        entry.photo_credit = optional_field(&f, 8);
-        entry.photo_source = optional_field(&f, 9);
+        entry.uri = get("uri");
+        entry.photo = get("photo");
+        entry.photo_credit = get("photo_credit");
+        entry.photo_source = get("photo_source");
+        entry.chapters = get("chapter").map(|v| split_list(&v)).unwrap_or_default();
+        entry.object = get("object");
+        entry.dating = get("dating");
+        entry.kept_at = get("kept_at");
+        entry.map_label = get("map_label");
+        entry.note = get("note");
     }
 }
 
-/// Field number `i` of a CSV row, or None if the row is shorter or the field is empty.
-/// `f.get(i)` is the safe version of `f[i]`: it gives None instead of crashing
-/// when `i` is past the end of the row.
-fn optional_field(f: &[String], i: usize) -> Option<String> {
-    f.get(i).filter(|s| !s.is_empty()).cloned()
+/// "Torbjörn skald; Torbjörn 2" -> ["Torbjörn skald", "Torbjörn 2"]
+fn split_list(s: &str) -> Vec<String> {
+    s.split(';').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect()
+}
+
+/// Which inscriptions to write out.
+enum Selection {
+    All,
+    Chapter(String), // those whose "chapter" column includes this name
+    Word(String),    // those whose texts contain this word
+}
+
+fn is_selected(i: &Inscription, selection: &Selection) -> bool {
+    match selection {
+        Selection::All => true,
+        Selection::Chapter(name) => i.chapters.iter().any(|c| c.eq_ignore_ascii_case(name)),
+        Selection::Word(word) => [&i.transliteration, &i.runic_swedish, &i.old_west_norse, &i.english]
+            .iter()
+            .any(|t| t.as_ref().is_some_and(|t| t.to_lowercase().contains(word))),
+    }
 }
 
 /// Put a string in quotes for JSON, escaping the characters that need it.
@@ -192,6 +240,15 @@ fn to_json(list: &[&Inscription]) -> String {
                 json_field("photo", &i.photo),
                 json_field("photo_credit", &i.photo_credit),
                 json_field("photo_source", &i.photo_source),
+                format!(
+                    "    \"chapters\": [{}]",
+                    i.chapters.iter().map(|c| json_string(c)).collect::<Vec<_>>().join(", ")
+                ),
+                json_field("object", &i.object),
+                json_field("dating", &i.dating),
+                json_field("kept_at", &i.kept_at),
+                json_field("map_label", &i.map_label),
+                json_field("note", &i.note),
             ];
             format!("  {{\n{}\n  }}", fields.join(",\n"))
         })
@@ -202,7 +259,7 @@ fn to_json(list: &[&Inscription]) -> String {
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() < 3 {
-        eprintln!("usage: runparse <export file> <stones.csv> [search word]");
+        eprintln!("usage: runparse <export file> <inscriptions.csv> [--chapter NAME | --all | search word]");
         process::exit(1);
     }
 
@@ -245,22 +302,21 @@ fn main() {
     });
     merge_csv(&csv, &mut inscriptions);
 
-    // Optional search word, matched without regard to case in all texts.
-    let search = args.get(3).map(|s| s.to_lowercase());
-    let selected: Vec<&Inscription> = inscriptions
-        .values()
-        .filter(|i| match &search {
-            None => true,
-            Some(word) => [
-                &i.transliteration,
-                &i.runic_swedish,
-                &i.old_west_norse,
-                &i.english,
-            ]
-            .iter()
-            .any(|t| t.as_ref().is_some_and(|t| t.to_lowercase().contains(word))),
-        })
-        .collect();
+    // What to write out: everything, one chapter, or texts containing a word.
+    // `as_deref()` turns Option<&String> into Option<&str> so we can match on text.
+    let selection = match args.get(3).map(|s| s.as_str()) {
+        None | Some("--all") => Selection::All,
+        Some("--chapter") => match args.get(4) {
+            Some(name) => Selection::Chapter(name.to_lowercase()),
+            None => {
+                eprintln!("--chapter needs a chapter name, e.g. --chapter frisia");
+                process::exit(1);
+            }
+        },
+        Some(word) => Selection::Word(word.to_lowercase()),
+    };
+    let selected: Vec<&Inscription> =
+        inscriptions.values().filter(|i| is_selected(i, &selection)).collect();
 
     println!("{}", to_json(&selected));
     eprintln!("{} of {} inscriptions", selected.len(), inscriptions.len());
@@ -382,10 +438,47 @@ mod tests {
     }
 
     #[test]
-    fn optional_field_handles_missing_and_empty() {
-        let row = vec!["a".to_string(), "".to_string()];
-        assert_eq!(optional_field(&row, 0), Some("a".to_string()));
-        assert_eq!(optional_field(&row, 1), None); // empty field
-        assert_eq!(optional_field(&row, 5), None); // past the end: no crash
+    fn csv_columns_are_found_by_name_in_any_order() {
+        let mut map = BTreeMap::new();
+        map.insert("N 540".to_string(), Inscription { id: "N 540".to_string(), ..Default::default() });
+        // Columns in a different order than usual, and no "carvers" column at all.
+        let csv = "object,id,chapter,lon,lat\n\
+                   silver neck ring,N 540,frisia,17.9042,69.5046\n";
+        merge_csv(csv, &mut map);
+
+        let ring = &map["N 540"];
+        assert_eq!(ring.object.as_deref(), Some("silver neck ring"));
+        assert_eq!(ring.lat, Some(69.5046));
+        assert_eq!(ring.chapters, vec!["frisia"]);
+        assert!(ring.carvers.is_empty()); // missing column: just empty, no crash
+    }
+
+    #[test]
+    fn chapter_selection_matches_any_listed_chapter() {
+        let stone = Inscription {
+            id: "X 1".to_string(),
+            chapters: vec!["frisia".to_string(), "england".to_string()],
+            ..Default::default()
+        };
+        assert!(is_selected(&stone, &Selection::Chapter("frisia".to_string())));
+        assert!(is_selected(&stone, &Selection::Chapter("england".to_string())));
+        assert!(!is_selected(&stone, &Selection::Chapter("serkland".to_string())));
+        assert!(is_selected(&stone, &Selection::All));
+    }
+
+    #[test]
+    fn split_list_splits_on_semicolons() {
+        assert_eq!(split_list("frisia; england"), vec!["frisia", "england"]);
+        assert!(split_list(" ; ").is_empty());
+    }
+
+    #[test]
+    fn normalize_leaves_latin_in_braces_alone() {
+        // From the Bårse font (DR 224): the Latin keeps its capital R's,
+        // but the runic row after it still gets ʀ.
+        assert_eq!(
+            normalize("{BONDO FRISO ME FECIT} fuþorkhniastblmR"),
+            "{BONDO FRISO ME FECIT} fuþorkhniastblmʀ"
+        );
     }
 }

@@ -32,8 +32,8 @@
   /* Labels get a pale halo so they read on both land and sea. */
   .place text { font: italic 15px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
   .place .soon { font-style: normal; font-size: 11px; letter-spacing: 0.06em; }
-  .sigtuna circle { fill: var(--ink); stroke: var(--card); stroke-width: 1; }
-  .sigtuna text { font: 12px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+  .find circle { fill: var(--ink); stroke: var(--card); stroke-width: 1; }
+  .find text { font: 12px Georgia, serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
   .map-note { color: #cfd8de; font-size: 0.82rem; padding: 0.6rem 1.5rem 0.9rem; margin: 0 auto; max-width: 64rem; }
 
   /* Chapter tiles */
@@ -88,8 +88,8 @@
   <section class="map-section" aria-label="Map of the places named on the stones">
     <svg id="overview" role="img"
          aria-label="Map of Europe and western Asia marking Frisia, England, the eastern Baltic, Byzantium and the Caspian region"></svg>
-    <p class="map-note">Markers show rough regions named on runestones, not exact places or routes.
-      Names are in Old Norse. Only Frisia has a chapter so far.</p>
+    <p class="map-note">Large markers show rough regions named on runic inscriptions, not exact places or routes;
+      names are in Old Norse. Small dots show where those inscriptions were found. Only Frisia has a chapter so far.</p>
   </section>
 
   <section class="chapters wrap" id="chapters">
@@ -142,16 +142,29 @@
 // region. "dx"/"dy" move the label so labels don't overlap; "anchor" sets
 // which end of the label sits at that point.
 const CHAPTERS = [
-  { name: "Frísir",     at: [5.6, 52.9],   href: "frisia/", dx: 0,   dy: -14, anchor: "middle" },
+  { name: "Frísir",     at: [5.6, 52.9],   href: "frisia/", chapter: "frisia", dx: 0, dy: -14, anchor: "middle" },
   { name: "England",    at: [-1.5, 52.6],  dx: 0,   dy: -14, anchor: "middle",
     narrow: { dx: -9, dy: 5, anchor: "end" } },
   { name: "Eistland, Virland", at: [25.8, 58.9], dx: 10, dy: 5, anchor: "start" },
   { name: "Grikkland",  at: [28.97, 41.01], dx: 0,  dy: 22, anchor: "middle" },
   { name: "Serkland",   at: [52, 35.5],   dx: 0,   dy: 22, anchor: "middle" },  // south of the Caspian, on land
 ];
-const SIGTUNA = [17.72, 59.62];
+// Where the inscriptions of the written chapters were found. inscriptions.json is
+// written by the Rust parser from data/inscriptions.csv (runparse --all), so a new
+// row there adds a dot here without changing this page.
+let FINDS = [];
 
 const svg = d3.select("#overview");
+
+// Group the find spots of live chapters by place, e.g. the two Sigtuna stones.
+function findSpots() {
+  const live = CHAPTERS.filter(c => c.chapter).map(c => c.chapter);
+  const finds = FINDS.filter(f => f.lat != null && f.lon != null && f.chapters.some(c => live.includes(c)));
+  return d3.groups(finds, f => f.map_label || f.place).map(([label, list]) => ({
+    label, list, chapter: CHAPTERS.find(c => list[0].chapters.includes(c.chapter)),
+    at: [d3.mean(list, f => f.lon), d3.mean(list, f => f.lat)],
+  }));
+}
 
 function draw(land) {
   const box = svg.node().getBoundingClientRect();
@@ -159,22 +172,32 @@ function draw(land) {
   svg.attr("viewBox", [0, 0, width, height]);
   svg.selectAll("*").remove();
 
-  // Frame England to the Caspian, the Mediterranean to central Sweden.
-  const frame = { type: "MultiPoint", coordinates: [[-7, 34], [55, 34], [55, 63], [-7, 63]] };
+  // Frame England to the Caspian and the Mediterranean to central Sweden, widened
+  // by itself to take in every find spot (Senja in northern Norway, for example).
+  const spots = findSpots();
+  const frame = { type: "MultiPoint",
+    coordinates: [[-7, 34], [55, 34], [55, 63], [-7, 63], ...spots.map(s => s.at)] };
   const projection = d3.geoConicConformal()
     .parallels([40, 60])
     .rotate([-22, 0])
-    .fitExtent([[16, 24], [width - 16, height - 36]], frame);
+    .fitExtent([[16, 36], [width - 16, height - 36]], frame);
   const path = d3.geoPath(projection);
 
   svg.append("path").attr("class", "graticule").attr("d", path(d3.geoGraticule().step([10, 10])()));
   if (land) svg.append("path").attr("class", "land").attr("d", path(land));
 
-  // Sigtuna, where the Frisia chapter's stones stand.
-  const [sx, sy] = projection(SIGTUNA);
-  const sig = svg.append("g").attr("class", "sigtuna");
-  sig.append("circle").attr("cx", sx).attr("cy", sy).attr("r", 3);
-  sig.append("text").attr("x", sx - 6).attr("y", sy - 6).attr("text-anchor", "end").text("Sigtuna");
+  // Find spots: small dots where inscriptions naming a place were found.
+  // Each links to its chapter. The label goes on the side facing away from the middle
+  // of the map, where it is less likely to run into a chapter's label.
+  for (const spot of spots) {
+    const [x, y] = projection(spot.at);
+    const g = svg.append("a").attr("href", spot.chapter.href).attr("class", "find");
+    g.append("circle").attr("cx", x).attr("cy", y).attr("r", 3);
+    const right = x >= width / 2;
+    g.append("text").attr("x", right ? x + 6 : x - 6).attr("y", y - 6)
+      .attr("text-anchor", right ? "start" : "end").text(spot.label);
+    g.append("title").text(`${spot.label}: ${spot.list.map(f => `${f.id} (${f.object})`).join(", ")} · names ${spot.chapter.name}`);
+  }
 
   // On a narrow map, some labels move and the "planned" note is left out
   // (the caption under the map says the same).
@@ -201,6 +224,10 @@ function draw(land) {
 }
 
 async function start() {
+  try {
+    const res = await fetch("inscriptions.json");
+    if (res.ok) FINDS = await res.json();
+  } catch (e) { console.warn("Could not load inscriptions.json; drawing the map without find spots.", e); }
   draw(null);  // draw markers at once, coastlines when they arrive
   let land = null;
   try {

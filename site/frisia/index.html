@@ -96,6 +96,15 @@
   .stone { cursor: pointer; }
   .stone circle { fill: var(--accent); stroke: var(--card); stroke-width: 2; vector-effect: non-scaling-stroke; }
   .stone.active circle { fill: #fff; stroke: var(--accent); stroke-width: 3; }
+  /* Inscriptions on other objects than runestones: an open ring instead of a dot. */
+  .stone.other circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .stone.other.active circle { fill: var(--accent); stroke: #fff; }
+  #other-inscriptions { margin-top: 1.8rem; }
+  #other-inscriptions h2 { font-weight: normal; font-size: 1.4rem; margin: 0 0 0.4rem; }
+  #other-inscriptions .refs { font-size: 0.78rem; color: var(--muted); padding-left: 1.2rem; }
+  #other-inscriptions .refs a { color: var(--link); }
+  .card .meta { color: var(--muted); font-size: 0.85rem; margin: 0.1rem 0 0.4rem; }
+  .card .note { font-size: 0.95rem; margin: 0.6rem 0 0.2rem; }
   .dorestad { fill: #4a3f36; }
   .map-note {
     position: absolute; left: 0.8rem; bottom: 0.8rem; max-width: 34rem; margin-right: 0.8rem;
@@ -232,6 +241,23 @@
       <div id="cards"></div>
     </section>
 
+    <section id="other-inscriptions">
+      <h2>Other runic inscriptions that name Frisians</h2>
+      <p class="hint">Besides the Sigtuna stones, a search of the runic database finds more inscriptions that
+        name Frisians, on other objects. The texts follow the database’s notation: §A and §B mark the
+        sides of an object, text in {braces} is written in Latin letters, and … marks runes that cannot be read.</p>
+      <div id="cards-other"></div>
+      <ul class="refs">
+        <li>N. L. IJssennagger, <em>Friends, Vassals or Foes: Relations and their representations between Frisians and
+          Scandinavians in the Viking Age</em> (MA thesis, University of Groningen, 2010), excerpt at
+          <a href="https://www.medievalists.net/2017/03/friends-vassals-foes-relations-representations-frisians-scandinavians-viking-age/">Medievalists.net</a>.</li>
+        <li>On the Bårse font: Danske Runeindskrifter, “Bårse-font”,
+          <a href="http://runer.ku.dk/VisGenstand.aspx?Titel=B%c3%a5rse-font">runer.ku.dk</a>;
+          <a href="https://trap.lex.dk/B%C3%A5rsefonten">Trap Danmark, “Bårsefonten”</a>;
+          <a href="https://weilbach.lex.dk/Friser_Bonde">Weilbachs Kunstnerleksikon, “Friser Bonde”</a>.</li>
+      </ul>
+    </section>
+
 <div class="reading">
     <p class="legend">The sections below label each block by the kind of evidence it rests on: the stones,
       written sources or archaeology. Shaded blocks are interpretation.</p>
@@ -242,55 +268,6 @@
         <em>frisa</em> could mean merchants in general, so this may simply be a merchants’ guild.</p>
       <p><strong>Who was the dead man on U 379?</strong> Only the first runes of his name survive.
         <em>Þorkell</em> is a reconstruction, which is why it appears as <em>Þor[kel]</em>.</p>
-    </div>
-
-    <div class="context inscriptions" id="other-inscriptions">
-      <h2>Other runic inscriptions that name Frisians</h2>
-      <p class="intro">Besides the two Sigtuna stones, a search of the runic database finds three more
-        inscriptions that name Frisians, all on other objects: from northern Norway, Viking-Age Dublin
-        and medieval Denmark.</p>
-
-      <article>
-        <h3><span class="id">N 540</span>Senja, northern Norway</h3>
-        <p class="meta">Silver neck ring · 1000–1100 · Tromsø Museum</p>
-        <p class="runes">furu- trikia frislats a · uit auk uiks fotum uir skiftum</p>
-        <p class="tr">“We travelled to meet the valiant men of Frisia (and) we divided the spoils of the fight.”</p>
-        <p class="note">The opposite of the Sigtuna guild: Frisians met in a fight, not a trade. The ring was long read as a record
-          of a raid on Frisia, but Judith Jesch and Kees Samplonius have suggested it may reflect more peaceful contact.</p>
-        <p class="cite">Runic inscription N 540 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a class="uri" href="http://kulturarvsdata.se/uu/srdb/8a1a72c3-08c4-4fa9-a4b8-ee3096789796" title="http://kulturarvsdata.se/uu/srdb/8a1a72c3-08c4-4fa9-a4b8-ee3096789796">Runor ↗</a></p>
-      </article>
-
-      <article>
-        <h3><span class="id">IR 6</span>Christ Church Place, Dublin</h3>
-        <p class="meta">Wooden plane · 725–1100 · National Museum of Ireland</p>
-        <p class="runes">so[þ]r miþ [f]ris… · …u(m)-oþ · sis : is-m--…</p>
-        <p class="tr">“A truthful man among the Frisians. …”</p>
-        <p class="note">A carpenter’s tool from Viking-Age Dublin. The database marks all three words of the reading
-          <em>Saðr(?) með(?) frís[um](?)</em> as uncertain, so it may not name the Frisians at all; the rest is unread.</p>
-        <p class="cite">Runic inscription IR 6 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a class="uri" href="http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e" title="http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e">Runor ↗</a></p>
-      </article>
-
-      <article>
-        <h3><span class="id">DR 224</span>Bårse church, Zealand, Denmark</h3>
-        <p class="meta">Granite baptismal font · 1250–1275 · still in the church</p>
-        <p class="runes">BONDO FRISO ME FECIT · ESGERVS RØTH ME FECIT FIERI · fuþorkhniastblmʀ …</p>
-        <p class="tr">“Bondo (the) Frisian made me, Esgervs Red had me made.”</p>
-        <p class="note">Medieval, long after the Viking Age, and in Latin, carved in Latin capitals: the stonemason Bondo,
-          probably called “the Frisian” for where he came from, and the donor Esger Rød. Bondo signed two more fonts
-          in southern Zealand, at Kastrup and Lundby. Below the Latin come the runic alphabet and three extra signs,
-          used together as a calendar for working out the date of Easter.</p>
-        <p class="cite">Runic inscription DR 224 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a class="uri" href="http://kulturarvsdata.se/uu/srdb/56b5e7f4-7489-4a8c-affe-855e0084cb99" title="http://kulturarvsdata.se/uu/srdb/56b5e7f4-7489-4a8c-affe-855e0084cb99">Runor ↗</a></p>
-      </article>
-
-      <ul class="refs">
-        <li>N. L. IJssennagger, <em>Friends, Vassals or Foes: Relations and their representations between Frisians and
-          Scandinavians in the Viking Age</em> (MA thesis, University of Groningen, 2010), excerpt at
-          <a href="https://www.medievalists.net/2017/03/friends-vassals-foes-relations-representations-frisians-scandinavians-viking-age/">Medievalists.net</a>.</li>
-        <li>On the Bårse font: Danske Runeindskrifter, “Bårse-font”,
-          <a href="http://runer.ku.dk/VisGenstand.aspx?Titel=B%c3%a5rse-font">runer.ku.dk</a>;
-          <a href="https://trap.lex.dk/B%C3%A5rsefonten">Trap Danmark, “Bårsefonten”</a>;
-          <a href="https://weilbach.lex.dk/Friser_Bonde">Weilbachs Kunstnerleksikon, “Friser Bonde”</a>.</li>
-      </ul>
     </div>
 
     <div class="context" id="baltic">
@@ -423,23 +400,23 @@
 
   <aside class="rail" aria-label="Map and contents">
     <div id="map-wrap">
-      <svg id="map" role="img" aria-label="Map of Scandinavia and the North Sea with runestones in Sigtuna and an arc to Frisia"></svg>
+      <svg id="map" role="img" aria-label="Map of the places where inscriptions naming Frisians were found, each with a dashed line to Frisia"></svg>
       <div class="zoom-buttons">
         <button type="button" id="map-size" aria-label="Enlarge map" aria-expanded="false">⤢</button>
         <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
         <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
       </div>
-      <div class="map-note-large">The dashed line shows a connection named on the stones, not a voyage
+      <div class="map-note-large">The dashed line shows a connection named on the inscriptions, not a voyage
         they describe. Esc or × closes the map.</div>
     </div>
     <div class="map-backdrop"></div>
-    <p class="map-caption">The dashed line shows a <b>connection named on the stones</b>, not a voyage
+    <p class="map-caption">The dashed line shows a <b>connection named on the inscriptions</b>, not a voyage
       they describe. <span class="mouse">Zoom with + and − or Ctrl + scroll.</span><span class="touch">Tap the map to enlarge it; zoom with two fingers.</span></p>
     <nav class="onpage" aria-label="On this page">On this page:
       <ul>
         <li><a href="#stones">The stones</a></li>
-        <li><a href="#myth">Myth or evidence?</a></li>
         <li><a href="#other-inscriptions">Other inscriptions</a></li>
+        <li><a href="#myth">Myth or evidence?</a></li>
         <li><a href="#baltic">Frisia and the Baltic</a></li>
         <li><a href="#northmen">Frisia’s own sources</a></li>
       </ul>
@@ -464,44 +441,10 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
 <script>
 // ---------------------------------------------------------------
-// Data. On the real site the page loads frisia.json (the output of
-// runparse). The copy below is a fallback so the page also works
-// when opened on its own.
+// Data: the page loads frisia.json, written by the Rust parser (runparse)
+// from data/export.txt and data/inscriptions.csv. To add an inscription,
+// add its text to export.txt and a row to inscriptions.csv; nothing here changes.
 // ---------------------------------------------------------------
-const FALLBACK_STONES = [
-  {
-    "id": "U 379",
-    "marked": false,
-    "transliteration": "+ frisa : kiltar · letu · reisa · s(t)ein : þensa : ef(t)iʀ · (þ)(u)(r)--- ----a · sin : kuþ : hialbi : ant · hans : þurbiurn : risti",
-    "runic_swedish": "Frisa gildaʀ letu ræisa stæin þennsa æftiʀ Þor[kel, gild]a sinn. Guð hialpi and hans. Þorbiorn risti.",
-    "old_west_norse": "Frísa gildar létu reisa stein þenna eptir Þor[kel, gild]a sinn. Guð hjalpi ǫnd hans. Þorbjǫrn risti.",
-    "english": "The Frisian guild-brothers had this stone raised in memory of Þorkell, their guild-brother. May God help his spirit. Þorbjǫrn carved.",
-    "lat": 59.6181, "lon": 17.723,
-    "place": "Kyrkogården, Sigtuna",
-    "carvers": ["Torbjörn skald", "Torbjörn 2"],
-    "original_site": false,
-    "uri": "http://kulturarvsdata.se/uu/srdb/12e14f28-e006-40b3-90e4-8f28a21d7376",
-    "photo": "img/u379-ojan-2009.jpg",
-    "photo_credit": "Photo: Ojan, 2009, Wikimedia Commons, public domain",
-    "photo_source": "https://commons.wikimedia.org/wiki/File:U379,_Sigtuna.jpg"
-  },
-  {
-    "id": "U 391",
-    "marked": true,
-    "transliteration": "× frisa : ki... ... : þesar : eftʀ : alboþ : felaha : sloþa : kristr : hia : helgi : hinlbi : ant : hans : þurbiun : risti ×",
-    "runic_swedish": "Frisa gi[ldaʀ] ... þessaʀ æftiʀ Alboð, felaga Sloða. Kristr hinn hælgi hialpi and hans. Þorbiorn risti.",
-    "old_west_norse": "Frísa gi[ldar] ... þessar eptir Albóð, félaga Slóða. Kristr hinn helgi hjalpi ǫnd hans. Þorbjǫrn risti.",
-    "english": "The Frisian guild-brothers ... these in memory of Albóð, Slóði's partner. May the holy Christ help his spirit. Þorbjǫrn carved.",
-    "lat": 59.6162, "lon": 17.7176,
-    "place": "Villa Karlsro, Prästgatan, Sigtuna",
-    "carvers": ["Torbjörn 2"],
-    "original_site": true,
-    "uri": "http://kulturarvsdata.se/uu/srdb/bac3d8e5-57d6-48fa-b07c-328c70cb068b",
-    "photo": "img/u391-brate-1915.jpg",
-    "photo_credit": "Photo: Erik Brate, 1915, Swedish National Heritage Board, public domain",
-    "photo_source": "https://pub.raa.se/visa/dokumentation/a8a7d4c1-40f0-4e48-b71e-845d622c6dd0"
-  }
-];
 
 // The destination named on the stones. Frisia was a coastal region, so it
 // is drawn as a rough zone along the North Sea coast, with Dorestad marked.
@@ -528,15 +471,16 @@ function setupProjection() {
   const box = document.getElementById("map-wrap").getBoundingClientRect();
   width = box.width; height = box.height;
   svg.attr("viewBox", [0, 0, width, height]);
-  // Frame Frisia and Sigtuna together.
+  // Frame every inscription and Frisia together, so a new find spot anywhere
+  // widens the view by itself.
   const frame = {
     type: "MultiPoint",
-    coordinates: [[1.5, 50.6], [20.5, 50.6], [20.5, 61.2], [1.5, 61.2]]
+    coordinates: [...STONES.map(s => [s.lon, s.lat]), ...FRISIA.zone]
   };
   projection = d3.geoConicConformal()
     .parallels([52, 60])
     .rotate([-11, 0])
-    .fitExtent([[20, 20], [width - 20, height - 50]], frame);
+    .fitExtent([[50, 40], [width - 50, height - 40]], frame);
   path = d3.geoPath(projection);
 }
 
@@ -569,9 +513,15 @@ function drawOverlay(stones) {
     .attr("class", "region")
     .attr("d", path({ type: "Polygon", coordinates: [[...FRISIA.zone, FRISIA.zone[0]].reverse()] }));
 
-  // One arc from the stones' centre to Frisia.
-  const lon = d3.mean(stones, s => s.lon), lat = d3.mean(stones, s => s.lat);
-  gOverlay.append("path").attr("class", "arc").attr("d", arcPath([lon, lat], FRISIA.label));
+  // Group the inscriptions by find spot (their "map_label"), e.g. the two Sigtuna stones.
+  const spots = d3.groups(stones, s => s.map_label || s.place).map(([label, list]) => ({
+    label, list,
+    lon: d3.mean(list, s => s.lon), lat: d3.mean(list, s => s.lat),
+  }));
+  // One dashed arc from each find spot to Frisia: a connection named on the inscription.
+  for (const spot of spots) {
+    gOverlay.append("path").attr("class", "arc").attr("d", arcPath([spot.lon, spot.lat], FRISIA.label));
+  }
 
   const [dx, dy] = projection(FRISIA.dorestad.coords);
   gOverlay.append("circle").attr("class", "dorestad").attr("cx", dx).attr("cy", dy).attr("r", 3);
@@ -581,18 +531,32 @@ function drawOverlay(stones) {
   const [fx, fy] = projection(FRISIA.label);
   gOverlay.append("text").attr("class", "place-label").attr("x", fx - 18).attr("y", fy - 10).text("Frisia");
 
-  const [sx, sy] = projection([lon, lat]);
-  gOverlay.append("text").attr("class", "place-label").attr("x", sx - 12).attr("y", sy - 9).attr("text-anchor", "end").text("Sigtuna (2 stones)");
+  // A label per find spot, e.g. "Sigtuna (2 stones)" or "Senja". Labels go on the side
+  // of the marker that faces the middle of the map, so they are never cut off.
+  for (const spot of spots) {
+    const [x, y] = projection([spot.lon, spot.lat]);
+    const n = spot.list.length;
+    const allStones = spot.list.every(s => s.object === "runestone");
+    const text = n > 1 ? `${spot.label} (${n} ${allStones ? "stones" : "inscriptions"})` : spot.label;
+    const right = x < width / 2;
+    gOverlay.append("text").attr("class", "place-label")
+      .attr("x", right ? x + 12 : x - 12).attr("y", y - 9)
+      .attr("text-anchor", right ? "start" : "end").text(text);
+  }
 
   const marks = gOverlay.selectAll(".stone")
     .data(stones, d => d.id)
     .join("g")
-    .attr("class", d => "stone" + (d.id === activeId ? " active" : ""))
+    .attr("class", markerClass)
     .attr("transform", d => `translate(${projection([d.lon, d.lat])})`)
     .on("click", (event, d) => select(d.id, true));
   marks.append("circle").attr("r", 6);
-  marks.append("title").text(d => `${d.id} · ${d.place}`);
+  marks.append("title").text(d => `${d.id} · ${d.object} · ${d.place}`);
   rescaleMarks(d3.zoomTransform(svg.node()).k);
+}
+
+function markerClass(d) {
+  return "stone" + (d.object === "runestone" ? "" : " other") + (d.id === activeId ? " active" : "");
 }
 
 function rescaleMarks(k) {
@@ -650,13 +614,22 @@ function escapeHtml(s) {
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-function renderCards(stones) {
-  const html = stones.map(s => `
+function cardHtml(s) {
+  const isStone = s.object === "runestone";
+  const meta = isStone ? "" : [s.object, s.dating, s.kept_at].filter(Boolean)
+    .map(v => v[0].toUpperCase() + v.slice(1)).join(" · ");
+  const facts = [
+    s.carvers.length ? `Carver: ${escapeHtml(s.carvers.join(" / "))}` : "",
+    s.original_site === true ? "Stands in its original place"
+      : s.original_site === false ? "Moved from its original place" : "",
+  ].filter(Boolean).map(f => `<span>${f}</span>`).join("");
+  return `
     <article class="card${s.id === activeId ? " active" : ""}" data-id="${escapeHtml(s.id)}" tabindex="0">
       <h3><span class="id">${escapeHtml(s.id)}</span>${escapeHtml(s.place)}</h3>
+      ${meta ? `<p class="meta">${escapeHtml(meta)}</p>` : ""}
       ${s.photo ? `
       <figure class="photo">
-        <img src="${escapeHtml(s.photo)}" alt="Runestone ${escapeHtml(s.id)}, ${escapeHtml(s.place)}" loading="lazy">
+        <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.object || "Inscription")} ${escapeHtml(s.id)}, ${escapeHtml(s.place)}" loading="lazy">
         <figcaption>${escapeHtml(s.photo_credit)}${s.photo_source
           ? ` · <a href="${escapeHtml(s.photo_source)}" target="_blank" rel="noopener">source</a>` : ""}</figcaption>
       </figure>` : ""}
@@ -665,8 +638,8 @@ function renderCards(stones) {
         <span class="text">${escapeHtml(s.english)}</span>
       </div>
       <div class="layer translit">
-        <span class="label">On the stone (transliterated)</span>
-        <span class="text">${s.transliteration.split(" ").map(t => `<span class="tok">${escapeHtml(t)}</span>`).join(" ")}</span>
+        <span class="label">${isStone ? "On the stone" : "On the object"} (transliterated)</span>
+        <span class="text">${(s.transliteration || "").split(" ").map(t => `<span class="tok">${escapeHtml(t)}</span>`).join(" ")}</span>
       </div>
       <div class="layer">
         <span class="label">Normalised as
@@ -677,35 +650,44 @@ function renderCards(stones) {
         </span>
         <span class="text">${escapeHtml(s[layerChoice])}</span>
       </div>
-      <div class="facts">
-        <span>Carver: ${escapeHtml(s.carvers.join(" / ") || "unknown")}</span>
-        <span>${s.original_site === true ? "Stands in its original place"
-              : s.original_site === false ? "Moved from its original place" : ""}</span>
-      </div>
+      ${s.note ? `<p class="note">${escapeHtml(s.note)}</p>` : ""}
+      ${facts ? `<div class="facts">${facts}</div>` : ""}
       <div class="cite">
         Runic inscription ${escapeHtml(s.id)} in the latest (2020) edition of Samnordisk runtextdatabas,
         Institutionen för nordiska språk, Uppsala universitet.
         <a class="uri" href="${escapeHtml(s.uri)}" title="${escapeHtml(s.uri)}" target="_blank" rel="noopener">Runor ↗</a>
       </div>
-    </article>`).join("");
-  const box = document.getElementById("cards");
-  box.innerHTML = html;
+    </article>`;
+}
 
-  box.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("button, a")) return;
-      select(card.dataset.id, true);
+// Runestones go under "The stones"; inscriptions on other objects under
+// "Other runic inscriptions". Within each group they are in ID order.
+function renderCards(stones) {
+  const groups = [
+    ["cards", stones.filter(s => s.object === "runestone")],
+    ["cards-other", stones.filter(s => s.object !== "runestone")],
+  ];
+  for (const [boxId, list] of groups) {
+    const box = document.getElementById(boxId);
+    box.innerHTML = list.map(cardHtml).join("");
+    box.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("button, a")) return;
+        select(card.dataset.id, true);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") select(card.dataset.id, true);
+      });
     });
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") select(card.dataset.id, true);
+    box.querySelectorAll(".tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        layerChoice = btn.dataset.layer;
+        renderCards(stones);
+      });
     });
-  });
-  box.querySelectorAll(".tabs button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      layerChoice = btn.dataset.layer;
-      renderCards(stones);
-    });
-  });
+  }
+  // Hide the "other inscriptions" section if a chapter has none.
+  document.getElementById("other-inscriptions").hidden = groups[1][1].length === 0;
 }
 
 let STONES = [];
@@ -713,7 +695,7 @@ let STONES = [];
 function select(id, fly) {
   activeId = id;
   renderCards(STONES);
-  gOverlay.selectAll(".stone").attr("class", d => "stone" + (d.id === activeId ? " active" : ""));
+  gOverlay.selectAll(".stone").attr("class", markerClass);
   const stone = STONES.find(s => s.id === id);
   // On phones the map has scrolled out of view, so show the stone in the large map.
   if (fly && window.matchMedia("(max-width: 900px)").matches) setMapOpen(true);
@@ -727,12 +709,17 @@ function select(id, fly) {
 // ---------------------------------------------------------------
 // Start
 // ---------------------------------------------------------------
+// The inscriptions come from frisia.json, which the Rust parser writes from
+// data/export.txt and data/inscriptions.csv (rows whose chapter is "frisia").
 async function loadStones() {
   try {
     const res = await fetch("frisia.json");
     if (res.ok) return await res.json();
-  } catch (e) { /* opened without a server: use the fallback */ }
-  return FALLBACK_STONES;
+  } catch (e) { /* opened as a file, without a web server */ }
+  document.getElementById("cards").innerHTML =
+    "<p>The inscriptions could not be loaded. If you opened this page as a file, start a local web server " +
+    "(see the README).</p>";
+  return [];
 }
 
 async function loadLand() {

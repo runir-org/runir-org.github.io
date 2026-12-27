@@ -14,3 +14,30 @@ Frísa gi[ldar] ... þessar eptir Albóð, félaga Slóða. Kristr hinn helgi hj
 
 U 391 $ 
 The Frisian guild-brothers ... these in memory of Albóð, Slóði's partner. May the holy Christ help his spirit. Þorbjôrn carved.
+
+
+N 540
+§A furu- trikia frislats a §B uit auk uiks fotum uir skiftum
+§A Fóru[m] drengja Fríslands á §B vit, ok vígs fôtum vér skiptum.
+§A Fóru[m] drengja Fríslands á §B vit, ok vígs fôtum vér skiptum.
+
+N 540
+§A We travelled to meet the valiant men of Frisia §B (and) we divided the spoils of the fight.
+
+
+IR 6
+§A so[þ]r miþ [f]ris... §B ...u(m)-oþ · sis : is-m--...
+§A Saðr(?) með(?) frís[um](?). §B ... ... ...
+§A Saðr(?) með(?) frís[um](?). §B ... ... ...
+
+IR 6
+§A A truthful man among the Frisians. §B ...
+
+
+DR 224
++ {BONDO FRISO ME FECIT ¶ ESGERVS RØTH ME FECIT : FIERI} ¶ fuþorkhniastblmR ???
+{Bondo Friso me fecit Esgervs Røth me fecit. Fieri} <fuþorkhniastblmR> ...
+{Bondo Friso me fecit Esgervs Røth me fecit. Fieri} <fuþorkhniastblmR> ...
+
+DR 224
+{Bondo (the) Frisian made me, Esgervs Red had me made.} <fuþorkhniastblmʀ> ...

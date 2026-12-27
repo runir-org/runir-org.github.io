@@ -26,10 +26,12 @@ jobs:
       - name: Test the parser
         run: cargo test --manifest-path runparse/Cargo.toml
 
-      - name: Build frisia/frisia.json
-        run: >
-          cargo run --release --manifest-path runparse/Cargo.toml --
-          data/export.txt data/stones.csv frisa > site/frisia/frisia.json
+      - name: Build the JSON files from data/
+        run: |
+          cargo build --release --manifest-path runparse/Cargo.toml
+          P=runparse/target/release/runparse
+          $P data/export.txt data/inscriptions.csv --chapter frisia > site/frisia/frisia.json
+          $P data/export.txt data/inscriptions.csv --all > site/inscriptions.json
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
