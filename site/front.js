@@ -9,7 +9,7 @@ const CHAPTERS = [
   { name: "Grikkland",  at: [28.97, 41.01], href: "greece/", chapter: "greece", dx: 0, dy: 22, anchor: "middle" },
   // Garðar was the whole land of the Rus'; the marker stands roughly between Novgorod and Kyiv.
   { name: "Garðar",     at: [31.0, 55.0],  href: "garthar/", chapter: "garthar", dx: 10, dy: 5, anchor: "start" },
-  { name: "Serkland",   at: [52, 35.5],   dx: 0,   dy: 22, anchor: "middle" },  // south of the Caspian, on land
+  { name: "Serkland",   at: [52, 35.5],   href: "serkland/", chapter: "serkland", dx: 0, dy: 22, anchor: "middle" },  // south of the Caspian, on land
 ];
 // Where the inscriptions of the written chapters were found. inscriptions.json is
 // written by the Rust parser from data/inscriptions.csv (runparse --all), so a new
