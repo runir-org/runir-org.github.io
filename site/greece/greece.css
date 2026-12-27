@@ -1,0 +1,242 @@
+  :root {
+    --sea: #1d2b36;
+    --sea-line: #2a3c49;
+    --land: #c9bfa8;
+    --land-edge: #a99f88;
+    --ink: #2b2622;
+    --paper: #f4efe4;
+    --card: #fffdf8;
+    --muted: #6f665c;
+    --accent: #a6402b;      /* the red of painted runes */
+    --accent-soft: #e9d3c9;
+    --link: #3d6b85;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+  }
+  header {
+    padding: 1.2rem 1.5rem 0.8rem;
+    border-bottom: 1px solid #ddd3c2;
+  }
+  header .site a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  header .site a:hover { color: var(--ink); text-decoration: underline; }
+  header .site { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  header .kicker { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  header h1 { margin: 0.1rem 0 0.3rem; font-size: 1.7rem; font-weight: normal; }
+  header p { margin: 0; color: var(--muted); max-width: 46rem; }
+
+  /* One layout for the whole page: a main column (the stones, then the reading) and a narrow
+     rail on the right with a small map that stays in view. The map can be enlarged.
+     The header and footer use the same left edge as the main column. */
+  header, footer { padding-left: max(1.5rem, calc((100% - 70rem) / 2 + 1.5rem));
+                   padding-right: max(1.5rem, calc((100% - 70rem) / 2 + 1.5rem)); }
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) minmax(16rem, 22rem);
+    justify-content: space-between;
+    gap: 2.5rem;
+    max-width: 70rem; margin: 0 auto; padding: 1.2rem 1.5rem 2rem;
+    align-items: start;
+  }
+  .rail { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+  .onpage a[aria-current="true"] { color: var(--ink); font-weight: bold; text-decoration: none; }
+  #map-wrap {
+    position: relative; height: 22rem;
+    background: var(--sea); overflow: hidden; border-radius: 4px;
+  }
+  .map-caption { font-size: 0.78rem; color: var(--muted); margin: 0.4rem 0 0; }
+  .map-caption b { font-weight: normal; color: var(--ink); }
+
+  /* The enlarged map: the same map, fixed over the page with a dark backdrop. */
+  body.map-open { overflow: hidden; }
+  body.map-open #map-wrap { position: fixed; inset: 3vh 3vw; height: auto; z-index: 100; border-radius: 6px; }
+  .map-backdrop { display: none; position: fixed; inset: 0; z-index: 99; background: rgba(24, 22, 20, 0.8); }
+  body.map-open .map-backdrop { display: block; }
+  .map-note-large { display: none; }
+  body.map-open .map-note-large {
+    display: block; position: absolute; left: 0.8rem; bottom: 0.8rem; max-width: calc(100% - 1.6rem);
+    color: #e6edf1; font-size: 0.85rem; background: rgba(29, 43, 54, 0.85);
+    padding: 0.35rem 0.6rem; border-radius: 3px; pointer-events: none;
+  }
+  /* The small map is a locator: a click enlarges it, so show a zoom-in cursor. */
+  body:not(.map-open) #map { cursor: zoom-in; }
+  body:not(.map-open) #map .stone { cursor: pointer; }
+
+  @media (pointer: coarse) { .zoom-buttons button { width: 44px; height: 44px; } }
+
+  /* Narrow screens: one column, the map (not sticky) first. */
+  @media (max-width: 900px) {
+    .chapter { grid-template-columns: 1fr; gap: 1.2rem; }
+    .rail { position: static; order: -1; }
+    #map-wrap { height: 45vh; }
+    .onpage ul, .onpage li { display: inline; }
+    .onpage li + li::before { content: " · "; }
+  }
+  /* pan-y: a one-finger swipe over the map scrolls the page; the map zooms with two fingers. */
+  #map { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+  #map:active { cursor: grabbing; }
+  .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .graticule { fill: none; stroke: var(--sea-line); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .arc { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+  .region { fill: var(--accent); fill-opacity: 0.12; stroke: var(--accent); stroke-opacity: 0.5; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .place-label { font: italic 15px Georgia, serif; fill: #4a3f36; paint-order: stroke; stroke: var(--land); stroke-width: 3px; }
+  .stone { cursor: pointer; }
+  .stone circle { fill: var(--accent); stroke: var(--card); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .stone.active circle { fill: #fff; stroke: var(--accent); stroke-width: 3; }
+  /* Inscriptions on other objects than runestones: an open ring instead of a dot. */
+  .stone.other circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+  .stone.other.active circle { fill: var(--accent); stroke: #fff; }
+  .group { margin-top: 1.8rem; }
+  .group h2 { font-weight: normal; font-size: 1.4rem; margin: 0 0 0.4rem; }
+  .group .refs { font-size: 0.78rem; color: var(--muted); padding-left: 1.2rem; }
+  .group .refs a { color: var(--link); }
+  .card .meta { color: var(--muted); font-size: 0.85rem; margin: 0.1rem 0 0.4rem; }
+  .card .note { font-size: 0.95rem; margin: 0.6rem 0 0.2rem; }
+  .dorestad { fill: #4a3f36; }
+  .map-note {
+    position: absolute; left: 0.8rem; bottom: 0.8rem; max-width: 34rem; margin-right: 0.8rem;
+    color: #e6edf1; font-size: 0.8rem; pointer-events: none;
+    background: rgba(29, 43, 54, 0.85); padding: 0.35rem 0.6rem; border-radius: 3px;
+  }
+  .map-note b { color: #fff; font-weight: normal; }
+  .zoom-buttons { position: absolute; top: 0.6rem; right: 0.6rem; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
+  /* 36 px with a mouse; 44 px, a comfortable finger size, on touch screens. */
+  .zoom-buttons button {
+    width: 36px; height: 36px; font-size: 1.1rem; border: 0; border-radius: 4px;
+    background: var(--card); color: var(--ink); cursor: pointer;
+  }
+
+  #stones h2 { font-weight: normal; font-size: 1.4rem; margin: 0 0 0.4rem; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid #e2d8c6;
+    border-left: 4px solid transparent;
+    border-radius: 4px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+  }
+  .card.active { border-left-color: var(--accent); }
+  .card h3 { margin: 0; font-size: 1.1rem; font-weight: normal; }
+  .card h3 .id { color: var(--accent); margin-right: 0.4rem; }
+  .card .where { color: var(--muted); font-size: 0.9rem; margin: 0.1rem 0 0.6rem; }
+  .photo { margin: 0.5rem 0 0.7rem; }
+  .photo img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  /* Wider screens: the photo sits beside the text instead of above it. */
+  @media (max-width: 719px) {
+    .photo img { width: auto; max-width: 100%; max-height: 260px; }   /* phones: keep tall photos short */
+  }
+  @media (min-width: 720px) {
+    .photo { float: right; width: 12rem; margin: 0.2rem 0 0.6rem 1.1rem; }
+    .card .cite, .card .facts { clear: right; }
+  }
+  .photo figcaption { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+  .photo figcaption a { color: var(--link); }
+  .layer { margin: 0.45rem 0; }
+  .layer .label { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .layer .text { font-size: 0.98rem; }
+  .layer.translit .text { font-family: "Courier New", monospace; font-size: 0.85rem; overflow-wrap: break-word; }
+  .layer.translit .tok { white-space: nowrap; }   /* lines break between words, never inside one */
+  .layer.english .text { font-style: italic; font-size: 1.05rem; }
+  .tabs { display: inline-flex; gap: 4px; margin-left: 0.4rem; vertical-align: middle; flex-wrap: wrap; }
+  .tabs button {
+    font: inherit; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 3px;
+    border: 1px solid #d9cfbd; background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .tabs button { font-size: 0.72rem; padding: 0.1rem 0.45rem; letter-spacing: normal; text-transform: none; }
+  .tabs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); border-color: #cfb5a9; }
+  .facts { font-size: 0.85rem; color: var(--muted); margin-top: 0.7rem; }
+  .facts span { display: inline-block; margin-right: 0.8rem; }
+  .cite { font-size: 0.75rem; color: var(--muted); margin-top: 0.6rem; border-top: 1px dashed #e2d8c6; padding-top: 0.5rem; }
+  .cite a { color: var(--link); word-break: break-all; }
+
+  .evidence {
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    margin: 1.2rem 0;
+    font-size: 0.93rem;
+  }
+  .evidence h3 { margin: 0 0 0.3rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: normal; color: var(--accent); }
+  .evidence p { margin: 0.35rem 0; }
+
+  .reading { padding-top: 0.5rem; }
+  .reading h2 { font-weight: normal; font-size: 1.4rem; }
+  .reading .context section p, .reading .evidence p, .reading .inscriptions .note { font-size: 1rem; }
+  .reading .legend { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
+  .onpage { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+  .onpage ul { list-style: none; margin: 0.3rem 0 0; padding: 0; }
+  .onpage li { margin: 0.2rem 0; }
+  .onpage a { color: var(--link); white-space: nowrap; }
+  /* Instructions differ for mouse and touch screens. */
+  .touch { display: none; }
+  @media (pointer: coarse) { .mouse { display: none; } .touch { display: inline; } }
+  /* Database links show a short word; the full address appears on hover and when printed. */
+  a.uri { white-space: nowrap; }
+  @media print {
+    a.uri::after { content: " (" attr(href) ")"; white-space: normal; }
+    .rail { display: none; }
+    .chapter { display: block; }
+  }
+  [id] { scroll-margin-top: 1rem; }
+  .hint { font-size: 0.85rem; color: var(--muted); margin: -0.3rem 0 0.8rem; }
+  button:focus-visible, a:focus-visible, .card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+  /* Background section: each block is labelled by the kind of evidence it rests on. */
+  .context { margin-top: 1.8rem; }
+  .context h2 { margin-bottom: 0.3rem; }
+  .context .intro { font-size: 0.93rem; color: var(--muted); margin: 0 0 0.8rem; }
+  .context section { margin: 0 0 1rem; padding-left: 0.8rem; border-left: 3px solid #d9cfbd; }
+  /* Interpretation is shaded, so it stands apart from the evidence blocks. */
+  .context section.inferred { border-left-color: var(--accent); background: rgba(166, 64, 43, 0.06); padding: 0.6rem 0.9rem; }
+  .context h3 { margin: 0 0 0.25rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: normal; color: var(--muted); }
+  .context p { margin: 0.35rem 0; font-size: 0.93rem; }
+  .context .refs { font-size: 0.78rem; color: var(--muted); }
+  .context .refs li { margin: 0.25rem 0; }
+  .context .refs a { color: var(--link); }
+
+  .inscriptions article { margin: 0 0 1.1rem; padding-top: 0.9rem; border-top: 1px solid #ddd3c2; }
+  .inscriptions h3 { margin: 0 0 0.2rem; font-size: 1rem; font-weight: normal; text-transform: none; letter-spacing: normal; color: var(--ink); }
+  .inscriptions h3 .id { color: var(--accent); margin-right: 0.35rem; }
+  .inscriptions .meta { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.35rem; }
+  .inscriptions .runes { font-family: "Courier New", monospace; font-size: 0.85rem; overflow-wrap: anywhere; margin: 0.2rem 0; }
+  .inscriptions .tr { font-style: italic; margin: 0.2rem 0; font-size: 0.93rem; }
+  .inscriptions .cite { font-size: 0.75rem; color: var(--muted); overflow-wrap: anywhere; }
+
+  footer { padding: 1rem 1.5rem 2rem; font-size: 0.78rem; color: var(--muted); border-top: 1px solid #ddd3c2; }
+  footer a { color: var(--link); }
+
+/* Text size: --text-scale is set by textsize.js (1, 1.15 or 1.3). Phones start a little larger. */
+html { font-size: calc(100% * var(--text-scale, 1)); }
+@media (max-width: 600px) { html { font-size: calc(112.5% * var(--text-scale, 1)); } }
+.textsize {
+  font: inherit; line-height: 1; cursor: pointer; color: var(--muted);
+  background: none; border: 1px solid var(--rule, #ddd3c2); border-radius: 4px;
+  min-width: 44px; min-height: 36px; padding: 0.2rem 0.5rem; margin-left: 0.6rem;
+}
+.textsize:hover, .textsize:focus-visible { color: var(--ink); border-color: var(--muted); }
+.textsize .small { font-size: 0.8em; }
+.textsize .big { font-size: 1.15em; }
+  header .site .textsize { float: right; margin-top: -0.35rem; letter-spacing: normal; }
+
+/* Greece: compact cards with the runes behind a button */
+.card.compact .layer.english .text { font-size: 1rem; }
+.card .lost { font-size: 0.85rem; color: var(--accent); margin: 0 0 0.4rem; }
+details.more { margin: 0.5rem 0 0.2rem; }
+details.more summary {
+  cursor: pointer; font-size: 0.8rem; color: var(--link); letter-spacing: 0.04em;
+  list-style-position: inside; padding: 0.2rem 0;
+}
+details.more[open] summary { margin-bottom: 0.4rem; }
+.group h2 .count { color: var(--muted); font-size: 0.9rem; }
+.dest { fill: var(--accent); stroke: var(--card); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.region-label { font-size: 17px; letter-spacing: 0.06em; }
+/* The small map is a locator: find spots crowd together in central Sweden there, so their
+   names show only on the enlarged map. */
+body:not(.map-open) .spot-label { display: none; }
