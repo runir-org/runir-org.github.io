@@ -19,21 +19,21 @@
     background: var(--paper);
     line-height: 1.5;
   }
-  header {
+  .chapter-head {
     padding: 1.2rem 1.5rem 0.8rem;
     border-bottom: 1px solid #ddd3c2;
   }
-  header .site a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  header .site a:hover { color: var(--ink); text-decoration: underline; }
-  header .site { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  header .kicker { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
-  header h1 { margin: 0.1rem 0 0.3rem; font-size: 1.7rem; font-weight: normal; }
-  header p { margin: 0; color: var(--muted); max-width: 46rem; }
+  .chapter-head .site a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .chapter-head .site a:hover { color: var(--ink); text-decoration: underline; }
+  .chapter-head .site { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .chapter-head .kicker { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .chapter-head h1 { margin: 0.1rem 0 0.3rem; font-size: 1.7rem; font-weight: normal; }
+  .chapter-head p { margin: 0; color: var(--muted); max-width: 46rem; }
 
   /* One layout for the whole page: a main column (the stones, then the reading) and a narrow
      rail on the right with a small map that stays in view. The map can be enlarged.
-     The header and footer use the same left edge as the main column. */
-  header, footer { padding-left: max(1.5rem, calc((100% - 70rem) / 2 + 1.5rem));
+     The chapter intro and footer use the same left edge as the main column. */
+  .chapter-head, footer { padding-left: max(1.5rem, calc((100% - 70rem) / 2 + 1.5rem));
                    padding-right: max(1.5rem, calc((100% - 70rem) / 2 + 1.5rem)); }
   .chapter {
     display: grid;
@@ -223,4 +223,4 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
 .textsize:hover, .textsize:focus-visible { color: var(--ink); border-color: var(--muted); }
 .textsize .small { font-size: 0.8em; }
 .textsize .big { font-size: 1.15em; }
-  header .site .textsize { float: right; margin-top: -0.35rem; letter-spacing: normal; }
+  .chapter-head .site .textsize { float: right; margin-top: -0.35rem; letter-spacing: normal; }
