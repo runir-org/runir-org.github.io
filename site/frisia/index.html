@@ -37,18 +37,23 @@
   header h1 { margin: 0.2rem 0 0.3rem; font-size: 1.7rem; font-weight: normal; }
   header p { margin: 0; color: var(--muted); max-width: 46rem; }
 
+  /* Top: map and stone cards side by side. The map is capped in height and stays in view
+     ("sticky") while the cards beside it scroll past. Below: the reading sections, full width. */
   main {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+    align-items: start;
     gap: 0;
-    min-height: calc(100vh - 120px);
+  }
+  #map-wrap {
+    position: sticky; top: 0;
+    height: min(66vh, 560px);
+    background: var(--sea); overflow: hidden;
   }
   @media (max-width: 860px) {
     main { grid-template-columns: 1fr; }
-    #map-wrap { height: 60vh; }
+    #map-wrap { position: relative; height: 50vh; }
   }
-
-  #map-wrap { position: relative; background: var(--sea); overflow: hidden; }
   #map { width: 100%; height: 100%; display: block; cursor: grab; }
   #map:active { cursor: grabbing; }
   .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
@@ -71,8 +76,7 @@
     background: var(--card); color: var(--ink); cursor: pointer;
   }
 
-  aside { padding: 1.2rem 1.4rem 2rem; overflow-y: auto; max-height: calc(100vh - 120px); }
-  @media (max-width: 860px) { aside { max-height: none; } }
+  aside { padding: 1.2rem 1.4rem 0.5rem; }
   aside h2 { font-weight: normal; font-size: 1.25rem; margin: 0 0 0.6rem; }
 
   .card {
@@ -113,6 +117,10 @@
   }
   .evidence h3 { margin: 0 0 0.3rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: normal; color: var(--accent); }
   .evidence p { margin: 0.35rem 0; }
+
+  .reading { max-width: 46rem; margin: 0 auto; padding: 0.5rem 1.5rem 2rem; }
+  .reading h2 { font-weight: normal; font-size: 1.4rem; }
+  .reading .context p, .reading .evidence p { font-size: 1rem; }
 
   /* Background section: each block is labelled by the kind of evidence it rests on. */
   .context { margin-top: 1.8rem; }
@@ -162,6 +170,10 @@
     <h2>The stones</h2>
     <div id="cards"></div>
 
+  </aside>
+</main>
+
+<div class="reading">
     <div class="evidence">
       <h3>Myth or evidence?</h3>
       <p><strong>Were they really Frisians?</strong> <em>Frísa gildar</em> means “the Frisians’ guild”, but the
@@ -173,8 +185,9 @@
 
     <div class="context inscriptions">
       <h2>Other runic inscriptions that name Frisians</h2>
-      <p class="intro">The two Sigtuna stones are the only runestones known to name Frisians. Three inscriptions on
-        other objects do too, from northern Norway, Viking-Age Dublin and medieval Denmark.</p>
+      <p class="intro">Besides the two Sigtuna stones, a search of the runic database finds three more
+        inscriptions that name Frisians, all on other objects: from northern Norway, Viking-Age Dublin
+        and medieval Denmark.</p>
 
       <article>
         <h3><span class="id">N 540</span>Senja, northern Norway</h3>
@@ -190,9 +203,9 @@
         <h3><span class="id">IR 6</span>Christ Church Place, Dublin</h3>
         <p class="meta">Wooden plane · 725–1100 · National Museum of Ireland</p>
         <p class="runes">so[þ]r miþ [f]ris… · …u(m)-oþ · sis : is-m--…</p>
-        <p class="tr">“A truthful man among the Frisians(?) …”</p>
-        <p>A carpenter’s tool from Viking-Age Dublin. Much of the reading is uncertain, including whether it really
-          names the Frisians.</p>
+        <p class="tr">“A truthful man among the Frisians. …”</p>
+        <p>A carpenter’s tool from Viking-Age Dublin. The database marks all three words of the reading
+          <em>Saðr(?) með(?) frís[um](?)</em> as uncertain, so it may not name the Frisians at all; the rest is unread.</p>
         <p class="cite">Runic inscription IR 6 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a href="http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e">http://kulturarvsdata.se/uu/srdb/221bfb79-230f-4d7c-8a48-12b8dfa6fd0e</a></p>
       </article>
 
@@ -201,9 +214,10 @@
         <p class="meta">Granite baptismal font · 1250–1275 · still in the church</p>
         <p class="runes">BONDO FRISO ME FECIT · ESGERVS RØTH ME FECIT FIERI · fuþorkhniastblmʀ …</p>
         <p class="tr">“Bondo (the) Frisian made me, Esgervs Red had me made.”</p>
-        <p>Medieval, long after the Viking Age, and in Latin, carved in Latin capitals: the craftsman Bondo, probably
-          called “the Frisian” for where he came from, and the donor Esger Rød. After it comes a row of runes, the
-          “golden numbers” used to work out dates in the church calendar.</p>
+        <p>Medieval, long after the Viking Age, and in Latin, carved in Latin capitals: the stonemason Bondo,
+          probably called “the Frisian” for where he came from, and the donor Esger Rød. Bondo signed two more fonts
+          in southern Zealand, at Kastrup and Lundby. Below the Latin come the runic alphabet and three extra signs,
+          used together as a calendar for working out the date of Easter.</p>
         <p class="cite">Runic inscription DR 224 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för nordiska språk, Uppsala universitet. <a href="http://kulturarvsdata.se/uu/srdb/56b5e7f4-7489-4a8c-affe-855e0084cb99">http://kulturarvsdata.se/uu/srdb/56b5e7f4-7489-4a8c-affe-855e0084cb99</a></p>
       </article>
 
@@ -211,8 +225,10 @@
         <li>N. L. IJssennagger, <em>Friends, Vassals or Foes: Relations and their representations between Frisians and
           Scandinavians in the Viking Age</em> (MA thesis, University of Groningen, 2010), excerpt at
           <a href="https://www.medievalists.net/2017/03/friends-vassals-foes-relations-representations-frisians-scandinavians-viking-age/">Medievalists.net</a>.</li>
-        <li>Danske Runeindskrifter, “Bårse-font”,
-          <a href="http://runer.ku.dk/VisGenstand.aspx?Titel=B%c3%a5rse-font">runer.ku.dk</a>.</li>
+        <li>On the Bårse font: Danske Runeindskrifter, “Bårse-font”,
+          <a href="http://runer.ku.dk/VisGenstand.aspx?Titel=B%c3%a5rse-font">runer.ku.dk</a>;
+          <a href="https://trap.lex.dk/B%C3%A5rsefonten">Trap Danmark, “Bårsefonten”</a>;
+          <a href="https://weilbach.lex.dk/Friser_Bonde">Weilbachs Kunstnerleksikon, “Friser Bonde”</a>.</li>
       </ul>
     </div>
 
@@ -340,8 +356,7 @@
           <a href="https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/1681/2913/129473">Propylaeum (open access)</a>.</li>
       </ul>
     </div>
-  </aside>
-</main>
+</div>
 
 <footer>
   Runic texts, translations, coordinates and identifiers: Samnordisk runtextdatabas (2020 edition),
