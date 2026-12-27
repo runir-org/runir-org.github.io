@@ -3,7 +3,7 @@
 // which end of the label sits at that point.
 const CHAPTERS = [
   { name: "Frísir",     at: [5.6, 52.9],   href: "frisia/", chapter: "frisia", dx: 0, dy: -14, anchor: "middle" },
-  { name: "England",    at: [-1.5, 52.6],  dx: 0,   dy: -14, anchor: "middle",
+  { name: "England",    at: [-1.5, 52.6],  href: "england/", chapter: "england", dx: 0,   dy: -14, anchor: "middle",
     narrow: { dx: -9, dy: 5, anchor: "end" } },
   { name: "Eistland, Virland", at: [25.8, 58.9], dx: 10, dy: 5, anchor: "start" },
   { name: "Grikkland",  at: [28.97, 41.01], href: "greece/", chapter: "greece", dx: 0, dy: 22, anchor: "middle" },
