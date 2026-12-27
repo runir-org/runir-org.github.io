@@ -52,3 +52,19 @@ footer.site-footer {
   border-top: 1px solid var(--rule);
 }
 footer.site-footer p { margin: 0.3rem 0; max-width: 60rem; }
+
+/* Text size: --text-scale is set by textsize.js (1, 1.15 or 1.3). Phones start a little larger. */
+html { font-size: calc(100% * var(--text-scale, 1)); }
+@media (max-width: 600px) { html { font-size: calc(112.5% * var(--text-scale, 1)); } }
+.textsize {
+  font: inherit; line-height: 1; cursor: pointer; color: var(--muted);
+  background: none; border: 1px solid var(--rule, #ddd3c2); border-radius: 4px;
+  min-width: 44px; min-height: 36px; padding: 0.2rem 0.5rem; margin-left: 0.6rem;
+}
+.textsize:hover, .textsize:focus-visible { color: var(--ink); border-color: var(--muted); }
+.textsize .small { font-size: 0.8em; }
+.textsize .big { font-size: 1.15em; }
+/* At large text sizes on a phone, let the header wrap instead of running off the screen. */
+.site-header, .site-header nav { flex-wrap: wrap; align-items: center; row-gap: 0.4rem; }
+/* Long web addresses in the text may break across lines rather than widen the page. */
+p, li { overflow-wrap: break-word; }
