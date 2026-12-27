@@ -43,3 +43,14 @@ cargo test --manifest-path runparse/Cargo.toml
 - Runic data (`data/` and the generated JSON): derived from Samnordisk runtextdatabas
   (2020 edition), Institutionen för nordiska språk, Uppsala universitet, under the
   Open Database License (ODbL). See `data/LICENSE.md`.
+
+## Security
+
+Each page carries a Content Security Policy in a `<meta>` tag. It lets the browser load only
+this site's own files, plus D3, topojson and the map coastlines from `cdn.jsdelivr.net`.
+That is why every page's script and styles live in their own `.js` and `.css` files: the policy
+blocks scripts and styles written inline in the HTML.
+
+To use something from another site (for example GoatCounter), add its address to the policy on
+every page, or the browser will block it. GitHub Pages does not let us set server headers, so
+HSTS, `X-Frame-Options` and `X-Content-Type-Options` cannot be added while the site is hosted there.

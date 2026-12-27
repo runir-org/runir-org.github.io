@@ -1,0 +1,103 @@
+// Places named on the stones. Coordinates are only the rough centre of a
+// region. "dx"/"dy" move the label so labels don't overlap; "anchor" sets
+// which end of the label sits at that point.
+const CHAPTERS = [
+  { name: "Frísir",     at: [5.6, 52.9],   href: "frisia/", chapter: "frisia", dx: 0, dy: -14, anchor: "middle" },
+  { name: "England",    at: [-1.5, 52.6],  dx: 0,   dy: -14, anchor: "middle",
+    narrow: { dx: -9, dy: 5, anchor: "end" } },
+  { name: "Eistland, Virland", at: [25.8, 58.9], dx: 10, dy: 5, anchor: "start" },
+  { name: "Grikkland",  at: [28.97, 41.01], dx: 0,  dy: 22, anchor: "middle" },
+  { name: "Serkland",   at: [52, 35.5],   dx: 0,   dy: 22, anchor: "middle" },  // south of the Caspian, on land
+];
+// Where the inscriptions of the written chapters were found. inscriptions.json is
+// written by the Rust parser from data/inscriptions.csv (runparse --all), so a new
+// row there adds a dot here without changing this page.
+let FINDS = [];
+
+const svg = d3.select("#overview");
+
+// Group the find spots of live chapters by place, e.g. the two Sigtuna stones.
+function findSpots() {
+  const live = CHAPTERS.filter(c => c.chapter).map(c => c.chapter);
+  const finds = FINDS.filter(f => f.lat != null && f.lon != null && f.chapters.some(c => live.includes(c)));
+  return d3.groups(finds, f => f.map_label || f.place).map(([label, list]) => ({
+    label, list, chapter: CHAPTERS.find(c => list[0].chapters.includes(c.chapter)),
+    at: [d3.mean(list, f => f.lon), d3.mean(list, f => f.lat)],
+  }));
+}
+
+function draw(land) {
+  const box = svg.node().getBoundingClientRect();
+  const width = box.width, height = box.height;
+  svg.attr("viewBox", [0, 0, width, height]);
+  svg.selectAll("*").remove();
+
+  // Frame England to the Caspian and the Mediterranean to central Sweden, widened
+  // by itself to take in every find spot (Senja in northern Norway, for example).
+  const spots = findSpots();
+  const frame = { type: "MultiPoint",
+    coordinates: [[-7, 34], [55, 34], [55, 63], [-7, 63], ...spots.map(s => s.at)] };
+  const projection = d3.geoConicConformal()
+    .parallels([40, 60])
+    .rotate([-22, 0])
+    .fitExtent([[16, 36], [width - 16, height - 36]], frame);
+  const path = d3.geoPath(projection);
+
+  svg.append("path").attr("class", "graticule").attr("d", path(d3.geoGraticule().step([10, 10])()));
+  if (land) svg.append("path").attr("class", "land").attr("d", path(land));
+
+  // Find spots: small dots where inscriptions naming a place were found.
+  // Each links to its chapter. The label goes on the side facing away from the middle
+  // of the map, where it is less likely to run into a chapter's label.
+  for (const spot of spots) {
+    const [x, y] = projection(spot.at);
+    const g = svg.append("a").attr("href", spot.chapter.href).attr("class", "find");
+    g.append("circle").attr("cx", x).attr("cy", y).attr("r", 3);
+    const right = x >= width / 2;
+    g.append("text").attr("x", right ? x + 6 : x - 6).attr("y", y - 6)
+      .attr("text-anchor", right ? "start" : "end").text(spot.label);
+    g.append("title").text(`${spot.label}: ${spot.list.map(f => `${f.id} (${f.object})`).join(", ")} · names ${spot.chapter.name}`);
+  }
+
+  // On a narrow map, some labels move and the "planned" note is left out
+  // (the caption under the map says the same).
+  const narrow = width < 600;
+
+  for (const c of CHAPTERS) {
+    const [x, y] = projection(c.at);
+    const pos = (narrow && c.narrow) || c;
+    // A live chapter is a link; planned ones are plain groups.
+    const g = c.href
+      ? svg.append("a").attr("href", c.href).attr("class", "place live")
+      : svg.append("g").attr("class", "place");
+    g.append("circle").attr("class", "dot").attr("cx", x).attr("cy", y).attr("r", c.href ? 7 : 5);
+    const label = g.append("text")
+      .attr("x", x + pos.dx).attr("y", y + pos.dy).attr("text-anchor", pos.anchor).text(c.name);
+    if (!c.href && !narrow) label.append("tspan").attr("class", "soon").text(" · planned");
+
+    // Nudge a label back inside the map if it runs over an edge.
+    const b = label.node().getBBox();
+    const shift = Math.min(0, width - 6 - (b.x + b.width)) + Math.max(0, 6 - b.x);
+    if (shift) label.attr("x", x + pos.dx + shift);
+    g.append("title").text(c.href ? `${c.name}: read the chapter` : `${c.name}: chapter planned`);
+  }
+}
+
+async function start() {
+  try {
+    const res = await fetch("inscriptions.json");
+    if (res.ok) FINDS = await res.json();
+  } catch (e) { console.warn("Could not load inscriptions.json; drawing the map without find spots.", e); }
+  draw(null);  // draw markers at once, coastlines when they arrive
+  let land = null;
+  try {
+    const topo = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json",
+      { integrity: "sha256-6tX2gRnEmpJQkC59owO8sgk0G7uP7+c2mkObSLcEZYo=" });
+    land = topojson.feature(topo, topo.objects.land);
+  } catch (e) {
+    console.warn("Could not load the coastline; drawing the map without it.", e);
+  }
+  draw(land);
+  window.addEventListener("resize", () => draw(land));
+}
+start();
