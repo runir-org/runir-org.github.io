@@ -9,6 +9,10 @@ const CHAPTERS = [
   { name: "Grikkland",  at: [28.97, 41.01], href: "greece/", chapter: "greece", dx: 0, dy: 22, anchor: "middle" },
   // Garðar was the whole land of the Rus'; the marker stands roughly between Novgorod and Kyiv.
   { name: "Garðar",     at: [31.0, 55.0],  href: "garthar/", chapter: "garthar", dx: 10, dy: 5, anchor: "start" },
+  // The south: Langbarðaland (its marker in southern Italy) and Jerusalem link to one chapter.
+  { name: "Langbarðaland", at: [15.8, 41.0], href: "south/", chapter: "south", title: "the south (Langbarðaland, Rome, Jerusalem)",
+    dx: -10, dy: 5, anchor: "end" },
+  { name: "Jórsalir",   at: [35.22, 31.78], href: "south/", dx: 10, dy: 5, anchor: "start" },
   { name: "Serkland",   at: [52, 35.5],   href: "serkland/", chapter: "serkland", dx: 0, dy: 22, anchor: "middle" },  // south of the Caspian, on land
 ];
 // Where the inscriptions of the written chapters were found. inscriptions.json is
@@ -38,10 +42,11 @@ function draw(land) {
   svg.selectAll("*").remove();
 
   // Frame England to the Caspian and the Mediterranean to central Sweden, widened
-  // by itself to take in every find spot (Senja in northern Norway, for example).
+  // by itself to take in every chapter marker (Jerusalem, for example) and every find spot
+  // (Senja in northern Norway, for example).
   const spots = findSpots();
   const frame = { type: "MultiPoint",
-    coordinates: [[-7, 34], [55, 34], [55, 63], [-7, 63], ...spots.map(s => s.at)] };
+    coordinates: [[-7, 34], [55, 34], [55, 63], [-7, 63], ...CHAPTERS.map(c => c.at), ...spots.map(s => s.at)] };
   const projection = d3.geoConicConformal()
     .parallels([40, 60])
     .rotate([-22, 0])
@@ -58,7 +63,7 @@ function draw(land) {
     const [x, y] = projection(spot.at);
     const g = svg.append("a").attr("href", spot.chapter.href).attr("class", "find");
     g.append("circle").attr("cx", x).attr("cy", y).attr("r", 3);
-    g.append("title").text(`${spot.label}: ${spot.list.map(f => `${f.id} (${f.object})`).join(", ")} · names ${spot.chapter.name}`);
+    g.append("title").text(`${spot.label}: ${spot.list.map(f => `${f.id} (${f.object})`).join(", ")} · names ${spot.chapter.title || spot.chapter.name}`);
   }
 
   // On a narrow map, some labels move and the "planned" note is left out

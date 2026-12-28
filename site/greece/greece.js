@@ -182,7 +182,7 @@ const openIds = new Set();
 
 function cardHtml(s) {
   const isStone = s.object === "runestone";
-  const meta = [isStone ? "" : s.object, s.dating, s.kept_at ? `now in ${s.kept_at}` : ""]
+  const meta = [isStone ? "" : s.object, s.dating, keptAt(s.kept_at)]
     .filter(Boolean).join(" · ");
   const facts = [
     s.carvers.length ? `Carver: ${escapeHtml(s.carvers.join(" / "))}` : "",
@@ -366,3 +366,13 @@ async function start() {
 }
 
 start();
+
+// Where the object is kept now, for the card: "now in the Ashmolean Museum", but "now at
+// Orkesta church" or "now built into …" when the text starts with its own word for where,
+// and the text as it is when it already says "now" or tells a longer story ("taken to …").
+function keptAt(k) {
+  if (!k) return "";
+  if (/^(now|taken)\b/.test(k)) return k;
+  if (/^(at|in|on|by|near|outside|west|east|north|south|built)\b/.test(k)) return `now ${k}`;
+  return `now in ${k}`;
+}
