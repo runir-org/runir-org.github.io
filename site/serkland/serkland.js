@@ -117,7 +117,7 @@ function drawOverlay(stones) {
     .join("g")
     .attr("class", markerClass)
     .attr("transform", d => `translate(${projection([d.lon, d.lat])})`)
-    .on("click", (event, d) => select(d.id, true));
+    .on("click", (event, d) => openCards(stonesNear(d), false));
   marks.append("circle").attr("r", 6);
   marks.append("title").text(d => `${d.id} · ${d.object} · ${d.place}`);
   rescaleMarks(d3.zoomTransform(svg.node()).k);
@@ -197,7 +197,7 @@ function cardHtml(s) {
       : s.original_site === false ? "Moved from its original place" : "",
   ].filter(Boolean).map(f => `<span>${f}</span>`).join("");
   return `
-    <article class="card compact${s.id === activeId ? " active" : ""}" data-id="${escapeHtml(s.id)}" tabindex="0">
+    <article class="card compact" data-id="${escapeHtml(s.id)}">
       <h3><span class="id">${escapeHtml(s.id)}</span>${escapeHtml(s.place)}</h3>
       ${meta ? `<p class="meta">${escapeHtml(meta[0].toUpperCase() + meta.slice(1))}</p>` : ""}
       ${s.lost ? `<p class="lost">Lost: the text is known from older records.</p>` : ""}
@@ -230,57 +230,116 @@ function cardHtml(s) {
     </article>`;
 }
 
-// Cards are grouped by what the inscriptions say (the "group" column in inscriptions.csv).
-// Within each group they are in ID order.
+// The stones are listed by what the inscriptions say (the "group" column in inscriptions.csv),
+// one line each: the ID, where it was found, and the start of the English text. A line, or a
+// dot on the map, opens the full card in a window. Within each group they are in ID order.
 const GROUPS = { serkland: "cards-serkland", ingvar: "cards-ingvar", uncertain: "cards-uncertain" };
 
-function renderCards(stones) {
+// The start of the English text, cut at a space: "Tóla had this stone raised in memory of …"
+function gist(s, max = 80) {
+  const t = s.english || "";
+  if (t.length <= max) return t;
+  const cut = t.lastIndexOf(" ", max);
+  return t.slice(0, cut > 0 ? cut : max) + " …";
+}
+
+function rowHtml(s) {
+  return `<li><button type="button" class="row${s.id === activeId ? " active" : ""}" data-id="${escapeHtml(s.id)}">
+      <span class="id">${escapeHtml(s.id)}</span>
+      <span class="where">${escapeHtml(s.place)}${s.lost ? " (lost)" : ""}</span>
+      <span class="gist">${escapeHtml(gist(s))}</span>
+    </button></li>`;
+}
+
+function renderRows(stones) {
   for (const [group, boxId] of Object.entries(GROUPS)) {
     // Sort by ID the way people count: Sö 82 before Sö 170 (Swedish order puts Ö last).
     const list = stones.filter(s => (s.group || "other") === group)
       .sort((a, b) => a.id.localeCompare(b.id, "sv", { numeric: true }));
     const box = document.getElementById(boxId);
-    box.innerHTML = list.map(cardHtml).join("");
-    // Show how many cards each group has, e.g. "(20)".
+    box.innerHTML = `<ul class="stone-list">${list.map(rowHtml).join("")}</ul>`;
+    // Show how many stones each group has, e.g. "(17)".
     const count = document.querySelector(`[data-count="${group}"]`);
     if (count) count.textContent = `(${list.length})`;
-    box.querySelectorAll(".card").forEach(card => {
-      card.addEventListener("click", (e) => {
-        if (e.target.closest("button, a, summary, details")) return;
-        select(card.dataset.id, true);
-      });
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.target.closest("summary, button, a")) select(card.dataset.id, true);
-      });
-    });
-    box.querySelectorAll("details.more").forEach(d => {
-      d.addEventListener("toggle", () => {
-        if (d.open) openIds.add(d.dataset.id); else openIds.delete(d.dataset.id);
-      });
-    });
-    box.querySelectorAll(".tabs button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        layerChoice = btn.dataset.layer;
-        renderCards(stones);
-      });
+    box.querySelectorAll(".row").forEach(row => {
+      row.addEventListener("click", () => openCards([row.dataset.id], true));
     });
   }
+}
+
+// The card window is a <dialog>: the browser keeps keyboard focus inside it, closes it with
+// Escape, and puts the focus back on the line or dot that opened it.
+const dialog = document.getElementById("card-dialog");
+let shownIds = [];   // the stones in the window right now
+
+// The clicked stone first, then every other stone whose dot lies within 10 screen pixels of
+// it at the current zoom, in ID order. Dots that close overlap, so a reader could not click
+// the hidden ones: three fragments in Strängnäs Cathedral, or, on the overview, neighbouring
+// parishes. Zoomed in, they separate.
+function stonesNear(d) {
+  const k = d3.zoomTransform(svg.node()).k;
+  const [x, y] = projection([d.lon, d.lat]);
+  const near = STONES.filter(s => {
+    const [sx, sy] = projection([s.lon, s.lat]);
+    return s.id !== d.id && Math.hypot(sx - x, sy - y) * k < 10;
+  }).sort((a, b) => a.id.localeCompare(b.id, "sv", { numeric: true }));
+  return [d.id, ...near.map(s => s.id)];
+}
+
+// The window shows the card of the first stone in shownIds. Other stones whose dots overlap
+// it are listed below the card as lines; choosing one swaps the card.
+function renderDialog() {
+  const list = shownIds.map(id => STONES.find(s => s.id === id)).filter(Boolean);
+  const [first, ...others] = list;
+  // "Also at this place" only when they really share the place (e.g. Strängnäs Cathedral).
+  const samePlace = others.every(s => s.place === first.place);
+  dialog.setAttribute("aria-label", `Inscription ${first.id}`);
+  const body = dialog.querySelector(".dialog-body");
+  body.innerHTML = cardHtml(first) + (others.length ? `
+    <h3 class="also">${samePlace ? "Also at this place" : "Other inscriptions whose dots overlap here"}</h3>
+    ${samePlace ? "" : `<p class="dialog-note-small">Zoom in on the map to tell them apart.</p>`}
+    <ul class="stone-list">${others.map(rowHtml).join("")}</ul>` : "");
+  body.querySelectorAll("details.more").forEach(d => {
+    d.addEventListener("toggle", () => {
+      if (d.open) openIds.add(d.dataset.id); else openIds.delete(d.dataset.id);
+    });
+  });
+  body.querySelectorAll(".tabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      layerChoice = btn.dataset.layer;
+      renderDialog();
+    });
+  });
+  body.querySelectorAll(".row").forEach(row => {
+    row.addEventListener("click", () => {
+      const id = row.dataset.id;
+      shownIds = [id, ...shownIds.filter(x => x !== id)];
+      select(id, false);
+      renderDialog();
+      dialog.scrollTop = 0;
+      dialog.querySelector(".dialog-close").focus();
+    });
+  });
+}
+
+function openCards(ids, fly) {
+  if (!ids.length) return;
+  shownIds = ids;
+  select(ids[0], fly);
+  renderDialog();
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 let STONES = [];
 
 function select(id, fly) {
   activeId = id;
-  renderCards(STONES);
+  document.querySelectorAll(".row").forEach(r => r.classList.toggle("active", r.dataset.id === id));
   gOverlay.selectAll(".stone").attr("class", markerClass);
   const stone = STONES.find(s => s.id === id);
-  // On phones the map has scrolled out of view, so show the stone in the large map.
-  if (fly && window.matchMedia("(max-width: 900px)").matches) setMapOpen(true);
+  // From the list, move the small map to the stone (on phones it is out of view, which is fine).
   if (fly && stone) flyTo(stone);
-  const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
-  if (card && window.matchMedia("(min-width: 861px)").matches) {
-    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
 }
 
 // ---------------------------------------------------------------
@@ -348,7 +407,7 @@ async function start() {
   setupZoom();
   drawBase();
   drawOverlay(STONES);
-  renderCards(STONES);
+  renderRows(STONES);
 
   landFeature = await loadLand();
   drawBase();
@@ -368,8 +427,11 @@ async function start() {
   });
   document.querySelector(".map-backdrop").addEventListener("click", () => setMapOpen(false));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && document.body.classList.contains("map-open")) setMapOpen(false);
+    if (event.key === "Escape" && !dialog.open && document.body.classList.contains("map-open")) setMapOpen(false);
   });
+  dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+  // A click on the dark backdrop lands on the <dialog> element itself, not on its content.
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 }
 
 start();
