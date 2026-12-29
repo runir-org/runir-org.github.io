@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: only this site's own files, plus D3 and map data from jsDelivr, and GoatCounter may load.
+     See README "Security" before adding anything from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at; connect-src 'self' https://cdn.jsdelivr.net https://runir.goatcounter.com; img-src 'self' https://runir.goatcounter.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../textsize.js"></script>
+<link rel="icon" href="../favicon.png">
+<title>Runir · Across the Baltic: Eistland, Lífland and Finnland</title>
+<meta name="description" content="Runic inscriptions that name Estonia, Virland, Livonia, the Semigallians and Finland: men who died across the Baltic in the Viking Age.">
+<link rel="canonical" href="https://runir.org/eistland/">
+<link rel="stylesheet" href="../header.css">
+<link rel="stylesheet" href="../chapter.css">
+<link rel="stylesheet" href="eistland.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../"><img src="../owl.jpg" alt="">Runir</a>
+  <nav>
+    <a href="../#chapters">Chapters</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<div class="chapter-head">
+  <div class="site"><a href="../">Runir</a> · <a href="../#chapters">Chapters</a> · Eistland</div>
+  <p class="kicker"><i>Eistland, Lífland, Finnland</i> · Estonia, Livonia and Finland</p>
+  <h1>Across the Baltic</h1>
+  <p>Ten runic inscriptions name lands on the far side of the Baltic Sea: <i>Eistland</i>, Estonia; <i>Virland</i>,
+     its north-eastern coast; <i>Lífland</i>, Livonia; the Semigallians on the Gulf of Riga; <i>Finnland</i>; and
+     <i>Tafeistaland</i>, Tavastia. Nine of them remember men who died there. One remembers a man who often sailed a
+     costly cargo ship to the Semigallians, around the cape of Domesnes. Two may name the same leader, Freygeirr, one
+     in Livonia and one in Tavastia.</p>
+  <p class="status-note">The inscriptions are ready; the chapter text (written sources, archaeology and open questions) is in progress.</p>
+</div>
+
+<main class="chapter">
+  <div class="main-col">
+    <section id="estonia" class="group">
+      <h2>Eistland and Virland <span class="count" data-count="estonia"></span></h2>
+      <p class="hint"><span class="mouse">Select a line, or a dot on the map, to read the inscription. Click the map to enlarge it.</span><span class="touch">Tap a line, or a dot on the map, to read the inscription.</span>
+        The texts follow the database’s notation: [brackets] mark text restored or known from
+        older records, (?) an uncertain reading, and … runes that cannot be read.</p>
+      <p class="hint">Stones that name Estonia, or <i>Virland</i>, Virumaa on the north-eastern coast of Estonia.
+        U 439, whose last word may be Estonia or Serkland, is in the <a href="../serkland/">Serkland chapter</a>.</p>
+      <div id="cards-estonia"></div>
+    </section>
+
+    <section id="livonia" class="group">
+      <h2>Lífland and the Gulf of Riga <span class="count" data-count="livonia"></span></h2>
+      <p class="hint">Stones that name <i>Lífland</i>, Livonia, or the Semigallians (<i>Seimgalir</i>), south of the
+        Gulf of Riga, in present-day Latvia.</p>
+      <div id="cards-livonia"></div>
+    </section>
+
+    <section id="finland" class="group">
+      <h2>Finnland and Tafeistaland <span class="count" data-count="finland"></span></h2>
+      <p class="hint">Stones that name Finland, or <i>Tafeistaland</i>, Tavastia (Häme) in inner Finland. G 319 is a
+        grave slab from the 1200s, much later than the others.</p>
+      <div id="cards-finland"></div>
+    </section>
+  </div>
+
+  <aside class="rail" aria-label="Map and contents">
+    <div id="map-wrap">
+      <svg id="map" role="img" aria-label="Map of the places where inscriptions naming Estonia, Livonia and Finland were found, with dashed lines to those places"></svg>
+      <div class="zoom-buttons">
+        <button type="button" id="map-size" aria-label="Enlarge map" aria-expanded="false">⤢</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      </div>
+      <div class="map-note-large">The dashed lines show a connection named on the inscriptions, not routes
+        they describe. Esc or × closes the map.</div>
+    </div>
+    <div class="map-backdrop"></div>
+    <p class="map-caption">The dashed lines show a <b>connection named on the inscriptions</b>, not routes they
+      describe. The places named are regions: their markers are only rough centres.
+      <span class="mouse">Zoom with + and − or Ctrl + scroll.</span><span class="touch">Tap the map to enlarge it; zoom with two fingers.</span></p>
+    <nav class="onpage" aria-label="On this page">On this page:
+      <ul>
+        <li><a href="#estonia">Eistland and Virland</a></li>
+        <li><a href="#livonia">Lífland and the Gulf of Riga</a></li>
+        <li><a href="#finland">Finnland and Tafeistaland</a></li>
+      </ul>
+    </nav>
+  </aside>
+</main>
+
+<!-- The card window: filled by eistland.js when a line or a map dot is selected. -->
+<dialog id="card-dialog" aria-label="Inscription">
+  <button type="button" class="dialog-close" aria-label="Close">×</button>
+  <div class="dialog-body"></div>
+</dialog>
+
+<footer>
+  Found a mistake, or know a better source? <a href="mailto:feedback@runir.org?subject=Correction%3A%20Eistland%20chapter">Suggest a correction</a>.<br>
+  Runic texts, translations, coordinates and identifiers: Samnordisk runtextdatabas (2020 edition),
+  Institutionen för nordiska språk, Uppsala universitet, used under the
+  <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>.
+  Base map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), coastlines only,
+  without modern borders.
+  <a href="../about/">About Runir</a>
+</footer>
+
+<!-- Scripts are pinned to exact versions. "integrity" is a fingerprint of each file:
+     if jsDelivr ever served a different file, the browser would refuse to run it.
+     To upgrade, change the version and take the new fingerprint from
+     https://data.jsdelivr.com/v1/packages/npm/PACKAGE@VERSION?structure=flat ("sha256-" + hash). -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
+<script src="../chapter.js"></script>
+<script src="eistland.js"></script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data. -->
+<script data-goatcounter="https://runir.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>
