@@ -38,6 +38,7 @@ jobs:
           $P data/export.txt data/inscriptions.csv --chapter south > site/south/south.json
           $P data/export.txt data/inscriptions.csv --chapter eistland > site/eistland/eistland.json
           $P data/export.txt data/inscriptions.csv --chapter west > site/west/west.json
+          $P data/export.txt data/inscriptions.csv --chapter atlantic > site/atlantic/atlantic.json
           $P data/export.txt data/inscriptions.csv --all > site/inscriptions.json
 
       - uses: actions/configure-pages@v5
