@@ -15,6 +15,9 @@ const CHAPTERS = [
   { name: "Ísland, Grœnland", at: [-19.0, 64.9], href: "atlantic/", chapter: "atlantic",
     title: "the North Atlantic (the Faroe Islands, Iceland and Greenland)", frameFinds: false,
     dx: 10, dy: 5, anchor: "start" },
+  // What the stones don't say: the marker is in France, where Ög 83's <ualu> may point (Valland).
+  { name: "Valland?", at: [2.5, 47.3], href: "unsaid/", chapter: "unsaid",
+    title: "what the stones don’t say (France, Spain and America)", dx: 10, dy: 5, anchor: "start" },
   { name: "Grikkland",  at: [28.97, 41.01], href: "greece/", chapter: "greece", dx: 0, dy: 22, anchor: "middle" },
   // Garðar was the whole land of the Rus'; the marker stands roughly between Novgorod and Kyiv.
   { name: "Garðar",     at: [31.0, 55.0],  href: "garthar/", chapter: "garthar", dx: 10, dy: 5, anchor: "start" },

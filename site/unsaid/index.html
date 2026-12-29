@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: only this site's own files, plus D3 and map data from jsDelivr, and GoatCounter may load.
+     See README "Security" before adding anything from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at; connect-src 'self' https://cdn.jsdelivr.net https://runir.goatcounter.com; img-src 'self' https://runir.goatcounter.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../textsize.js"></script>
+<link rel="icon" href="../favicon.png">
+<title>Runir · What the stones don’t say: France, Spain and America</title>
+<meta name="description" content="The Norse raided Francia and Spain, settled Normandy and reached America, yet the runestones barely name these places. Three inscriptions that come close: Ög 83, the lost Hønen stone and a walrus skull in Le Mans.">
+<link rel="canonical" href="https://runir.org/unsaid/">
+<link rel="stylesheet" href="../header.css">
+<link rel="stylesheet" href="../chapter.css">
+<link rel="stylesheet" href="unsaid.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../"><img src="../owl.jpg" alt="">Runir</a>
+  <nav>
+    <a href="../#chapters">Chapters</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<div class="chapter-head">
+  <div class="site"><a href="../">Runir</a> · <a href="../#chapters">Chapters</a> · What the stones don’t say</div>
+  <p class="kicker"><i>Valland? Vínland?</i> · France, Normandy, Spain and America</p>
+  <h1>What the stones don’t say</h1>
+  <p>The Norse raided along the rivers of Francia, settled in Normandy, sailed to Seville and reached Newfoundland.
+     Yet no runestone clearly names any of these places. This chapter gathers the few inscriptions that come close,
+     and sets out what other sources say about the places the stones leave out.</p>
+  <p class="status-note">The inscriptions are ready; the chapter text (written sources, archaeology and open questions) is in progress.</p>
+</div>
+
+<main class="chapter">
+  <div class="main-col">
+    <section id="valland" class="group">
+      <h2>Died in the west in &lt;ualu&gt; <span class="count" data-count="valland"></span></h2>
+      <p class="hint"><span class="mouse">Select a line, or a dot on the map, to read the inscription. Click the map to enlarge it.</span><span class="touch">Tap a line, or a dot on the map, to read the inscription.</span>
+        The texts follow the database’s notation: [brackets] text known only from older records, (?) an uncertain
+        reading, and &lt;angle brackets&gt; runes whose meaning is not known.</p>
+      <p class="hint">A stone in Östergötland whose last word, &lt;ualu&gt;, some read as Valland, a Norse name for France.</p>
+      <div id="cards-valland"></div>
+    </section>
+
+    <section id="vinland" class="group">
+      <h2>On the cold, wind-swept ice <span class="count" data-count="vinland"></span></h2>
+      <p class="hint">A lost stone from Ringerike in Norway, whose verse was once read as naming Vínland.</p>
+      <div id="cards-vinland"></div>
+    </section>
+
+    <section id="lemans" class="group">
+      <h2>A Norse object in France <span class="count" data-count="lemans"></span></h2>
+      <p class="hint">The only runic inscription in the database kept in France: a walrus skull in Le Mans.</p>
+      <div id="cards-lemans"></div>
+    </section>
+  </div>
+
+  <aside class="rail" aria-label="Map and contents">
+    <div id="map-wrap">
+      <svg id="map" role="img" aria-label="Map of the three inscriptions of this chapter, a dashed line from Högby to Valland (?), and hollow rings for Rouen, Seville and L’Anse aux Meadows, places no inscription names"></svg>
+      <div class="zoom-buttons">
+        <button type="button" id="map-size" aria-label="Enlarge map" aria-expanded="false">⤢</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      </div>
+      <div class="map-note-large">The dashed lines show a connection named on the inscriptions, not routes
+        they describe. Esc or × closes the map.</div>
+    </div>
+    <div class="map-backdrop"></div>
+    <p class="map-caption">The dashed line shows a <b>connection named on an inscription</b>, if &lt;ualu&gt; means
+      Valland. <b>Hollow rings</b> mark places the Norse reached that no inscription names.
+      <span class="mouse">Zoom with + and − or Ctrl + scroll.</span><span class="touch">Tap the map to enlarge it; zoom with two fingers.</span></p>
+    <nav class="onpage" aria-label="On this page">On this page:
+      <ul>
+        <li><a href="#valland">Died in the west in &lt;ualu&gt;</a></li>
+        <li><a href="#vinland">On the cold, wind-swept ice</a></li>
+        <li><a href="#lemans">A Norse object in France</a></li>
+      </ul>
+    </nav>
+  </aside>
+</main>
+
+<!-- The card window: filled by unsaid.js when a line or a map dot is selected. -->
+<dialog id="card-dialog" aria-label="Inscription">
+  <button type="button" class="dialog-close" aria-label="Close">×</button>
+  <div class="dialog-body"></div>
+</dialog>
+
+<footer>
+  Found a mistake, or know a better source? <a href="mailto:feedback@runir.org?subject=Correction%3A%20What%20the%20stones%20don%E2%80%99t%20say%20chapter">Suggest a correction</a>.<br>
+  Runic texts, translations, coordinates and identifiers: Samnordisk runtextdatabas (2020 edition),
+  Institutionen för nordiska språk, Uppsala universitet, used under the
+  <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>.
+  Base map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), coastlines only,
+  without modern borders.
+  <a href="../about/">About Runir</a>
+</footer>
+
+<!-- Scripts are pinned to exact versions. "integrity" is a fingerprint of each file:
+     if jsDelivr ever served a different file, the browser would refuse to run it.
+     To upgrade, change the version and take the new fingerprint from
+     https://data.jsdelivr.com/v1/packages/npm/PACKAGE@VERSION?structure=flat ("sha256-" + hash). -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
+<script src="../chapter.js"></script>
+<script src="unsaid.js"></script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data. -->
+<script data-goatcounter="https://runir.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>
