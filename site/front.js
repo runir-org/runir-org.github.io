@@ -7,6 +7,9 @@ const CHAPTERS = [
     narrow: { dx: -9, dy: 5, anchor: "end" } },
   { name: "Eistland", at: [25.8, 58.9], href: "eistland/", chapter: "eistland", title: "Eistland (Estonia, Livonia and Finland)",
     dx: 10, dy: 5, anchor: "start" },
+  // "West over sea": the marker stands off the west coast of Scotland, away from England's.
+  { name: "Vestr um haf", at: [-7.0, 57.3], href: "west/", chapter: "west", title: "west over sea (the British Isles)",
+    dx: -10, dy: 5, anchor: "end" },
   { name: "Grikkland",  at: [28.97, 41.01], href: "greece/", chapter: "greece", dx: 0, dy: 22, anchor: "middle" },
   // Garðar was the whole land of the Rus'; the marker stands roughly between Novgorod and Kyiv.
   { name: "Garðar",     at: [31.0, 55.0],  href: "garthar/", chapter: "garthar", dx: 10, dy: 5, anchor: "start" },

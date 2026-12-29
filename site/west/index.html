@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: only this site's own files, plus D3 and map data from jsDelivr, and GoatCounter may load.
+     See README "Security" before adding anything from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at; connect-src 'self' https://cdn.jsdelivr.net https://runir.goatcounter.com; img-src 'self' https://runir.goatcounter.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../textsize.js"></script>
+<link rel="icon" href="../favicon.png">
+<title>Runir · West over sea: runes in the British Isles</title>
+<meta name="description" content="Runic inscriptions from the Isle of Man, Orkney, Shetland, Scotland and Ireland, and runestones in Scandinavia for men who died in the west.">
+<link rel="canonical" href="https://runir.org/west/">
+<link rel="stylesheet" href="../header.css">
+<link rel="stylesheet" href="../chapter.css">
+<link rel="stylesheet" href="west.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../"><img src="../owl.jpg" alt="">Runir</a>
+  <nav>
+    <a href="../#chapters">Chapters</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<div class="chapter-head">
+  <div class="site"><a href="../">Runir</a> · <a href="../#chapters">Chapters</a> · West over sea</div>
+  <p class="kicker"><i>Vestr um haf</i> · the Isle of Man, Orkney, Shetland, Scotland and Ireland</p>
+  <h1>West over sea</h1>
+  <p>Some runestones in Scandinavia say only that a man died “in the west”. In the west itself, Norse settlers carved
+     runes for two centuries and more: crosses on the Isle of Man that mix Norse and Gaelic names, graffiti left in the
+     ancient tomb of Maeshowe on Orkney, grave slabs on Iona, and small objects from Viking Dublin.</p>
+  <p class="status-note">The inscriptions are ready; the chapter text (written sources, archaeology and open questions) is in progress.</p>
+</div>
+
+<main class="chapter">
+  <div class="main-col">
+    <section id="west" class="group">
+      <h2>Died in the west <span class="count" data-count="west"></span></h2>
+      <p class="hint"><span class="mouse">Select a line, or a dot on the map, to read the inscription. Click the map to enlarge it.</span><span class="touch">Tap a line, or a dot on the map, to read the inscription.</span>
+        The texts follow the database’s notation: §A and §B mark the sides of a stone, [brackets] text restored or known
+        from older records, (?) an uncertain reading, and … runes that cannot be read.</p>
+      <p class="hint">Stones in Scandinavia for men who were, travelled or died “in the west”, without naming a land.
+        Stones that name England are in the <a href="../england/">England chapter</a>.</p>
+      <div id="cards-west"></div>
+    </section>
+
+    <section id="man" class="group">
+      <h2>The Isle of Man <span class="count" data-count="man"></span></h2>
+      <p class="hint">Stone crosses with runic inscriptions, mostly from the 900s, and two grave slabs of the 1100s.
+        Fragments with no readable words are not shown.</p>
+      <div id="cards-man"></div>
+    </section>
+
+    <section id="orkney" class="group">
+      <h2>Orkney and Shetland <span class="count" data-count="orkney"></span></h2>
+      <p class="hint">Ten of the inscriptions carved inside Maeshowe in the 1100s, and stones from Orkney and Shetland.
+        Maeshowe has more inscriptions than are shown here; two of them, about Jerusalem-travellers, are in the
+        <a href="../south/">chapter on the south</a>.</p>
+      <div id="cards-orkney"></div>
+    </section>
+
+    <section id="scotland" class="group">
+      <h2>Scotland and Ireland <span class="count" data-count="scotland"></span></h2>
+      <p class="hint">Inscriptions from the west coast of Scotland, Caithness and Ireland. One more Dublin find, IR 6,
+        which names Frisians, is in the <a href="../frisia/">Frisia chapter</a>.</p>
+      <div id="cards-scotland"></div>
+    </section>
+  </div>
+
+  <aside class="rail" aria-label="Map and contents">
+    <div id="map-wrap">
+      <svg id="map" role="img" aria-label="Map of the places where the inscriptions of this chapter were found, with dashed lines from the stones in Scandinavia to the west"></svg>
+      <div class="zoom-buttons">
+        <button type="button" id="map-size" aria-label="Enlarge map" aria-expanded="false">⤢</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      </div>
+      <div class="map-note-large">The dashed lines show a connection named on the inscriptions, not routes
+        they describe. Esc or × closes the map.</div>
+    </div>
+    <div class="map-backdrop"></div>
+    <p class="map-caption">The dashed lines show a <b>connection named on the inscriptions</b>, not routes they
+      describe. The stones in Scandinavia name only “the west”: its marker in the Irish Sea is not a place they name.
+      <span class="mouse">Zoom with + and − or Ctrl + scroll.</span><span class="touch">Tap the map to enlarge it; zoom with two fingers.</span></p>
+    <nav class="onpage" aria-label="On this page">On this page:
+      <ul>
+        <li><a href="#west">Died in the west</a></li>
+        <li><a href="#man">The Isle of Man</a></li>
+        <li><a href="#orkney">Orkney and Shetland</a></li>
+        <li><a href="#scotland">Scotland and Ireland</a></li>
+      </ul>
+    </nav>
+  </aside>
+</main>
+
+<!-- The card window: filled by west.js when a line or a map dot is selected. -->
+<dialog id="card-dialog" aria-label="Inscription">
+  <button type="button" class="dialog-close" aria-label="Close">×</button>
+  <div class="dialog-body"></div>
+</dialog>
+
+<footer>
+  Found a mistake, or know a better source? <a href="mailto:feedback@runir.org?subject=Correction%3A%20West%20over%20sea%20chapter">Suggest a correction</a>.<br>
+  Runic texts, translations, coordinates and identifiers: Samnordisk runtextdatabas (2020 edition),
+  Institutionen för nordiska språk, Uppsala universitet, used under the
+  <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>.
+  Base map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), coastlines only,
+  without modern borders.
+  <a href="../about/">About Runir</a>
+</footer>
+
+<!-- Scripts are pinned to exact versions. "integrity" is a fingerprint of each file:
+     if jsDelivr ever served a different file, the browser would refuse to run it.
+     To upgrade, change the version and take the new fingerprint from
+     https://data.jsdelivr.com/v1/packages/npm/PACKAGE@VERSION?structure=flat ("sha256-" + hash). -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
+<script src="../chapter.js"></script>
+<script src="west.js"></script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data. -->
+<script data-goatcounter="https://runir.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>
