@@ -96,7 +96,9 @@ function drawOverlay(stones) {
     const text = n > 1 ? `${spot.label} (${n} ${allStones ? "stones" : "inscriptions"})` : spot.label;
     // Find spots in the east share the map with the named places, whose labels are on the
     // right of their dots, so their own labels go on the left.
-    const right = x < width / 2 && !spot.list.every(s => !DESTS[s.group]);
+    // Here the finds in the far west (Ireland, the Hebrides) would be cut off at the map's edge, so their labels
+    // go on the right; the others face the middle.
+    const right = x < width * 0.35;
     const label = gOverlay.append("text").attr("class", "place-label spot-label")
       .attr("x", right ? x + 12 : x - 12).attr("y", y - 9)
       .attr("text-anchor", right ? "start" : "end").text(text);
