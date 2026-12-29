@@ -41,7 +41,7 @@
   <div class="main-col">
     <section id="served" class="group">
       <h2>Travelled, served or gained wealth <span class="count" data-count="served"></span></h2>
-      <p class="hint"><span class="mouse">Select a card to show its stone on the map. Click the map to enlarge it.</span><span class="touch">Tap a card to see its stone on the large map.</span>
+      <p class="hint"><span class="mouse">Select a line, or a dot on the map, to read the inscription. Click the map to enlarge it.</span><span class="touch">Tap a line, or a dot on the map, to read the inscription.</span>
         The texts follow the database’s notation: §A and §B mark the sides of a stone, §P and §Q two readings,
         [brackets] text restored or known from older records, (?) an uncertain reading, and … runes that cannot be read.</p>
       <p class="hint">Stones that do not say that the man died in Greece, but that he went there, or what he did:
@@ -232,6 +232,12 @@
     </nav>
   </aside>
 </main>
+
+<!-- The card window: filled by greece.js when a line or a map dot is selected. -->
+<dialog id="card-dialog" aria-label="Inscription">
+  <button type="button" class="dialog-close" aria-label="Close">×</button>
+  <div class="dialog-body"></div>
+</dialog>
 
 <footer>
   Found a mistake, or know a better source? <a href="mailto:feedback@runir.org?subject=Correction%3A%20Greece%20chapter">Suggest a correction</a>.<br>

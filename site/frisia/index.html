@@ -39,7 +39,7 @@
   <div class="main-col">
     <section id="stones">
       <h2>The stones</h2>
-      <p class="hint"><span class="mouse">Select a card to show its stone on the map. Click the map to enlarge it.</span><span class="touch">Tap a card to see its stone on the large map.</span></p>
+      <p class="hint"><span class="mouse">Select a line, or a dot on the map, to read the inscription. Click the map to enlarge it.</span><span class="touch">Tap a line, or a dot on the map, to read the inscription.</span></p>
       <div id="cards"></div>
     </section>
 
@@ -225,6 +225,12 @@
     </nav>
   </aside>
 </main>
+
+<!-- The card window: filled by frisia.js when a line or a map dot is selected. -->
+<dialog id="card-dialog" aria-label="Inscription">
+  <button type="button" class="dialog-close" aria-label="Close">×</button>
+  <div class="dialog-body"></div>
+</dialog>
 
 <footer>
   Found a mistake, or know a better source? <a href="mailto:feedback@runir.org?subject=Correction%3A%20Frisia%20chapter">Suggest a correction</a>.<br>

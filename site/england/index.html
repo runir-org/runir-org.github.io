@@ -39,7 +39,7 @@
   <div class="main-col">
     <section id="payment" class="group">
       <h2>Took payment in England <span class="count" data-count="payment"></span></h2>
-      <p class="hint"><span class="mouse">Select a card to show its stone on the map. Click the map to enlarge it.</span><span class="touch">Tap a card to see its stone on the large map.</span>
+      <p class="hint"><span class="mouse">Select a line, or a dot on the map, to read the inscription. Click the map to enlarge it.</span><span class="touch">Tap a line, or a dot on the map, to read the inscription.</span>
         The texts follow the database’s notation: §A and §B mark the sides of a stone, [brackets] text restored or
         known from older records, (?) an uncertain reading, and … runes that cannot be read.</p>
       <p class="hint">Stones that say a man took or divided <i>gjald</i>, “payment”, in England.</p>
@@ -258,6 +258,12 @@
     </nav>
   </aside>
 </main>
+
+<!-- The card window: filled by england.js when a line or a map dot is selected. -->
+<dialog id="card-dialog" aria-label="Inscription">
+  <button type="button" class="dialog-close" aria-label="Close">×</button>
+  <div class="dialog-body"></div>
+</dialog>
 
 <footer>
   Found a mistake, or know a better source? <a href="mailto:feedback@runir.org?subject=Correction%3A%20England%20chapter">Suggest a correction</a>.<br>
