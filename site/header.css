@@ -17,3 +17,7 @@
 
 /* At large text sizes on a phone, let the header wrap instead of running off the screen. */
 .site-header, .site-header nav { flex-wrap: wrap; align-items: center; row-gap: 0.4rem; }
+/* Narrow phones: four header links and the text-size button on one line. */
+@media (max-width: 420px) {
+  .site-header nav { gap: 0.75rem; font-size: 0.86rem; }
+}
