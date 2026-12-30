@@ -243,3 +243,15 @@ body:not(.map-open) .spot-label { display: none; }
 
 /* Garðar: chapter in progress */
 .chapter-head .status-note { margin-top: 0.6rem; font-style: italic; font-size: 0.9rem; }
+
+/* Runes before the Vikings: the list of finds, folded away by default. */
+  .context details.finds { margin: 1rem 0 0.5rem; overflow-x: auto; }
+  .context details.finds summary { cursor: pointer; font-weight: bold; }
+  .context .find-table { border-collapse: collapse; width: 100%; font-size: 0.82rem; margin: 0.5rem 0 1rem; }
+  .context .find-table th, .context .find-table td { text-align: left; vertical-align: top; padding: 0.25rem 0.4rem; border-bottom: 1px solid #e2d8c6; }
+  .context .find-table td:nth-child(4) { overflow-wrap: anywhere; }
+  .context .find-table td:nth-child(4) i { font-family: ui-monospace, Menlo, Consolas, monospace; font-style: normal; font-size: 0.95em; }
+  .context p.small { font-size: 0.8rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    .context .find-table { min-width: 36rem; }
+  }
