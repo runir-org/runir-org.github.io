@@ -1,0 +1,19 @@
+  article { padding: 2rem 0 0; }
+  article h1 { font-size: 1.9rem; margin: 0.2rem 0 1rem; }
+  article h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+  figure.stone { margin: 1.5rem 0; }
+  figure.stone img { max-width: 100%; height: auto; border-radius: 4px; }
+  figure.stone figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+  dl.layers { background: var(--card); border: 1px solid #e2d8c6; border-radius: 4px; padding: 0.8rem 1rem; }
+  dl.layers dt { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.7rem; }
+  dl.layers dt:first-child { margin-top: 0; }
+  dl.layers dd { margin: 0.15rem 0 0; }
+  dl.layers dd.runes { font-size: 1.3rem; line-height: 1.6; word-break: break-word; }
+  dl.layers dd.translit { font-weight: bold; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92rem; }
+  dl.layers dd.small { font-size: 0.82rem; color: var(--muted); }
+  table.signs { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.93rem; }
+  table.signs caption { text-align: left; font-weight: bold; padding-bottom: 0.3rem; }
+  table.signs th, table.signs td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e2d8c6; }
+  table.signs td:first-child { white-space: nowrap; }
+  ul.refs { font-size: 0.88rem; color: var(--muted); margin-top: 2.5rem; }
+  ul.refs li { margin: 0.4rem 0; }
