@@ -1,0 +1,25 @@
+  article { padding: 2rem 0 0; }
+  article h1 { font-size: 1.9rem; margin: 0.2rem 0 1rem; }
+  article h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+  figure.futhark { margin: 1.2rem 0; background: var(--card); border: 1px solid #e2d8c6; border-radius: 4px; padding: 0.8rem 0.8rem 0.6rem; }
+  figure.futhark .row { display: flex; flex-wrap: wrap; gap: 0.15rem 0.35rem; }
+  figure.futhark .row span { display: inline-flex; flex-direction: column; align-items: center; min-width: 1.4rem; }
+  figure.futhark .row b { font-weight: normal; font-size: 1.6rem; line-height: 1.2; }
+  figure.futhark .row i { font-style: normal; font-weight: bold; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
+  figure.futhark .row span.dmg b { opacity: 0.55; }
+  figure.futhark .row span.sep b { color: var(--muted); }
+  figure.futhark figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+  table.runes-table { border-collapse: collapse; width: 100%; margin: 1rem 0 0.3rem; font-size: 0.93rem; }
+  table.runes-table caption { text-align: left; font-weight: bold; padding-bottom: 0.3rem; }
+  table.runes-table th, table.runes-table td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid #e2d8c6; }
+  table.runes-table td.r { font-size: 1.4rem; line-height: 1.1; }
+  p.small { font-size: 0.85rem; color: var(--muted); }
+  p.note { font-size: 0.9rem; border-left: 3px solid #e2d8c6; padding-left: 0.8rem; color: var(--muted); }
+  dl.layers { background: var(--card); border: 1px solid #e2d8c6; border-radius: 4px; padding: 0.8rem 1rem; }
+  dl.layers dt { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.7rem; }
+  dl.layers dt:first-child { margin-top: 0; }
+  dl.layers dd { margin: 0.15rem 0 0; }
+  dl.layers dd.runes { font-size: 1.3rem; line-height: 1.6; }
+  dl.layers dd.translit { font-weight: bold; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92rem; }
+  ul.refs { font-size: 0.88rem; color: var(--muted); margin-top: 2.5rem; }
+  ul.refs li { margin: 0.4rem 0; }
