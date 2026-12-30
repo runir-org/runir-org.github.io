@@ -44,6 +44,23 @@ cargo test --manifest-path runparse/Cargo.toml
   (2020 edition), Institutionen för nordiska språk, Uppsala universitet, under the
   Open Database License (ODbL). See `data/LICENSE.md`.
 
+## The site header
+
+The header (owl, Regions, Runes, About) is kept in one file, `templates/header.html`. Every page
+has the header between two markers:
+
+```html
+<!-- header: runes -->
+<header class="site-header">…</header>
+<!-- /header -->
+```
+
+On every deploy the `stamp` program (Rust, in `stamp/`) writes the template between the markers
+on each page. To change the header, edit the template; to see the result locally, run
+`cargo run --manifest-path stamp/Cargo.toml -- templates/header.html site`. The word after
+`header:` is the page's section (`runes` or `about`), which underlines its link. A new page needs
+the two markers; without them the build stops.
+
 ## Security
 
 Each page carries a Content Security Policy in a `<meta>` tag. It lets the browser load only
