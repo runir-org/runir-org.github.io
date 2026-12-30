@@ -36,6 +36,7 @@
     background: var(--card); border: 1px solid #e2d8c6; border-top: 4px solid #d9cfbd; border-radius: 4px;
     padding: 0.9rem 1rem 1rem; color: var(--ink); text-decoration: none;
   }
+  .tile .tile-img { display: block; width: calc(100% + 2rem); height: auto; margin: -0.9rem -1rem 0.7rem; border-radius: 0; }
   .tile h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
   .tile h3 i { color: var(--ink); }
   .tile h3 span { color: var(--muted); font-size: 0.95rem; }
