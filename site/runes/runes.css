@@ -1,0 +1,16 @@
+  article { padding: 2rem 0 0; }
+  article h1 { font-size: 1.9rem; margin: 0.2rem 0 1rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+  .tile {
+    display: block; position: relative;
+    background: var(--card); border: 1px solid #e2d8c6; border-top: 4px solid #d9cfbd; border-radius: 4px;
+    padding: 0.9rem 1rem 1rem; color: var(--ink); text-decoration: none;
+  }
+  .tile h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+  .tile p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+  .tile .status { display: block; margin-bottom: 0.2rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .tile .sample { display: block; font-size: 1.6rem; margin: 0.2rem 0 0.4rem; color: var(--ink); }
+  a.tile { border-top-color: var(--accent); }
+  a.tile .status { color: var(--accent); }
+  a.tile:hover, a.tile:focus { box-shadow: 0 2px 10px rgba(43,38,34,0.12); }
+  div.tile { opacity: 0.75; }
