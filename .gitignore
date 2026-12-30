@@ -7,3 +7,4 @@ site/england/england.json
 # The runic database text files (downloaded separately; not part of this repository)
 srd2014/
 srd*/
+site/name/runename.wasm
