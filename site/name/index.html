@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: only this site's own files and GoatCounter may load. This page also allows
+     'wasm-unsafe-eval', which the browser needs to run the site's own runename.wasm.
+     See README "Security" before adding anything from another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://gc.zgo.at; connect-src 'self' https://runir.goatcounter.com; img-src 'self' https://runir.goatcounter.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../textsize.js"></script>
+<title>Your name in runes · Runir</title>
+<meta name="description" content="Spell your name in Viking-age runes, the 16-rune younger fuþark, with the spelling habits of the runestones, and see which rune stands for which letters.">
+<link rel="canonical" href="https://runir.org/name/">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../header.css">
+<link rel="stylesheet" href="../runir.css">
+<link rel="stylesheet" href="name.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../"><img src="../owl.jpg" alt="">Runir</a>
+  <nav>
+    <a href="../#chapters">Chapters</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <article class="prose">
+    <div class="kicker">Themes · Reading the stones</div>
+    <h1>Your name in runes</h1>
+    <p>Type a name and see it spelled in the runes of the Viking-Age stones: the 16-rune younger fuþark, in its
+      long-branch forms. The name stays in your browser; nothing is sent anywhere.</p>
+
+    <div class="tool">
+      <label for="name">Name</label>
+      <input id="name" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="e.g. Johan" disabled>
+      <div class="result" id="runes" lang="non-Runr" aria-live="polite"></div>
+      <p class="status" id="status">Loading…</p>
+      <table class="pieces" id="detail" hidden>
+        <thead><tr><th>Rune</th><th>From</th><th>The rune covers</th></tr></thead>
+        <tbody id="pieces"></tbody>
+      </table>
+    </div>
+
+    <h2 id="rules">How the spelling works</h2>
+    <p>This is a modern spelling made with the habits of the stones. Someone in the Viking Age would not have written
+      your name this way: they would have used the Old Norse form of a name and spelled it by its sounds. The tool
+      follows three rules.</p>
+    <p><b>Sixteen runes for many sounds.</b> The younger fuþark has no separate runes for e, g, d, p or o, so e is
+      written with the i-rune, g with the k-rune, d with the t-rune, p with the b-rune, and o, v, w and y with the
+      u-rune. On the <a href="../frisia/">Frisian guild stone</a> U 379, the carver’s own name Þorbjǫrn is written
+      <i>þurbiurn</i>, and <i>Guð</i>, God, is written <i>kuþ</i>. The <a href="../alphabet/#younger">alphabet
+      page</a> has the whole row.</p>
+    <p><b>Double runes are written once.</b> Two identical runes in a row were usually carved as one, even when one word
+      ended and the next began with the same rune. So Anna becomes ᛅᚾᛅ, and since d and t share a rune, Brandt ends in a
+      single ᛏ.</p>
+    <p><b>A dot between words.</b> Many stones divide words with a dot or a cross; the tool uses ᛫.</p>
+    <p>A few letters are guesses at the sound: c is written as s before e, i and y and as k elsewhere, th as þ, and x as
+      k and s. Å is given the fourth rune, ᚬ. Digits and other signs are left out.</p>
+    <p>The runes spell a name, as they did on the stones, and nothing more. The spelling code is written in Rust and runs
+      in your browser as WebAssembly; it is on <a href="https://github.com/runir-org/runir-org.github.io/tree/main/runename">GitHub</a>.</p>
+
+    <ul class="refs">
+      <li>Runes and sounds: Wikipedia, <a href="https://en.wikipedia.org/wiki/Younger_Futhark">Younger Futhark</a>.</li>
+      <li>U 379: Runic inscription U 379 in the latest (2020) edition of Samnordisk runtextdatabas, Institutionen för
+        nordiska språk, Uppsala universitet.
+        <a href="http://kulturarvsdata.se/uu/srdb/12e14f28-e006-40b3-90e4-8f28a21d7376">Runor ↗</a></li>
+      <li>Double runes written once: R. I. Page, <i>Runes</i> (1987), p. 22, cited by Wikipedia,
+        <a href="https://en.wikipedia.org/wiki/Ovansj%C3%B6_Runestones">Ovansjö Runestones</a>.</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../">Runir</a> · runes and the places they name</p>
+</footer>
+<script src="name.js"></script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data. -->
+<script data-goatcounter="https://runir.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[package]
+name = "runename"
+version = "0.1.0"
+edition = "2024"
+
+# Two kinds of output:
+# - "cdylib" is the WebAssembly file the browser loads (site/name/runename.wasm).
+# - "rlib" is an ordinary Rust library, so `cargo test` can run the tests natively.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"   # small file
+lto = true

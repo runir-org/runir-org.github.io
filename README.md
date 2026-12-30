@@ -51,6 +51,9 @@ this site's own files, plus D3, topojson and the map coastlines from `cdn.jsdeli
 That is why every page's script and styles live in their own `.js` and `.css` files: the policy
 blocks scripts and styles written inline in the HTML.
 
+The name page (`site/name/`) also allows `'wasm-unsafe-eval'`, which browsers require before they
+run WebAssembly; it only loads the site's own `runename.wasm`.
+
 GoatCounter (visit counting) is allowed: its script from `gc.zgo.at` (pinned to v5 with an
 integrity hash) and its counts sent to `runir.goatcounter.com`. To use anything else from another site, add its address to the policy on
 every page, or the browser will block it. GitHub Pages does not let us set server headers, so
