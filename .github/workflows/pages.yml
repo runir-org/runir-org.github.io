@@ -42,6 +42,13 @@ jobs:
           $P data/export.txt data/inscriptions.csv --chapter unsaid > site/unsaid/unsaid.json
           $P data/export.txt data/inscriptions.csv --all > site/inscriptions.json
 
+      # One shared header: templates/header.html is written into every page between
+      # its <!-- header --> markers. A page without markers stops the build.
+      - name: Write the shared header into every page
+        run: |
+          cargo test --manifest-path stamp/Cargo.toml
+          cargo run --release --manifest-path stamp/Cargo.toml -- templates/header.html site
+
       # The name tool: the same Rust code compiled to WebAssembly for the browser.
       - name: Test and build the name tool
         run: |
